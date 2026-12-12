@@ -27,8 +27,18 @@ publication, pas avant.
 │   └── METHODE.md
 ├── niveau-0/
 │   ├── README.md
-│   └── 01-...md ... 06-...md
-└── atlas-core/          # le code du fil rouge
+│   ├── 01-...md ... 06-...md   # les six chapitres du niveau 0
+│   ├── conception/            # la méthode de conception C-1 à C-10 et ses modèles
+│   └── fondations-nestjs/     # le cours NestJS, les exercices, le projet de synthèse
+│       ├── nestjs-de-zero/    # chapitres A1–A5, B1–B12, C1–C2
+│       ├── exercices/         # dix exercices de system design
+│       └── projet-01/         # capstone : raccourcisseur d'URL
+└── atlas-core/          # le fil rouge NestJS + PostgreSQL
+    ├── src/             # le code de l'API (auth, users, workspaces, tasks, …)
+    ├── test/            # unitaires, intégration, bout en bout, contrat
+    ├── migrations/      # migrations réversibles
+    ├── load/            # scénarios de charge (k6 et lanceurs Node)
+    └── docs/            # architecture, modèle de données, sécurité, runbook
 ```
 
 ## Le principe : un dossier par niveau
