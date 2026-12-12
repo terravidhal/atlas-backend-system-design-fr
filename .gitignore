@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment files (only .env.example is versioned)
+.env
+.env.*
+!.env.example
+
+# Published measurement summaries only; raw runs stay local
+atlas-core/mesures/*.json
+atlas-core/mesures/*.log
+atlas-core/MESURES-ROOT-*.log
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Temporary scripts
+.publish.py
+.fix.py
