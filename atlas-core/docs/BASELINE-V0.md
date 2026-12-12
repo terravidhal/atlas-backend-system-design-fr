@@ -75,12 +75,12 @@ Ces chiffres ne sont valables que dans ce contexte.
 
 | Élément | Valeur |
 |---|---|
-| Machine | machine de labo partagée, 8 processeurs, ~24 Gio de RAM, sites de production actifs |
+| Machine | machine de labo partagée, 8 processeurs, ~24 Gio de RAM |
 | Système | Linux, Node.js **24.22.1** |
 | Base | PostgreSQL **18.7** via `embedded-postgres`, sur `127.0.0.1:55435` |
 | API | `node dist/main.js`, sur `127.0.0.1:3921`, `NODE_ENV=production` |
 | Générateur | `node load/baseline-runner.mjs`, sur la **même machine** |
-| Conteneurs | **aucun** : le démon Docker n'était pas accessible (permission refusée sur `/var/run/docker.sock`) |
+| Conteneurs | **aucun** pendant cette campagne : la mesure a été faite directement sur l'hôte |
 | Limites CPU/RAM | **non appliquées** pendant cette mesure (pas de conteneur) |
 | Priorité | `nice -n 19`, plafond de temps `timeout 150s` |
 | `k6` | **non installé** sur cette machine ; voir § 5 |

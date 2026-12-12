@@ -5,9 +5,8 @@
 # replays the same hash and login measurement against the API and PostgreSQL
 # running in Docker with `--cpus 2 --memory 2g`.
 #
-# Docker is not usable on the machine that produced this repository, so
-# this script has NOT been executed there. Run it with sudo (or with Docker
-# access) on the shared lab machine:
+# Run it on a Docker host with its own Compose project and ports. On a shared
+# machine, `sudo` may be required to reach the Docker daemon:
 #
 #   sudo sh load/auth-container.sh
 #

@@ -106,7 +106,7 @@ niveau-0/            le cours du niveau 0, chapitre par chapitre
   fondations-nestjs/ le cours NestJS, les exercices et le projet de synthèse
 atlas-core/          le code du fil rouge (NestJS + PostgreSQL)
 scripts/             outils de vérification (liens Markdown)
-.github/workflows/   la CI (lint, typecheck, build, tests unitaires)
+.github/workflows/   la CI (lint, typecheck, tests, build, image, compose, liens)
 ```
 
 ## Contribuer

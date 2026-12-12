@@ -1,11 +1,11 @@
 # 06 — La mesure conteneurisée : le trou refermé
 
-> **Complément.** Au moment de rédiger le niveau 0, Docker n'était pas
-> accessible : le build, le déploiement et la mesure dans les limites réelles
-> (`cpus: 2`, `mem_limit: 2g`) étaient écrits mais non exécutés. Ce chapitre
-> raconte la mesure qui a refermé ce trou, faite ensuite pendant l'étape 0 du
-> niveau 1. Les chiffres sont des résumés datés ; les journaux bruts ne sont pas
-> publiés.
+> **Complément.** La première publication du niveau 0 ne contenait pas la
+> mesure conteneurisée : le build, le déploiement et la mesure dans les limites
+> réelles (`cpus: 2`, `mem_limit: 2g`) étaient écrits mais pas encore exécutés.
+> Ce chapitre raconte la mesure qui a refermé ce trou, faite ensuite pendant
+> l'étape 0 du niveau 1. Les chiffres sont des résumés datés ; les journaux
+> bruts ne sont pas publiés.
 
 ## 1. Pourquoi cette mesure manquait
 

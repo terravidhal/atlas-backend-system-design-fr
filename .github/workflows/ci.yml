@@ -13,15 +13,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
+  verify:
     name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         node:
           - 24.x
+          - 26.x
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_DB: atlas_test
+          POSTGRES_USER: atlas
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U atlas -d atlas_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://atlas@127.0.0.1:55433/atlas_test
     defaults:
       run:
         working-directory: atlas-core
@@ -45,11 +62,68 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Build
-        run: npm run build
+      - name: Check the OpenAPI file is up to date
+        run: npm run openapi:check
 
       - name: Unit tests
         run: npm run test:unit
+
+      - name: Integration tests
+        run: npm run test:integration
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Contract tests
+        run: npm run test:contract
+
+      - name: Build
+        run: npm run build
+
+  image:
+    name: Image scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: atlas-core
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the production image
+        run: docker build --target production -t atlas-core:ci .
+
+      - name: Scan the image for vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: atlas-core:ci
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: HIGH,CRITICAL
+
+  compose:
+    name: Compose deployment and rollback
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: atlas-core
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Create the local test environment
+        run: cp .env.example .env
+
+      - name: Build, migrate, smoke test, revert and re-apply
+        run: sh scripts/compose-smoke.sh
 
   docs:
     name: Markdown links

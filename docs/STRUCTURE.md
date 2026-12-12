@@ -14,7 +14,7 @@ publication, pas avant.
 ├── CONTRIBUTING.md
 ├── LICENSE              # code : MIT
 ├── LICENSE-docs         # textes : CC BY 4.0
-├── .github/workflows/   # CI : lint, typecheck, build, tests unitaires, liens
+├── .github/workflows/   # CI : lint, typecheck, tests, build, image, compose, liens
 ├── scripts/             # outils de vérification (liens Markdown)
 ├── docs/
 │   └── STRUCTURE.md     # ce fichier

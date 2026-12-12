@@ -49,7 +49,7 @@ Le lanceur Node mesure, pour chaque palier :
 | Endpoint | `GET /tasks?page=1&limit=20` |
 | Profil | chauffe 8 s à 40 req/s, puis **40 / 80 / 160 req/s**, 20 s par palier |
 | Priorité / plafond | `nice 19`, `timeout 150 s` |
-| Limites cgroup | **non appliquées** : Docker était refusé dans l'environnement de rédaction |
+| Limites cgroup | **non appliquées** pendant cette campagne ; le chapitre 06 rejoue la mesure dans le conteneur |
 | `k6` | **non installé** : les chiffres viennent du lanceur Node |
 | Générateur | sur la même machine que l'API et la base |
 

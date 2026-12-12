@@ -63,9 +63,9 @@ timeout --signal=INT --kill-after=30s 120s \
 
 Non exécuté à ce moment, et signalé comme tel :
 
-- `docker build` / `docker compose up` : le démon Docker n'était pas accessible
-  dans l'environnement de rédaction. Le `Dockerfile` et le compose sont écrits,
-  mais leur exécution reste à prouver ;
+- `docker build` / `docker compose up` : le `Dockerfile` et le compose sont
+  fournis, mais leur exécution reste à prouver sur une machine où Docker est
+  autorisé. Le chapitre 06 rejoue cette mesure ;
 - `k6` : binaire absent. La baseline a été mesurée avec le lanceur Node, qui
   suit le même scénario et lit `/metrics`.
 

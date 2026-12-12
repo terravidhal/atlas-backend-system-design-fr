@@ -7,9 +7,8 @@
 #   3. the authenticated client path works (register, login, workspace, task);
 #   4. the latest migration can be reverted and re-applied (rollback).
 #
-# Docker is not available in the environment that wrote this file, so this
-# script has NOT been executed there. On the shared lab machine, run it with its
-# own ports and project name:
+# Run it on a Docker host with its own ports and project name. On a shared
+# machine, `sudo` may be required to reach the Docker daemon:
 #
 #   POSTGRES_PORT_LOCAL=55445 PORT_LOCAL=3100 sudo sh scripts/compose-smoke.sh
 #
@@ -33,7 +32,7 @@ trap cleanup EXIT INT TERM
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "docker is not available. This script must run on a Docker host." >&2
-  echo "On the shared lab machine, run it with sudo:" >&2
+  echo "If the Docker daemon requires it, retry with sudo:" >&2
   echo "  POSTGRES_PORT_LOCAL=55445 PORT_LOCAL=3100 sudo sh scripts/compose-smoke.sh" >&2
   exit 1
 fi

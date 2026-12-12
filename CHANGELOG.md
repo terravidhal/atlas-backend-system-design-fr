@@ -33,8 +33,9 @@ mesure qui guidera les niveaux suivants.
 - `programme/` : programme complet, catalogue de patterns, cas réels, boîte à
   outils de labo, sources vérifiées et méthode d'apprentissage.
 - `docs/STRUCTURE.md` : comment les niveaux suivants s'ajouteront.
-- CI GitHub Actions : lint, typecheck, build et tests unitaires sur Node LTS,
-  plus une vérification des liens internes Markdown.
+- CI GitHub Actions : lint, typecheck, vérification OpenAPI, tests unitaires,
+  d'intégration, de bout en bout et de contrat, build, image scannée et compose
+  avec rollback, plus une vérification des liens internes Markdown.
 - `scripts/check-links.mjs` : outil sans dépendance pour valider les liens
   relatifs des fichiers Markdown.
 

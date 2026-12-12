@@ -83,7 +83,8 @@ npm run test:contract
 
 ## 4. La CI
 
-`.github/workflows/ci.yml` contient trois tâches.
+`.github/workflows/ci.yml` contient trois tâches de vérification et une tâche
+de liens.
 
 ### 4.1 `verify` (matrice Node 24 et 26)
 
@@ -110,6 +111,11 @@ attend le healthcheck, vérifie que **deux migrations** ont été appliquées au
 démarrage, exécute le parcours HTTP authentifié, **revert** la dernière
 migration, vérifie que la table `users` a disparu, puis **ré-applique** les
 migrations et revérifie la santé.
+
+### 4.4 `docs`
+
+`node scripts/check-links.mjs` vérifie que tous les liens relatifs des fichiers
+Markdown résolvent, et qu'aucun lien n'est une ancre pure.
 
 Aucun secret réel n'est dans le workflow : les valeurs PostgreSQL sont des
 valeurs de test, et `JWT_SECRET` garde une valeur de développement.
@@ -198,7 +204,7 @@ d'authentification en plus :
 | Route | `GET /workspaces/:workspaceId/tasks?page=1&limit=20` |
 | Authentification | jeton d'accès Bearer sur chaque requête |
 | Priorité / plafond | `nice 19`, `timeout 150 s` |
-| Limites cgroup | **non appliquées** (Docker refusé dans l'environnement de rédaction) |
+| Limites cgroup | **non appliquées** pendant cette campagne ; le chapitre 06 rejoue la mesure dans le conteneur |
 | Générateur | sur la même machine |
 
 ### 6.3 Résultats

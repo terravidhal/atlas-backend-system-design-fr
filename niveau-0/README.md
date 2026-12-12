@@ -56,10 +56,10 @@ les chapitres donnent les commandes pour refaire chaque campagne.
 | Genou final (authentifié) | 40 / 80 / 160 req/s | Genou entre 40 et 80 req/s ; à 160 req/s, 10–11 % des requêtes serveur au-delà de 500 ms |
 | Genou conteneurisé | 40 / 80 / 160 req/s, 500 tâches | 200 partout, 0 erreur ; p50 8,1 / 10,7 / 11,5 ms ; CPU API 0,24 / 0,44 / 0,54 cœur |
 
-La mesure conteneurisée manquait au moment de la rédaction du N0 : Docker
-n'était pas accessible. Elle a été refaite ensuite, pendant l'étape 0 du niveau
-1, avec les limites réelles. Le chapitre 06 raconte ce complément et ce que la
-suite a confirmé à 150, 300 et 500 utilisateurs virtuels.
+La première publication du N0 ne contenait pas la mesure conteneurisée ; elle a
+été refaite ensuite, pendant l'étape 0 du niveau 1, avec les limites réelles. Le
+chapitre 06 raconte ce complément et ce que la suite a confirmé à 150, 300 et
+500 utilisateurs virtuels.
 
 ## Comment lire ce niveau
 
