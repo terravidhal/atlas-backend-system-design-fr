@@ -25,3 +25,6 @@ atlas-core/MESURES-*.log
 # Temporary scripts
 .publish.py
 .fix.py
+
+# Local tooling
+*.ok
