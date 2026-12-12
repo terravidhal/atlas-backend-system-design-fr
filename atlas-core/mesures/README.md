@@ -1,8 +1,8 @@
 # Mesures
 
-Les journaux bruts et les exports chiffres ne sont pas publies dans ce depot :
-ils contiennent des chemins de machine et des jetons de test ephemeres.
+Les journaux bruts et les exports chiffrés ne sont pas publiés dans ce dépôt :
+ils contiennent des chemins de machine et des jetons de test éphémères.
 
-Les resultats utiles sont resumes, avec la machine, la charge, la date et les
+Les résultats utiles sont résumés, avec la machine, la charge, la date et les
 chiffres, dans `niveau-0/` et dans `atlas-core/docs/BASELINE-V0.md`. Pour
-refaire une campagne, utilisez les lanceurs de `load/`.
+refaire une campagne, utilise les lanceurs de `load/`.

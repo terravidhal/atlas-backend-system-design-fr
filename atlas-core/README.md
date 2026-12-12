@@ -27,7 +27,7 @@ Prérequis : Node.js 24.7+ et npm.
 ```bash
 cp .env.example .env
 npm ci
-npm run db:start          # PostgreSQL jetable, ou votre propre base
+npm run db:start          # PostgreSQL jetable, ou ta propre base
 npm run migration:run
 npm run start:dev
 ```
