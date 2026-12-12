@@ -22,6 +22,9 @@ RUN npm run build
 # dependencies: only Node, production dependencies and compiled JavaScript.
 FROM node:24.22.1-bookworm-slim AS production
 
+# Debian security fixes published after the base image was built.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+
 # A production application must not depend on NODE_ENV to behave correctly.
 # It is fixed in the image, and docker compose may provide the other variables.
 ENV NODE_ENV=production
