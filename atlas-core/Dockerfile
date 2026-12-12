@@ -32,7 +32,9 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+# npm is only needed to install the dependencies: removing it leaves its own
+# bundled packages (and their security advisories) out of the running image.
+RUN npm ci --omit=dev && npm cache clean --force \n  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \n     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 # Both compiled directories come from the build stage. Compiled migrations let
 # the entrypoint apply them without `tsx`.
