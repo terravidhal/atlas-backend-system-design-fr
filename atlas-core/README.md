@@ -20,9 +20,10 @@ après une mesure.
 - migrations TypeORM versionnées et réversibles ;
 - image Docker multi-étapes, healthcheck, retour arrière.
 
-## Démarrage rapide
+## Démarrage rapide (5 minutes)
 
-Prérequis : Node.js 24.7+ et npm.
+Prérequis : Node.js 24.7+ et npm. En cinq minutes, tu obtiens une API qui
+répond, une base migrée et des tests verts.
 
 ```bash
 cp .env.example .env
