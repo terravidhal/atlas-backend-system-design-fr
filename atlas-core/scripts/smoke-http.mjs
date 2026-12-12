@@ -7,12 +7,14 @@
 //
 //   node scripts/smoke-http.mjs http://127.0.0.1:3000
 //
-// It uses development-only values and never prints a token.
+// It generates a throwaway account and never prints a token or a password.
+
+import { randomUUID } from 'node:crypto';
 
 const base = (process.argv[2] ?? 'http://127.0.0.1:3000').replace(/\/$/, '');
 const suffix = `${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
 const email = `smoke-${suffix}@example.test`;
-const password = 'smoke-test-password-2026';
+const password = randomUUID();
 
 let failures = 0;
 
