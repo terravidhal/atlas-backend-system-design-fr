@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/atlas-logo-blanc.svg">
+    <img src="docs/assets/atlas-logo.svg" alt="Atlas" width="320">
+  </picture>
+</p>
+
 # Atlas — system design backend
 
 [![Langue : français](https://img.shields.io/badge/langue-fran%C3%A7ais-0055A4)](README.md) [![English version](https://img.shields.io/badge/English-coming%20soon-lightgrey)](https://github.com/terravidhal/atlas-backend-system-design-en) [![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE) [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-blue)](LICENSE-docs)
