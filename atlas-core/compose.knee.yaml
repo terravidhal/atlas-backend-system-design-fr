@@ -1,0 +1,107 @@
+# Isolated stack for the containerized load measurement.
+#
+# Why a second compose file: the demo stack maps 127.0.0.1:3000 and 55432, which
+# may already be in use. This one is pinned to 127.0.0.1:3001 and 55440, keeps
+# the same limits (`cpus: 2`, `mem_limit: 2g`), and never restarts on its own.
+# It is meant to be added and removed in one short command:
+#
+#   docker compose -p atlas-core-knee -f compose.knee.yaml up -d --build
+#   ... drive the load ...
+#   docker compose -p atlas-core-knee -f compose.knee.yaml down -v --remove-orphans
+#
+# The measurement itself is driven by load/knee-container.sh, which seeds the
+# rows, samples `docker stats` and cleans up in a trap. Copy .env.example to
+# .env first: POSTGRES_PASSWORD and JWT_SECRET are read from the environment.
+name: atlas-core-knee
+
+services:
+  db:
+    image: postgres:18.7
+    cpus: "2.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    restart: "no"
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:55440:5432"
+    volumes:
+      - knee_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  api:
+    build:
+      context: .
+      target: production
+    cpus: "2.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    restart: "no"
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://atlas:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}@db:5432/atlas?application_name=atlas-api
+      DATABASE_LOGGING: "false"
+      # Pool size per process. The measured default is 20; pass DB_POOL_MAX=10
+      # to reproduce the older control.
+      DB_POOL_MAX: ${DB_POOL_MAX:-20}
+      # Instrumentation is off unless the measurement enables it.
+      DB_INSTRUMENTATION: ${DB_INSTRUMENTATION:-false}
+      DB_INSTRUMENTATION_DEBUG: ${DB_INSTRUMENTATION_DEBUG:-false}
+      HASH_INSTRUMENTATION: ${HASH_INSTRUMENTATION:-false}
+      UV_THREADPOOL_SIZE: ${UV_THREADPOOL_SIZE:-4}
+      # Bound simultaneous login hashes; excess gets 429 + Retry-After.
+      LOGIN_CONCURRENCY_LIMIT: ${LOGIN_CONCURRENCY_LIMIT:-true}
+      LOGIN_MAX_CONCURRENT_HASHES: ${LOGIN_MAX_CONCURRENT_HASHES:-4}
+      LOGIN_MAX_QUEUED_HASHES: ${LOGIN_MAX_QUEUED_HASHES:-4}
+      LOGIN_RETRY_AFTER_SECONDS: ${LOGIN_RETRY_AFTER_SECONDS:-1}
+      # Bound the rate of login attempts per account and per source address.
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-true}
+      LOGIN_RATE_LIMIT_WINDOW_SECONDS: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:-60}
+      LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT: ${LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT:-3}
+      LOGIN_RATE_LIMIT_MAX_PER_ADDRESS: ${LOGIN_RATE_LIMIT_MAX_PER_ADDRESS:-6}
+      MIGRATIONS_ON_START: "true"
+      # Required since the authentication brick. Read from .env; never commit a
+      # real secret.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:3001:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "docker/healthcheck.mjs"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+volumes:
+  knee_postgres_data:

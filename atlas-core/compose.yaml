@@ -1,0 +1,105 @@
+# Local demonstration deployment: PostgreSQL + API.
+# Copy .env.example to .env and adapt the values before starting. Secrets come
+# from the environment, never from this file.
+#
+# On a shared lab machine: ports bind to 127.0.0.1, containers have CPU and
+# memory limits, and `restart: "no"` means nothing restarts on its own. Stop
+# and remove with: docker compose -p atlas-core down -v
+name: atlas-core
+
+services:
+  db:
+    image: postgres:18.7
+    cpus: "2.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    restart: "no"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-atlas}
+      POSTGRES_USER: ${POSTGRES_USER:-atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT_LOCAL:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      # `pg_isready` returns 0 when PostgreSQL accepts connections.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    build:
+      context: .
+      target: production
+    cpus: "2.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    restart: "no"
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # The `db` host is the service name on the Compose network.
+      DATABASE_URL: postgres://${POSTGRES_USER:-atlas}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}@db:5432/${POSTGRES_DB:-atlas}
+      DATABASE_LOGGING: ${DATABASE_LOGGING:-false}
+      DB_POOL_MAX: ${DB_POOL_MAX:-20}
+      DB_INSTRUMENTATION: ${DB_INSTRUMENTATION:-false}
+      DB_INSTRUMENTATION_DEBUG: ${DB_INSTRUMENTATION_DEBUG:-false}
+      HASH_INSTRUMENTATION: ${HASH_INSTRUMENTATION:-false}
+      UV_THREADPOOL_SIZE: ${UV_THREADPOOL_SIZE:-4}
+      LOGIN_CONCURRENCY_LIMIT: ${LOGIN_CONCURRENCY_LIMIT:-true}
+      LOGIN_MAX_CONCURRENT_HASHES: ${LOGIN_MAX_CONCURRENT_HASHES:-4}
+      LOGIN_MAX_QUEUED_HASHES: ${LOGIN_MAX_QUEUED_HASHES:-4}
+      LOGIN_RETRY_AFTER_SECONDS: ${LOGIN_RETRY_AFTER_SECONDS:-1}
+      # N1-4: slow login rate limit per account and per source address.
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-true}
+      LOGIN_RATE_LIMIT_WINDOW_SECONDS: ${LOGIN_RATE_LIMIT_WINDOW_SECONDS:-60}
+      LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT: ${LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT:-3}
+      LOGIN_RATE_LIMIT_MAX_PER_ADDRESS: ${LOGIN_RATE_LIMIT_MAX_PER_ADDRESS:-6}
+      MIGRATIONS_ON_START: ${MIGRATIONS_ON_START:-true}
+      # A real deployment must provide a random 32+ character secret from the
+      # host environment (see .env.example), never from this file.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (see .env.example)}
+      JWT_ACCESS_TTL_SECONDS: ${JWT_ACCESS_TTL_SECONDS:-900}
+      JWT_REFRESH_TTL_SECONDS: ${JWT_REFRESH_TTL_SECONDS:-2592000}
+      ARGON2_MEMORY_KIB: ${ARGON2_MEMORY_KIB:-19456}
+      ARGON2_TIME_COST: ${ARGON2_TIME_COST:-2}
+      ARGON2_PARALLELISM: ${ARGON2_PARALLELISM:-1}
+    ports:
+      - "127.0.0.1:${PORT_LOCAL:-3000}:3000"
+    # Defence in depth: the application writes nothing to disk and needs no
+    # privileges. `/tmp` stays writable for Node.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "docker/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  postgres_data:

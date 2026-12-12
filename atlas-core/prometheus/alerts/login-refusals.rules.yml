@@ -1,0 +1,87 @@
+# Prometheus alerting rules for the observable login refusals (N1-5).
+#
+# They read the counters exposed by `GET /metrics`:
+#   - login_rate_limited_total{axis="account"|"address"}  (N1-4 slow rate limit)
+#   - login_busy_total                                    (N1-3 concurrency gate)
+#
+# Labels are fixed on purpose: `axis` is the only label on the rate-limit
+# counter and the busy counter has none. The email and the source address are
+# never labels, so the number of series is constant (three) whatever the load.
+#
+# Thresholds, justified by the measurements of 10-12 December 2026:
+#   - Legitimate traffic: 168 legitimate logins (48 baseline + 120 during the
+#     slow attack) produced 0 rate-limit refusals and 0 busy refusals in the
+#     "on" control. The "off" control saw a single busy refusal, attributed to
+#     the shared machine de labo noise. The thresholds below are at least ten times that
+#     noise, so a normal user fumbling a password does not page anyone.
+#   - Slow attack (N1-4, host): 300 guesses in 30 s, 180 refused by the rate
+#     limiter (20 addresses x 6 admitted = 120 admitted). That is ~6 refusals/s
+#     and ~1800 per 5 minutes, far above the 30/5m address threshold. The
+#     per-account threshold (10/5m) is above a single user's three bad tries
+#     and below the ~600 refused guesses/min a single-account guessing run
+#     produces.
+#   - Burst (N1-4, host): 17157 refusals by the rate limiter in one burst, and
+#     9730 busy refusals when the rate limiter was off. Both are orders of
+#     magnitude above every threshold here.
+#   - Argon2id parameters are not touched by this brick: m = 19456 KiB, t = 2,
+#     p = 1 (OWASP). Only the refusals are counted.
+#
+# A short burst below the `for:` durations is still counted and visible in
+# `increase(...)`; the alert fires only when the behaviour is sustained, so a
+# one-off scan or a single NAT does not page on its own.
+
+groups:
+  - name: atlas-core-login-refusals
+    interval: 30s
+    rules:
+      - alert: AtlasLoginRateLimitedByAccount
+        expr: sum(increase(login_rate_limited_total{axis="account"}[5m])) >= 10
+        for: 2m
+        labels:
+          severity: warning
+          service: atlas-core
+          signal: login-rate-limited
+        annotations:
+          summary: "Repeated login refusals on the account axis"
+          description: >-
+            {{ $value | humanize }} login attempts were refused by the
+            per-account rate limit in the last 5 minutes. Legitimate traffic
+            measured on 10-12 December produced none; a sustained rate above
+            10 per 5 minutes suggests password guessing against one or more
+            accounts. Check the source distribution from the proxy logs; the
+            metric deliberately carries no email.
+
+      - alert: AtlasLoginRateLimitedByAddress
+        expr: sum(increase(login_rate_limited_total{axis="address"}[5m])) >= 30
+        for: 2m
+        labels:
+          severity: warning
+          service: atlas-core
+          signal: login-rate-limited
+        annotations:
+          summary: "Repeated login refusals on the source-address axis"
+          description: >-
+            {{ $value | humanize }} login attempts were refused by the
+            per-address rate limit in the last 5 minutes. The measured slow
+            attack produced about 1800 per 5 minutes; a single NAT at 6
+            logins/min can reach 30 per 5 minutes, so this also flags an
+            address cap that may be too tight for a shared office. The metric
+            carries no address: pivot on proxy or access logs.
+
+      - alert: AtlasLoginBusySustained
+        expr: sum(increase(login_busy_total[5m])) >= 10
+        for: 2m
+        labels:
+          severity: warning
+          service: atlas-core
+          signal: login-busy
+        annotations:
+          summary: "Login concurrency gate is refusing sustained traffic"
+          description: >-
+            {{ $value | humanize }} login attempts were refused by the N1-3
+            concurrency gate in the last 5 minutes. The realistic 70/20/10 mix
+            measured 0 busy refusals; the shared machine de labo produced at most 1 in a
+            control run. A sustained rate above 10 per 5 minutes means the
+            login burst is larger than 4 concurrent hashes plus 4 queued.
+            Consider whether this is an attack or a legitimate peak before
+            raising LOGIN_MAX_CONCURRENT_HASHES; do not lower Argon2id.

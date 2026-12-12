@@ -1,0 +1,38 @@
+# Throwaway PostgreSQL for integration and e2e tests.
+# - Port 55433 on 127.0.0.1 only, so it never clashes with the dev database on
+#   55432 or with a production service.
+# - CPU and memory limits, no restart, rotated logs.
+# - Data lives in tmpfs: the database disappears with the container.
+#
+# Start:  docker compose -p atlas-core-test -f compose.test.yaml up -d --wait
+# Stop:   docker compose -p atlas-core-test -f compose.test.yaml down -v --remove-orphans
+# Then:   TEST_DATABASE_URL=postgres://atlas:${POSTGRES_PASSWORD}@127.0.0.1:55433/atlas_test \
+#         nice -n 19 npm run test:integration
+name: atlas-core-test
+
+services:
+  db:
+    image: postgres:18.7
+    cpus: "2.0"
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    restart: "no"
+    environment:
+      POSTGRES_DB: atlas_test
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:55433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"

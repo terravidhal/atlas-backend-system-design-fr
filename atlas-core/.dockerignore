@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+.pgdata
+.pgdata-test
+*.tsbuildinfo
+.env
+.env.*
