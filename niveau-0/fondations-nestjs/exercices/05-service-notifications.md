@@ -774,7 +774,7 @@ des priorités peut suffire ; je le réévalue avec les mesures.
 | Twilio — sécurité | <https://www.twilio.com/docs/usage/security> | signature et bonnes pratiques |
 | Firebase Cloud Messaging | <https://firebase.google.com/docs/cloud-messaging> | notifications push |
 | SendGrid — documentation | <https://docs.sendgrid.com/> | e-mail transactionnel et webhooks |
-| Gmail — règles pour les expéditeurs | <https://support.google.com/mail/answer/81126> | réputation et bonnes pratiques |
+| Google — règles pour les expéditeurs | <https://support.google.com/mail/answer/81126> | réputation et bonnes pratiques |
 | RFC 5321 — SMTP | <https://www.rfc-editor.org/rfc/rfc5321.html> | protocole d'envoi |
 | RFC 5322 — format des messages | <https://www.rfc-editor.org/rfc/rfc5322.html> | en-têtes et corps |
 | RFC 7208 — SPF | <https://www.rfc-editor.org/rfc/rfc7208.html> | authentifier le domaine |
