@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-prets}
       POSTGRES_USER: ${POSTGRES_USER:-prets}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_seulement}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -34,7 +34,7 @@ services:
       NODE_ENV: production
       PORT: 3000
       # L'hôte `db` est le nom du service dans le réseau Compose.
-      DATABASE_URL: postgres://${POSTGRES_USER:-prets}:${POSTGRES_PASSWORD:-dev_seulement}@db:5432/${POSTGRES_DB:-prets}
+      DATABASE_URL: postgres://${POSTGRES_USER:-prets}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}@db:5432/${POSTGRES_DB:-prets}
       DATABASE_LOGGING: ${DATABASE_LOGGING:-false}
       MIGRATIONS_AU_DEMARRAGE: ${MIGRATIONS_AU_DEMARRAGE:-true}
     ports:

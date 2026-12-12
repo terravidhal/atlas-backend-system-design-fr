@@ -125,7 +125,7 @@ les tests e2e.
 | `DATABASE_LOGGING` | non | `false` | Affiche les requêtes SQL de TypeORM |
 | `POSTGRES_DB` | non | `prets` | Base créée par `docker compose` |
 | `POSTGRES_USER` | non | `prets` | Utilisateur créé par `docker compose` |
-| `POSTGRES_PASSWORD` | non | `dev_seulement` | Mot de passe local de `docker compose`, jamais un secret de production |
+| `POSTGRES_PASSWORD` | non | `POSTGRES_PASSWORD` | Mot de passe local de `docker compose`, jamais un secret de production |
 
 ### Priorité des fichiers
 

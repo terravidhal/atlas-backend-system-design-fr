@@ -271,7 +271,7 @@ requêtes prévues.
 
 ```bash
 npm run migration:run
-psql "postgres://prets:dev_seulement@localhost:5432/prets" -c "\d emprunt"
+psql "postgres://prets:<mot-de-passe>@localhost:5432/prets" -c "\d emprunt"
 ```
 
 La contrainte `pas_de_chevauchement` doit apparaître. Le test e2e la vérifiera

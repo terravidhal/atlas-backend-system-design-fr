@@ -139,7 +139,7 @@ de code, relue et testée.
 Sont versionnés :
 
 - `.env.example` avec des noms de variables et des valeurs de développement
-  manifestement fausses (`dev_seulement`) ;
+  manifestement fausses (`POSTGRES_PASSWORD`) ;
 - le code qui lit les variables ;
 - les tests qui utilisent des valeurs locales.
 

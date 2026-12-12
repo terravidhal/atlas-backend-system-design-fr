@@ -12,7 +12,7 @@ import {
   construireConfiguration,
 } from './configuration.js';
 
-const URL_VALIDE = 'postgres://prets:dev_seulement@localhost:5432/prets';
+const URL_VALIDE = 'postgres://prets:fixture@localhost:5432/prets';
 const URL_SANS_ESPACE = URL_VALIDE;
 let environnementInitial: NodeJS.ProcessEnv;
 

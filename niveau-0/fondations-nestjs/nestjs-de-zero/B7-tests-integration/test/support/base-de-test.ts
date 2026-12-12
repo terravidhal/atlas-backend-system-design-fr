@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 import EmbeddedPostgres from 'embedded-postgres';
 import { DataSource } from 'typeorm';
@@ -9,6 +10,7 @@ export interface BaseDeTest {
   url: string;
 }
 
+const MOT_DE_PASSE = randomUUID();
 const DOSSIER = './.pgdata-test';
 const PORT = 55432;
 const NOM_BASE = 'prets_test';
@@ -22,7 +24,7 @@ export async function demarrerBaseDeTest(): Promise<BaseDeTest> {
   const pg = new EmbeddedPostgres({
     databaseDir: DOSSIER,
     user: 'prets',
-    password: 'dev_seulement',
+    password: MOT_DE_PASSE,
     port: PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -33,7 +35,7 @@ export async function demarrerBaseDeTest(): Promise<BaseDeTest> {
   await pg.start();
   await pg.createDatabase(NOM_BASE);
 
-  const url = `postgres://prets:dev_seulement@localhost:${PORT}/${NOM_BASE}`;
+  const url = `postgres://prets:${MOT_DE_PASSE}@localhost:${PORT}/${NOM_BASE}`;
   process.env.DATABASE_URL = url;
 
   const dataSource = new DataSource(construireOptionsBase());

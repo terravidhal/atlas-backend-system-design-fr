@@ -47,10 +47,10 @@ docker compose logs -f postgres
 ### Se connecter
 
 ```bash
-psql "postgres://prets:dev_seulement@localhost:5432/prets"
+psql "postgres://prets:<mot-de-passe>@localhost:5432/prets"
 ```
 
-Le mot de passe `dev_seulement` est une valeur de développement, pas un secret
+Le mot de passe `POSTGRES_PASSWORD` est une valeur de développement, pas un secret
 réel. Pour une autre valeur, copie `.env.example` vers `.env` et change
 `POSTGRES_PASSWORD`. Le fichier `.env` est ignoré par Git.
 
@@ -114,7 +114,7 @@ avec `Ctrl+C`.
 ### Se connecter
 
 ```bash
-psql "postgres://prets:dev_seulement@localhost:5432/prets"
+psql "postgres://prets:<mot-de-passe>@localhost:5432/prets"
 ```
 
 ## 4. Variables d'environnement
@@ -128,8 +128,8 @@ Le fichier `.env.example` contient :
 ```dotenv
 POSTGRES_DB=prets
 POSTGRES_USER=prets
-POSTGRES_PASSWORD=dev_seulement
-DATABASE_URL=postgres://prets:dev_seulement@localhost:5432/prets
+POSTGRES_PASSWORD=<valeur de .env.example>
+DATABASE_URL=postgres://prets:<mot-de-passe>@localhost:5432/prets
 DATABASE_LOGGING=false
 PORT=3000
 ```

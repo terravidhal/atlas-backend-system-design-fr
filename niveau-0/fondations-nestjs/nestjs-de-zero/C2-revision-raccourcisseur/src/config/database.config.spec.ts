@@ -5,7 +5,7 @@ import {
   optionsDepuisEnvironnement,
 } from './database.config.js';
 
-const URL_VALIDE = 'postgres://raccourcisseur:dev_seulement@localhost:5432/raccourcisseur';
+const URL_VALIDE = 'postgres://raccourcisseur:fixture@localhost:5432/raccourcisseur';
 
 let environnementInitial: NodeJS.ProcessEnv;
 

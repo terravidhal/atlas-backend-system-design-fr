@@ -49,10 +49,10 @@ docker compose logs -f postgres
 ### Se connecter
 
 ```bash
-psql "postgres://prets:dev_seulement@localhost:5432/prets"
+psql "postgres://prets:<mot-de-passe>@localhost:5432/prets"
 ```
 
-Le mot de passe `dev_seulement` est une valeur de développement, pas un secret
+Le mot de passe `POSTGRES_PASSWORD` est une valeur de développement, pas un secret
 réel. Pour une autre valeur, copie `.env.example` vers `.env` et change
 `POSTGRES_PASSWORD`. Le fichier `.env` est ignoré par Git.
 
@@ -109,7 +109,7 @@ import EmbeddedPostgres from 'embedded-postgres';
 const pg = new EmbeddedPostgres({
   databaseDir: './.pgdata',
   user: 'prets',
-  password: 'dev_seulement',
+  password: '<mot-de-passe>',
   port: 5432,
   persistent: true,
   autoRehydrateSymlinks: true,
@@ -140,7 +140,7 @@ Garde le processus actif pendant que tu travailles. Pour l'arrêter, utilise
 ### Se connecter
 
 ```bash
-psql "postgres://prets:dev_seulement@localhost:5432/prets"
+psql "postgres://prets:<mot-de-passe>@localhost:5432/prets"
 ```
 
 ## 4. Variables d'environnement
@@ -151,8 +151,8 @@ code. Exemple de fichier `.env.example` :
 ```dotenv
 POSTGRES_DB=prets
 POSTGRES_USER=prets
-POSTGRES_PASSWORD=dev_seulement
-DATABASE_URL=postgres://prets:dev_seulement@localhost:5432/prets
+POSTGRES_PASSWORD=<valeur de .env.example>
+DATABASE_URL=postgres://prets:<mot-de-passe>@localhost:5432/prets
 PORT=3000
 ```
 

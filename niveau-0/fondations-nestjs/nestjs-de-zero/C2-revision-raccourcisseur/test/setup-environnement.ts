@@ -3,4 +3,4 @@
 // PostgreSQL jetable déjà utilisé depuis B7. Aucune valeur de production.
 process.env.NODE_ENV = 'test';
 process.env.DATABASE_URL ??=
-  'postgres://raccourcisseur:dev_seulement@localhost:55432/raccourcisseur_test';
+  'postgres://raccourcisseur:fixture@localhost:55432/raccourcisseur_test';

@@ -566,7 +566,7 @@ accepter une page d'erreur renvoyée par un proxy.
 qu'il soit « prêt ». `condition: service_healthy` attend le healthcheck.
 
 **Piège.** Mettre `POSTGRES_PASSWORD` dans un fichier commité. Ici, la valeur
-`dev_seulement` est une valeur de démonstration, jamais un secret réel.
+`POSTGRES_PASSWORD` est une valeur de démonstration, jamais un secret réel.
 
 ### `src/sante/sante.service.ts`
 

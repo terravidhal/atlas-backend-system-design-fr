@@ -23,7 +23,7 @@ export function lireUrlBase(): string {
     adresse = new URL(url);
   } catch {
     throw new Error(
-      'DATABASE_URL est mal formée. Exemple : postgres://prets:dev_seulement@localhost:5432/prets',
+      'DATABASE_URL est mal formée. Exemple : postgres://prets:fixture@localhost:5432/prets',
     );
   }
 

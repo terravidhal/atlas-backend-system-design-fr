@@ -167,7 +167,7 @@ export function validerEnvironnement(
     adresse = new URL(url);
   } catch {
     throw new Error(
-      'Configuration invalide : DATABASE_URL est mal formée. Exemple : postgres://raccourcisseur:dev_seulement@localhost:5432/raccourcisseur',
+      'Configuration invalide : DATABASE_URL est mal formée. Exemple : postgres://raccourcisseur:fixture@localhost:5432/raccourcisseur',
     );
   }
 

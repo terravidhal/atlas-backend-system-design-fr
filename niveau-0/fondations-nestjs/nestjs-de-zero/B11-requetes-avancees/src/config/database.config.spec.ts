@@ -3,7 +3,7 @@ import {
   optionsDepuisEnvironnement,
 } from './database.config.js';
 
-const URL_VALIDE = 'postgres://prets:dev_seulement@localhost:5432/prets';
+const URL_VALIDE = 'postgres://prets:fixture@localhost:5432/prets';
 
 let environnementInitial: NodeJS.ProcessEnv;
 

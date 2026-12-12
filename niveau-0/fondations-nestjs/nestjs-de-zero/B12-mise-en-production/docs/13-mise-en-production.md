@@ -203,7 +203,7 @@ Règles de secrets :
 - un secret commité reste dans l'historique Git : il faut le révoquer, pas
   seulement le supprimer.
 
-Le mot de passe `dev_seulement` de `docker-compose.yml` est une valeur de
+Le mot de passe `POSTGRES_PASSWORD` de `docker-compose.yml` est une valeur de
 démonstration. Il ne doit jamais servir sur un serveur exposé.
 
 ## 7. Ordre de démarrage avec Compose

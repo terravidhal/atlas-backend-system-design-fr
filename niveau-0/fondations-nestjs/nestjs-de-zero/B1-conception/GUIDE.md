@@ -854,7 +854,7 @@ répond à une contrainte du projet.
 - Si Docker est accessible : `docker compose up -d`.
 - Sinon : `embedded-postgres@18.7.0-beta.19`, avec un script Node local.
 
-**À retenir.** Le mot de passe `dev_seulement` du fichier Compose est une valeur
+**À retenir.** Le mot de passe `POSTGRES_PASSWORD` du fichier Compose est une valeur
 de développement. Un vrai secret ne va jamais dans le dépôt.
 
 **Piège.** Lancer Docker Compose et `embedded-postgres` en même temps sur le port

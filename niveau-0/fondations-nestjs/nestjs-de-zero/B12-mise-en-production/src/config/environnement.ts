@@ -167,7 +167,7 @@ export function validerEnvironnement(
     adresse = new URL(url);
   } catch {
     throw new Error(
-      'Configuration invalide : DATABASE_URL est mal formée. Exemple : postgres://prets:dev_seulement@localhost:5432/prets',
+      'Configuration invalide : DATABASE_URL est mal formée. Exemple : postgres://prets:fixture@localhost:5432/prets',
     );
   }
 

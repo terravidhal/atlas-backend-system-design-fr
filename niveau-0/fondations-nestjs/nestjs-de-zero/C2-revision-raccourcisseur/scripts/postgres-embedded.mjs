@@ -2,6 +2,17 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import EmbeddedPostgres from 'embedded-postgres';
 
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // Pas de fichier .env : on utilise les variables déjà présentes.
+}
+const password = process.env.POSTGRES_PASSWORD;
+if (!password) {
+  console.error('Copie .env.example vers .env (POSTGRES_PASSWORD), puis relance.');
+  process.exit(1);
+}
+
 // Option B : PostgreSQL local sans Docker.
 // Lancement : npm run db:start
 // Arrêt : Ctrl+C dans le terminal, ou npm run db:stop depuis un autre terminal.
@@ -15,7 +26,7 @@ const port = Number(process.env.PGPORT ?? 5432);
 const pg = new EmbeddedPostgres({
   databaseDir: dossier,
   user: 'raccourcisseur',
-  password: 'dev_seulement',
+  password,
   port,
   persistent: true,
   autoRehydrateSymlinks: true,

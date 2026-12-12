@@ -12,7 +12,7 @@ import {
   construireConfiguration,
 } from './configuration.js';
 
-const URL_VALIDE = 'postgres://raccourcisseur:dev_seulement@localhost:5432/raccourcisseur';
+const URL_VALIDE = 'postgres://raccourcisseur:fixture@localhost:5432/raccourcisseur';
 const URL_SANS_ESPACE = URL_VALIDE;
 let environnementInitial: NodeJS.ProcessEnv;
 
