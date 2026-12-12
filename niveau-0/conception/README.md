@@ -40,7 +40,7 @@ flowchart LR
     C -.->|"la méthode sert aussi"| CAP["Chaque capstone<br/>de l'atlas"]
 ```
 
-La méthode complète du projet est dans `../METHODE.md`. Ce dossier en développe la
+La méthode complète du projet est dans `../../programme/METHODE.md`. Ce dossier en développe la
 **phase amont** : les étapes 1 (exigences) et 4 (modèle de données), plus les décisions
 qui les précèdent.
 

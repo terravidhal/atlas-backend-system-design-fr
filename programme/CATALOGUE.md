@@ -152,8 +152,6 @@ Les fiches renvoient à ces codes. Le détail (lien, édition, date, vérificati
 | `S-VLLM` | vLLM Blog | §2.6 |
 | `S-PAGED` | PagedAttention (arXiv) | §2.6 |
 | `S-ANYSCALE` | Anyscale — continuous batching | §2.6 |
-| `S-ANTHROPIC` | Anthropic Engineering | §2.6 |
-| `S-OPENAI-K8S` | OpenAI — Kubernetes à 7 500 nœuds | §2.6 |
 | `S-HF` | Hugging Face Blog | §2.6 |
 | `S-STRIPE-RL` | Stripe — rate limiters | §2.7 |
 | `S-STRIPE-MIG` | Stripe — online migrations | §2.7 |
@@ -864,7 +862,7 @@ flowchart LR
 - **Fonctionnement** : une réponse HTTP reste ouverte et envoie des événements texte. Le navigateur les reçoit et peut se reconnecter automatiquement avec un identifiant de reprise.
 - **Compromis** : unidirectionnel seulement, texte, et une connexion par client. Les proxies doivent être configurés pour ne pas tamponner. Le nombre de connexions reste un coût.
 - **Quand ne pas l'utiliser** : besoin de messages client → serveur fréquents (WebSocket), ou flux binaire.
-- **Source** : `S-HPBN` (chapitre SSE), `S-RFC6455` (comparaison), `S-ANTHROPIC` (streaming de réponses), `S-VLLM`.
+- **Source** : `S-HPBN` (chapitre SSE), `S-RFC6455` (comparaison), `S-VLLM`.
 - **Simuler et mesurer** : mesurer le temps jusqu'au premier événement, le débit d'événements, la mémoire par connexion et le comportement à la reconnexion. Vérifier qu'un proxy ne retient pas les événements.
 
 ### 7.6 Webhooks
@@ -965,7 +963,7 @@ flowchart TD
 - **Fonctionnement** : services autonomes, déployés séparément, communiquant par API ou événements. Chaque service possède ses données. L'infrastructure doit suivre : découverte, passerelle, observabilité, CI/CD, environnements.
 - **Compromis** : latence réseau, cohérence à terme, debugging distribué, duplication, coût d'exploitation. Un mauvais découpage crée un « monolithe distribué ». La migration demande des années.
 - **Quand ne pas l'utiliser** : petite équipe, domaine mal compris, absence d'observabilité et de CI/CD, ou monolithe modulaire qui suffit. Ne pas commencer par des microservices.
-- **Source** : `S-BM2`, `S-M2M`, `S-MP`, `S-SAHP`, `S-FOWLER-MICRO`, `S-UBER` (DOMA), `S-OPENAI-K8S`.
+- **Source** : `S-BM2`, `S-M2M`, `S-MP`, `S-SAHP`, `S-FOWLER-MICRO`, `S-UBER` (DOMA).
 - **Simuler et mesurer** : mesurer le nombre d'appels réseau par parcours, la latence p95 de bout en bout, le taux d'échec partiel et le rayon d'action d'une panne. Comparer avec un monolithe modulaire sur le même parcours. Le critère est le gain d'autonomie, pas le nombre de services.
 
 ### 8.5 Service mesh
@@ -1092,7 +1090,7 @@ flowchart LR
 - **Fonctionnement** : le serveur envoie les tokens au fur et à mesure, souvent via SSE ou WebSocket. Le client affiche progressivement. La génération peut être annulée par le client.
 - **Compromis** : il faut gérer la reconnexion, l'annulation, les erreurs en cours de flux et le buffering des proxies. Le débit perçu dépend du premier token. Un flux interrompu peut laisser une réponse partielle.
 - **Quand ne pas l'utiliser** : réponse courte ou traitement par lots où l'utilisateur n'attend pas en direct.
-- **Source** : `S-ANTHROPIC`, `S-VLLM`, `S-HPBN` (SSE), `S-HF`.
+- **Source** : `S-VLLM`, `S-HPBN` (SSE), `S-HF`.
 - **Simuler et mesurer** : mesurer le temps jusqu'au premier token, l'intervalle entre tokens, le temps total et le taux d'annulation. Vérifier qu'un proxy ne retient pas le flux. Le critère est la perception de réactivité, pas seulement le débit global.
 
 ### 10.3 Files GPU
@@ -1101,7 +1099,7 @@ flowchart LR
 - **Fonctionnement** : une file (par modèle, par priorité, par locataire) alimente les workers GPU. Le batching regroupe les requêtes compatibles. Les limites par locataire évitent qu'un client affame les autres. Les requêtes peuvent expirer ou être annulées.
 - **Compromis** : l'attente en file s'ajoute à la latence. Un lot trop gros retarde les petites requêtes. La priorité peut affamer les basses. La capacité GPU est chère et peu élastique.
 - **Quand ne pas l'utiliser** : très faible charge sans contention, ou traitement hors ligne où la latence importe peu. Même alors, une limite évite l'emballement.
-- **Source** : `S-VLLM`, `S-ANYSCALE`, `S-PAGED`, `S-RAY`, `S-AMZ` (backlogs et fairness), `S-OPENAI-K8S`.
+- **Source** : `S-VLLM`, `S-ANYSCALE`, `S-PAGED`, `S-RAY`, `S-AMZ` (backlogs et fairness).
 - **Simuler et mesurer** : simuler des workers à capacité limitée, mesurer le temps d'attente, le débit, le taux d'expiration et l'équité entre locataires. Tester plusieurs tailles de lot et politiques de priorité. Le critère est la latence p95 par classe de service.
 
 ### 10.4 RAG (retrieval-augmented generation)
@@ -1110,7 +1108,7 @@ flowchart LR
 - **Fonctionnement** : on découpe les documents en morceaux, on calcule des vecteurs, on les indexe. À la question, on recherche les morceaux proches, on les ajoute au prompt, puis le modèle génère une réponse ancrée. Un reranker peut améliorer la sélection.
 - **Compromis** : la qualité dépend du découpage, de l'index et de la recherche. Le contexte coûte des tokens et de la latence. Les documents changent, il faut réindexer. La recherche vectorielle seule ne remplace pas la recherche lexicale.
 - **Quand ne pas l'utiliser** : réponse contenue dans le prompt, tâche créative sans besoin de faits, ou absence de documents fiables. Ne pas ajouter du RAG pour masquer un mauvais modèle.
-- **Source** : `S-MLS`, `S-ANTHROPIC`, `S-HF`, `S-VLLM`, `S-ELASTIC` (vector search), `S-OS`.
+- **Source** : `S-MLS`, `S-HF`, `S-VLLM`, `S-ELASTIC` (vector search), `S-OS`.
 - **Simuler et mesurer** : indexer un petit corpus, mesurer le temps de recherche, le nombre de documents pertinents retrouvés, la taille du contexte et la latence de bout en bout. Comparer avec et sans reranker. Le critère est la qualité de réponse mesurée sur un jeu de questions, pas la vitesse seule.
 
 ### 10.5 Cache sémantique
@@ -1119,7 +1117,7 @@ flowchart LR
 - **Fonctionnement** : on calcule l'embedding de la question, on cherche une question proche déjà répondue, et on renvoie la réponse si la similarité dépasse un seuil. Sinon on appelle le modèle et on stocke le couple.
 - **Compromis** : un seuil trop bas renvoie une réponse fausse ; trop haut, le cache ne sert presque jamais. Les réponses dépendent du contexte et de la fraîcheur. L'invalidation est difficile. La similarité vectorielle n'est pas une garantie d'équivalence.
 - **Quand ne pas l'utiliser** : réponses personnalisées, données fraîches, ou questions où une réponse approchante est dangereuse. Ne pas activer sans mesure du taux d'erreur.
-- **Source** : **non couvert par une entrée dédiée de `SOURCES.md`**. Sources les plus proches : `S-VLLM`, `S-ANTHROPIC`, `S-HF`, `S-MLS`. À traiter comme **non vérifié** pour les détails du cache sémantique.
+- **Source** : **non couvert par une entrée dédiée de `SOURCES.md`**. Sources les plus proches : `S-VLLM`, `S-HF`, `S-MLS`. À traiter comme **non vérifié** pour les détails du cache sémantique.
 - **Simuler et mesurer** : construire un petit jeu de questions et de réponses de référence, mesurer le taux de succès, le taux de réponse fausse et le gain de latence. Le critère est zéro réponse fausse sur les cas critiques ; sinon, désactiver.
 
 ---
@@ -1276,7 +1274,7 @@ flowchart LR
 - **Fonctionnement** : des objets décrivent l'état désiré (Deployment, Service, Ingress, ConfigMap). Le contrôleur observe et corrige l'écart. Les sondes décident du trafic et des redémarrages. Les ressources et les quotas limitent l'impact.
 - **Compromis** : courbe d'apprentissage, complexité du réseau et du stockage, coût de contrôle. Un cluster mal dimensionné ou mal surveillé devient une source de panne. Tous les services n'ont pas besoin de Kubernetes.
 - **Quand ne pas l'utiliser** : un seul service, une seule machine, ou équipe sans temps pour l'exploiter. `k3s` sur la machine de labo est un laboratoire, pas une obligation de production.
-- **Source** : `S-K8S`, `S-K3S`, `S-KIND`, `S-CNCF`, `S-OPENAI-K8S` (problèmes à grande échelle), `S-BM2`.
+- **Source** : `S-K8S`, `S-K3S`, `S-KIND`, `S-CNCF`, `S-BM2`.
 - **Simuler et mesurer** : plus tard, sur `k3s`, mesurer le temps de démarrage d'un pod, le temps de déploiement, le comportement d'une sonde mal réglée et l'impact d'une limite mémoire trop basse. Le critère est la stabilité, pas le nombre d'objets.
 
 ### 13.3 Blue/green
@@ -1490,7 +1488,7 @@ Cette section relie chaque type de produit aux familles et aux patterns les plus
 | Streaming vidéo type Netflix/YouTube | Cache, données, temps réel, déploiement | CDN, cache segments, HLS/DASH, stockage objet, encodage, réplicas | `S-NETFLIX-OC`, `S-NETFLIX`, `S-DASHIF`, `S-RFC8216`, `S-HPBN`, `S-SPOTIFY` |
 | Visioconférence type Zoom | Temps réel, résilience, API | SFU/MCU, signalisation, TURN, perte réseau, salle d'attente | `S-WEBRTC`, `S-RFC8825`, `S-RFC8826`, `S-LIVEKIT`, `S-JITSI`, `S-PION`, `S-MEDIASOUP` |
 | Chat type Discord/WhatsApp | Messagerie, données, temps réel, cache | WebSocket à grande échelle, stockage de messages, hot partitions, présence, cache | `S-DISCORD-B`, `S-DISCORD-T`, `S-SLACK`, `S-SIGNAL`, `S-MATRIX`, `S-RFC6455` |
-| Assistant conversationnel temps réel | ML, API, cache, observabilité | Streaming de tokens, files GPU, RAG, cache sémantique, TTFT, coût par requête | `S-VLLM`, `S-PAGED`, `S-ANYSCALE`, `S-ANTHROPIC`, `S-MLS`, `S-HF` |
+| Assistant conversationnel temps réel | ML, API, cache, observabilité | Streaming de tokens, files GPU, RAG, cache sémantique, TTFT, coût par requête | `S-VLLM`, `S-PAGED`, `S-ANYSCALE`, `S-MLS`, `S-HF` |
 | Paiements | Cohérence, messagerie, sécurité, résilience | Idempotence, outbox, saga, transactions, rate limiting, audit, secrets | `S-STRIPE-IDEM`, `S-STRIPE-MIG`, `S-STRIPE-RL`, `S-MP`, `S-SE3`, `S-PCI` |
 | Recherche | Données, cache, API | Index inversé, analyzers, pertinence, indexation asynchrone, autocomplete | `S-LUCENE`, `S-ELASTIC`, `S-ES`, `S-OS`, `S-MEILI`, `S-TYPESENSE`, `S-SDI1` |
 | Billetterie / forte concurrence | Cohérence, données, résilience, cache | Transactions, verrouillage, file d'attente virtuelle, inventaire, rate limiting | `S-SDI2`, `S-QUEUEIT`, `S-SEATGEEK`, `S-BOOKING`, `S-STRIPE-RL` |
@@ -1699,7 +1697,7 @@ flowchart TD
 |---|---|---|---|
 | GraphQL | Non couvert par une entrée dédiée | `S-AIP`, `S-ZALANDO-API`, `S-BM2` | Ajouter une source vérifiée avant de publier un cours |
 | Feature flags | Non couvert par une entrée dédiée | `S-SREW`, `S-BM2` | Idem |
-| Cache sémantique | Non couvert par une entrée dédiée | `S-VLLM`, `S-ANTHROPIC`, `S-HF` | Idem |
+| Cache sémantique | Non couvert par une entrée dédiée | `S-VLLM`, `S-HF` | Idem |
 | OAuth/OIDC (RFC) | Non listé dans `SOURCES.md` | `S-OWASP-CS`, `S-SE3` | Vérifier les RFC avant de citer un numéro |
 | PACELC | Non couvert par une entrée dédiée | `S-DDIA`, `S-UDS` | Utiliser CAP/PACELC comme grille, sans citer un papier non vérifié |
 | CRDT | Couvert par le cours Cambridge | `S-CAMBRIDGE` | Compléter par une source spécialisée vérifiée |

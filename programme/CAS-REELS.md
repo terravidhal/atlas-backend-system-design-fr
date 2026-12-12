@@ -843,15 +843,10 @@ flowchart LR
 | Requêtes quotidiennes Chatbot Arena | 30 000 en moyenne, 60 000 au pic | avec vLLM | [S20] |
 | Gain de débit avec continuous batching | jusqu'à 23× | Anyscale, benchmark | [S21] |
 | Gain vs batching naïf | 8× | continuous batching | [S21] |
-| Taille du cluster Kubernetes OpenAI | 7 500 nœuds | article de 2021 | [S22] |
-| Adresses IP possibles | environ 200 000 | plus grand cluster | [S22] |
-| Heap par serveur API Kubernetes | jusqu'à 70 Go | cluster de 7 500 nœuds | [S22] |
-| Bande passante Internet agrégée | plus de 40 Go/s | pic observé | [S22] |
 
 **Ce que ces chiffres ne disent pas**
 
 - Les gains vLLM et Anyscale sont des **benchmarks** sur un matériel et un modèle donnés. Ils ne se reproduisent pas forcément sur un autre GPU ou un autre modèle.
-- Le cluster OpenAI de 7 500 nœuds est un cluster de recherche, avec des pods qui occupent souvent un nœud entier. Ce n'est pas le cluster Kubernetes d'une API web classique.
 - « 50 % de GPU en moins » pour LMSYS ne signifie pas 50 % de coût en moins pour tout le monde.
 
 ### 6.3 Architecture simplifiée
@@ -938,8 +933,6 @@ Sans GPU, on peut déjà mesurer l'ordonnancement et le streaming avec un faux m
 
 - **[S20]** vLLM Blog, « vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention », 20 juin 2023 : <https://blog.vllm.ai/2023/06/20/vllm.html>.
 - **[S21]** Anyscale, « How continuous batching enables 23x throughput in LLM inference while reducing p50 latency », 22 juin 2023 : <https://www.anyscale.com/blog/continuous-batching-llm-inference>.
-- **[S22]** OpenAI, « Scaling Kubernetes to 7,500 nodes », 25 janvier 2021 : <https://openai.com/index/scaling-kubernetes-to-7500-nodes/>.
-- **[S23]** Anthropic Engineering, index des articles, consulté le 01/12/2026 ; dernier article visible daté du 25 novembre 2026 : <https://www.anthropic.com/engineering>.
 
 ---
 
@@ -1585,8 +1578,6 @@ Tous les liens ci-dessous ont été ouverts avec `webfetch` le 1er décembre 202
 | S19 | Slack, Flannel | <https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale/> | Blog d'ingénierie | 200 | 31 mai 2017, mis à jour le 26 juin 2020 |
 | S20 | vLLM, PagedAttention | <https://blog.vllm.ai/2023/06/20/vllm.html> | Blog d'ingénierie | 200 | 20 juin 2023 |
 | S21 | Anyscale, continuous batching | <https://www.anyscale.com/blog/continuous-batching-llm-inference> | Blog d'ingénierie | 200 | 22 juin 2023 |
-| S22 | OpenAI, Kubernetes 7 500 nœuds | <https://openai.com/index/scaling-kubernetes-to-7500-nodes/> | Blog d'ingénierie | 200 | 25 janvier 2021 |
-| S23 | Anthropic Engineering | <https://www.anthropic.com/engineering> | Blog d'ingénierie | 200 | Dernier article visible le 25 novembre 2026 |
 | S24 | Stripe, rate limiters | <https://stripe.com/blog/rate-limiters> | Blog d'ingénierie | 200 | 30 mars 2017 |
 | S25 | Stripe, online migrations | <https://stripe.com/blog/online-migrations> | Blog d'ingénierie | 200 | 2 février 2017 |
 | S26 | Stripe, idempotent requests | <https://stripe.com/docs/api/idempotent_requests> | Documentation officielle | 200 | Documentation vivante, date non affichée |
@@ -1607,7 +1598,7 @@ Tous les liens ci-dessous ont été ouverts avec `webfetch` le 1er décembre 202
 | S42 | USENIX NSDI 2013, Memcache | <https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala> | Conférence | 200 | 2013 |
 | S43 | Engineering at Meta | <https://engineering.fb.com/> | Blog d'ingénierie | 200 | Page 2026 |
 
-**Liens non retenus** : la page investisseurs d'Uber (S8) a renvoyé 403 ; la page T3 2025 de Meta a renvoyé 429 lors d'un essai, mais la page T1 2025 (S39) a répondu 200 et fournit le chiffre utilisé. Aucun chiffre d'un lien bloqué n'est utilisé comme preuve principale. Le code S38 n'est pas utilisé ; la numérotation suit l'ordre de rédaction.
+**Liens non retenus** : la page investisseurs d'Uber (S8) a renvoyé 403 ; la page T3 2025 de Meta a renvoyé 429 lors d'un essai, mais la page T1 2025 (S39) a répondu 200 et fournit le chiffre utilisé. Aucun chiffre d'un lien bloqué n'est utilisé comme preuve principale. Les codes S22, S23 et S38 ne sont pas utilisés ; la numérotation suit l'ordre de rédaction.
 
 ---
 

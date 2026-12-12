@@ -495,7 +495,7 @@ Les livres de 2003 à 2020 restent utiles pour les **concepts** ; les livres de 
 | Streaming vidéo | Streaming Systems ; High Performance Browser Networking | Netflix Open Connect ; DASH-IF ; RFC 8216 (HLS) | (pas de dépôt unique ; voir RFC et DASH-IF) |
 | Visioconférence | High Performance Browser Networking (WebRTC) ; DDIA (latence, temps réel) | WebRTC RFC 8825/8826 ; LiveKit ; Jitsi | pion/webrtc, livekit, jitsi, versatica/mediasoup |
 | Chat | DDIA (streaming) ; Streaming Systems | Discord « billions » et « trillions » ; Slack Flannel ; Signal ; Matrix | (voir Discord/Slack) |
-| ML temps réel | Machine Learning System Design Interview | vLLM ; PagedAttention ; Anyscale continuous batching ; Anthropic Engineering | vllm, ray |
+| ML temps réel | Machine Learning System Design Interview | vLLM ; PagedAttention ; Anyscale continuous batching | vllm, ray |
 | Paiements | DDIA (transactions) ; Microservices Patterns (sagas) | Stripe (rate limiters, online migrations, idempotence) ; PCI SSC | (voir Stripe) |
 | Recherche | System Design Interview vol. 1 (autocomplete) ; DDIA (index) | Elastic Blog ; OpenSearch Blog ; Algolia Engineering ; Lucene | elasticsearch, meilisearch, typesense, OpenSearch |
 | Billetterie / forte concurrence | System Design Interview vol. 2 (hotel reservation) ; DDIA (transactions) | Queue-it ; SeatGeek ; Booking.com | k6, toxiproxy |
@@ -769,20 +769,6 @@ Les livres de 2003 à 2020 restent utiles pour les **concepts** ; les livres de 
 - **Vérification** : page ouverte le 01/12/2026 ; article daté du 22 juin 2023.
 - **Pourquoi** : explique le continuous batching et les gains de débit.
 - **À lire pour** : servir plusieurs requêtes LLM en même temps sans exploser la latence.
-
-### Anthropic Engineering
-
-- **Lien** : <https://www.anthropic.com/engineering>
-- **Vérification** : page ouverte le 01/12/2026 ; dernier article visible daté du 25/11/2026.
-- **Pourquoi** : articles d'ingénierie sur les systèmes autour des modèles : évaluation, outils, orchestration, fiabilité.
-- **À lire pour** : passer du prototype ML au système exploitable.
-
-### OpenAI — Scaling Kubernetes to 7,500 nodes
-
-- **Lien** : <https://openai.com/index/scaling-kubernetes-to-7500-nodes/>
-- **Vérification** : page ouverte le 01/12/2026 ; article daté du 25 janvier 2021.
-- **Pourquoi** : les problèmes concrets d'un cluster Kubernetes très grand : mise en réseau, stockage, scheduling.
-- **À lire pour** : comprendre pourquoi Kubernetes local et Kubernetes à 7 500 nœuds ne posent pas les mêmes problèmes.
 
 ### Hugging Face Blog
 
@@ -1148,7 +1134,7 @@ Cette table relie les neuf familles de projets aux sources les plus utiles. Elle
 | Streaming vidéo type Netflix / YouTube | Streaming Systems ; High Performance Browser Networking ; System Design Interview vol. 1 (YouTube) | Netflix Open Connect ; DASH-IF ; RFC 8216 ; Spotify | Vitess (YouTube), caches, stockage objet |
 | Visioconférence type Zoom | High Performance Browser Networking (WebRTC) ; DDIA (latence) | WebRTC ; RFC 8825 ; RFC 8826 ; RFC 6455 ; RFC 9000 ; LiveKit ; Jitsi | pion/webrtc, livekit, jitsi, versatica/mediasoup |
 | Chat type Discord / WhatsApp | DDIA (streaming) ; Streaming Systems ; System Design Interview vol. 1 (chat) | Discord billions ; Discord trillions ; Slack Flannel ; Signal ; Matrix | Kafka, ScyllaDB/Cassandra (concepts), Redis, WebSocket |
-| ML temps réel | Machine Learning System Design Interview ; Systems Performance | vLLM ; PagedAttention ; Anyscale ; Anthropic Engineering ; OpenAI Kubernetes | vllm, ray, Triton (non vérifié ici) |
+| ML temps réel | Machine Learning System Design Interview ; Systems Performance | vLLM ; PagedAttention ; Anyscale | vllm, ray, Triton (non vérifié ici) |
 | Paiements | DDIA (transactions) ; Microservices Patterns (sagas) ; Building Secure and Reliable Systems | Stripe rate limiters ; Stripe online migrations ; Stripe idempotence ; PCI SSC | PostgreSQL, outbox, idempotency keys |
 | Recherche | System Design Interview vol. 1 (autocomplete) ; DDIA (index) | Elastic Blog ; OpenSearch Blog ; Algolia Engineering ; Lucene | elasticsearch, meilisearch, typesense, OpenSearch |
 | Billetterie | System Design Interview vol. 2 (hotel reservation) ; DDIA (transactions) | Queue-it ; SeatGeek ; Booking | PostgreSQL, Redis, k6, toxiproxy |

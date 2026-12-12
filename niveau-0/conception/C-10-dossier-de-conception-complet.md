@@ -64,7 +64,7 @@ possible. Le projet B (B1 à B12) reprendra ce dossier puis l'implémentera.
 ## 3. Le dossier complet : arborescence et ordre
 
 Un dossier de conception se range au même endroit pour tous les projets. On
-reprend l'arborescence de `../METHODE.md`, enrichie des modules C-1 à C-9.
+reprend l'arborescence de `../../programme/METHODE.md`, enrichie des modules C-1 à C-9.
 
 ```text
 projet/

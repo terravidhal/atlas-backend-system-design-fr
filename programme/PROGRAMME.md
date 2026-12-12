@@ -1027,7 +1027,7 @@ flowchart LR
 
 ### 4.8 `atlas-assistant` — assistant conversationnel temps réel
 
-**Cas réel de référence** : assistant conversationnel temps réel (`CAS-REELS.md` §6). Sources : `S-VLLM`, `S-PAGED`, `S-ANYSCALE`, `S-ANTHROPIC`, `S-HF`, `S-MLS`, `S-RAY`.
+**Cas réel de référence** : assistant conversationnel temps réel (`CAS-REELS.md` §6). Sources : `S-VLLM`, `S-PAGED`, `S-ANYSCALE`, `S-HF`, `S-MLS`, `S-RAY`.
 
 **Objectifs** :
 

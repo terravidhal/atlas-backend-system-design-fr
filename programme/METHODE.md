@@ -2,7 +2,7 @@
 
 > Pour toi. On apprend le **system design backend** avec NestJS.
 > Pas de front-end : on teste uniquement les API (curl, Postman, Bruno, tests e2e, tests de charge).
-> La méthode complète est ici. `README.md` donne le parcours, `RESSOURCES.md` donne les liens vérifiés.
+> La méthode complète est ici. `README.md` donne le parcours, `SOURCES.md` donne les liens vérifiés.
 
 ---
 

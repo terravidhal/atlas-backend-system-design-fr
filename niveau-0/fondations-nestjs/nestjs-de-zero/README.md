@@ -16,7 +16,7 @@ dossier autonome : on entre dans le dossier, on lance, on lit, on code.
 **Phase 0 terminée** : le socle est en place (index, modèle de chapitre, modèle
 de dépôt, versions figées, ADR sur l'ORM, CI). Les chapitres **A1** à **A5** sont
 disponibles : le projet A « Carnet » est complet et vérifié depuis des dossiers
-propres. Le détail des résultats est dans [`BILAN-PROJET-A.md`](BILAN-PROJET-A.md).
+propres. Chaque chapitre se lance et se teste seul depuis son dossier.
 Les chapitres **B1**, **B2**, **B3**, **B4**, **B5**, **B6**, **B7**, **B8**,
 **B9**, **B10**, **B11** et **B12** ouvrent le projet B : B1 applique la méthode de
 conception de `conception/C-10` et fournit un squelette NestJS vérifié ; B2

@@ -425,8 +425,7 @@ git commit -m "docs(b12): add production chapter guide"
 **But.** Mettre à jour l'index de la formation et le tableau des versions.
 
 **Ce qui change.** `README.md` racine marque B12 comme disponible ;
-`docs/VERSIONS.md` note la vérification de B12 ; `PLAN-GLOBAL.md` passe B12 en
-terminé.
+`docs/VERSIONS.md` note la vérification de B12.
 
 **Commit.**
 
