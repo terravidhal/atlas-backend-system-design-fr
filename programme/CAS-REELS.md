@@ -132,8 +132,8 @@ flowchart LR
 | Test p99 Shopify 2024 | 200 millions de requêtes par minute | dernier test de l'année | [S2] |
 | Prime Day 2025 | 4 jours, 35+ catégories, millions d'offres | plus gros Prime Day à ce jour | [S4] |
 | Membres Prime | plus de 200 millions | dans le monde | [S4] |
-| Articles éligibles à la livraison Prime | plus de 300 millions | aux États-Unis | [S4] |
-| Zones de livraison le jour même | plus de 140 zones métropolitaines | aux États-Unis | [S4] |
+| Articles éligibles à la livraison Prime | plus de 300 millions | sur le marché principal | [S4] |
+| Zones de livraison le jour même | plus de 140 zones métropolitaines | sur le marché principal | [S4] |
 
 **Ce que ces chiffres ne disent pas**
 

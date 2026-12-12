@@ -584,7 +584,7 @@ Les livres de 2003 à 2020 restent utiles pour les **concepts** ; les livres de 
 
 - **Lien** : <https://engineering.grab.com/>
 - **Vérification** : page ouverte le 01/12/2026 ; dernier article visible daté du 25/11/2026.
-- **Pourquoi** : super-app d'Asie du Sud-Est : VTC, livraison, paiement, géolocalisation, forte concurrence.
+- **Pourquoi** : super-app régionale : VTC, livraison, paiement, géolocalisation, forte concurrence.
 - **Comment l'utiliser** : chercher les articles sur le matching, les cartes et les systèmes de paiement.
 
 ### S2 Geometry

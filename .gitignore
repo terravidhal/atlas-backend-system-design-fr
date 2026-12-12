@@ -14,7 +14,7 @@ coverage/
 # Published measurement summaries only; raw runs stay local
 atlas-core/mesures/*.json
 atlas-core/mesures/*.log
-atlas-core/MESURES-ROOT-*.log
+atlas-core/MESURES-*.log
 
 # Editor and OS noise
 .DS_Store

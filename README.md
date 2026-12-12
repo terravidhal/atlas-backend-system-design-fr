@@ -95,6 +95,7 @@ versionné. Aucun secret réel ne doit entrer dans le dépôt.
 
 ```text
 README.md            cette page
+CHANGELOG.md         l'historique des versions publiées
 CONTRIBUTING.md      comment proposer une correction
 LICENSE              licence MIT du code
 LICENSE-docs         licence CC BY 4.0 des textes
@@ -102,6 +103,8 @@ docs/STRUCTURE.md    comment les niveaux suivants s'ajouteront
 programme/           le programme, les patterns, les cas réels, le labo, les sources
 niveau-0/            le cours du niveau 0, chapitre par chapitre
 atlas-core/          le code du fil rouge (NestJS + PostgreSQL)
+scripts/             outils de vérification (liens Markdown)
+.github/workflows/   la CI (lint, typecheck, build, tests unitaires)
 ```
 
 ## Contribuer
