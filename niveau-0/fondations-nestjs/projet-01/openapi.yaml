@@ -1,0 +1,469 @@
+openapi: 3.1.0
+
+info:
+  title: Raccourcisseur d'URL
+  version: "0.1.0"
+  description: |
+    API du projet 1 du parcours System Design Backend avec NestJS.
+
+    Elle crée des liens courts, redirige les visiteurs et compte les clics.
+    La v1 n'a ni authentification ni quota : elle est prévue pour un usage local,
+    pas pour une exposition publique. Les erreurs utilisent le format RFC 9457
+    (`application/problem+json`).
+
+servers:
+  - url: "http://localhost:3000"
+    description: "Développement local"
+  - url: "https://sho.rt"
+    description: "Domaine d'exemple, non réservé"
+
+security: []
+
+tags:
+  - name: "Liens"
+    description: "Création, lecture, liste et désactivation des liens"
+  - name: "Redirection"
+    description: "Résolution d'un code court vers l'URL d'origine"
+
+paths:
+  /liens:
+    get:
+      tags: ["Liens"]
+      summary: "Lister les liens"
+      description: "Liste paginée, triée par date de création par défaut."
+      operationId: listerLiens
+      parameters:
+        - name: "page"
+          in: "query"
+          description: "Numéro de page, à partir de 1."
+          schema:
+            type: "integer"
+            minimum: 1
+            default: 1
+        - name: "limit"
+          in: "query"
+          description: "Nombre d'éléments par page."
+          schema:
+            type: "integer"
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: "sort"
+          in: "query"
+          description: "Ordre de tri. Le signe moins indique un ordre décroissant."
+          schema:
+            type: "string"
+            enum: ["cree_le", "-cree_le"]
+            default: "-cree_le"
+        - name: "code"
+          in: "query"
+          description: "Filtre exact sur le code court."
+          schema:
+            type: "string"
+            pattern: "^[0-9a-z]{4,12}$"
+            example: "systeme1"
+      responses:
+        "200":
+          description: "Liste paginée"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LienPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+    post:
+      tags: ["Liens"]
+      summary: "Créer un lien court"
+      description: |
+        Si `code` est absent, le serveur génère 8 caractères Base36.
+        Le champ `Location` contient l'URL de la ressource créée.
+      operationId: creerLien
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLienInput"
+            example:
+              url_originale: "https://example.com/articles/system-design-backend"
+              code: "systeme1"
+              expire_le: "2027-06-30T23:59:59Z"
+      responses:
+        "201":
+          description: "Lien créé"
+          headers:
+            Location:
+              description: "URL de la ressource créée"
+              required: true
+              schema:
+                type: "string"
+                format: "uri"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lien"
+              example:
+                id: "0f8fad5b-d9cb-469f-a165-70867728950e"
+                code: "systeme1"
+                url_originale: "https://example.com/articles/system-design-backend"
+                url_courte: "https://sho.rt/systeme1"
+                statut: "ACTIF"
+                cree_le: "2026-11-29T10:15:30Z"
+                expire_le: "2027-06-30T23:59:59Z"
+                supprime_le: null
+                total_clics: 0
+                premier_clic_le: null
+                dernier_clic_le: null
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /liens/{id}:
+    parameters:
+      - name: "id"
+        in: "path"
+        required: true
+        description: "Identifiant UUID du lien."
+        schema:
+          type: "string"
+          format: "uuid"
+
+    get:
+      tags: ["Liens"]
+      summary: "Lire les statistiques d'un lien"
+      description: "Renvoie le lien, son statut calculé et ses compteurs de clics."
+      operationId: lireLien
+      responses:
+        "200":
+          description: "Lien trouvé"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lien"
+              example:
+                id: "0f8fad5b-d9cb-469f-a165-70867728950e"
+                code: "systeme1"
+                url_originale: "https://example.com/articles/system-design-backend"
+                url_courte: "https://sho.rt/systeme1"
+                statut: "ACTIF"
+                cree_le: "2026-11-29T10:15:30Z"
+                expire_le: "2027-06-30T23:59:59Z"
+                supprime_le: null
+                total_clics: 42
+                premier_clic_le: "2026-11-29T10:17:02Z"
+                dernier_clic_le: "2026-11-29T18:04:55Z"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+    delete:
+      tags: ["Liens"]
+      summary: "Désactiver un lien"
+      description: |
+        Suppression logique : `supprime_le` est rempli, les clics sont conservés
+        et le code court renvoie ensuite `410 Gone`.
+      operationId: desactiverLien
+      responses:
+        "204":
+          description: "Lien désactivé"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+  /{code}:
+    parameters:
+      - name: "code"
+        in: "path"
+        required: true
+        description: "Code court, 4 à 12 caractères `0-9a-z`, hors codes réservés."
+        schema:
+          type: "string"
+          pattern: "^[0-9a-z]{4,12}$"
+          example: "systeme1"
+
+    get:
+      tags: ["Redirection"]
+      summary: "Rediriger vers l'URL d'origine"
+      description: |
+        Renvoie une redirection temporaire `302`. Le choix de `302` plutôt que
+        `301` est volontaire : il permet de compter les clics et de faire
+        expirer ou de désactiver un lien. La réponse n'est pas mise en cache.
+      operationId: rediriger
+      responses:
+        "302":
+          description: "Redirection temporaire vers l'URL d'origine"
+          headers:
+            Location:
+              description: "URL d'origine stockée"
+              required: true
+              schema:
+                type: "string"
+                format: "uri"
+            Cache-Control:
+              description: "Empêche la mise en cache de la redirection"
+              required: true
+              schema:
+                type: "string"
+                example: "no-store"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+
+components:
+  schemas:
+    StatutLien:
+      type: "string"
+      description: |
+        Statut calculé à la lecture :
+        `ACTIF` si le lien est utilisable, `EXPIRE` si `expire_le` est passé,
+        `SUPPRIME` si `supprime_le` est rempli.
+      enum: ["ACTIF", "EXPIRE", "SUPPRIME"]
+
+    Lien:
+      type: "object"
+      additionalProperties: false
+      required:
+        - "id"
+        - "code"
+        - "url_originale"
+        - "url_courte"
+        - "statut"
+        - "cree_le"
+        - "expire_le"
+        - "supprime_le"
+        - "total_clics"
+        - "premier_clic_le"
+        - "dernier_clic_le"
+      properties:
+        id:
+          type: "string"
+          format: "uuid"
+          description: "Identifiant technique du lien."
+        code:
+          type: "string"
+          pattern: "^[0-9a-z]{4,12}$"
+          description: "Code court unique."
+        url_originale:
+          type: "string"
+          format: "uri"
+          maxLength: 2048
+          pattern: "^https?://"
+          description: "URL d'origine validée."
+        url_courte:
+          type: "string"
+          format: "uri"
+          description: "URL courte complète, construite à partir du domaine public."
+        statut:
+          $ref: "#/components/schemas/StatutLien"
+        cree_le:
+          type: "string"
+          format: "date-time"
+        expire_le:
+          type: ["string", "null"]
+          format: "date-time"
+          description: "Date d'expiration, ou `null` si le lien n'expire pas."
+        supprime_le:
+          type: ["string", "null"]
+          format: "date-time"
+          description: "Date de désactivation, ou `null` si le lien est actif."
+        total_clics:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+          description: "Nombre total de redirections réussies."
+        premier_clic_le:
+          type: ["string", "null"]
+          format: "date-time"
+          description: "Date du premier clic, ou `null`."
+        dernier_clic_le:
+          type: ["string", "null"]
+          format: "date-time"
+          description: "Date du dernier clic, ou `null`."
+
+    CreateLienInput:
+      type: "object"
+      additionalProperties: false
+      required: ["url_originale"]
+      properties:
+        url_originale:
+          type: "string"
+          format: "uri"
+          minLength: 1
+          maxLength: 2048
+          pattern: "^https?://"
+          description: |
+            URL absolue en `http` ou `https`. Les identifiants dans l'URL
+            (`user:pass@hote`) sont refusés par la validation.
+        code:
+          type: "string"
+          pattern: "^[0-9a-z]{4,12}$"
+          description: |
+            Alias facultatif. Minuscules et chiffres uniquement.
+            Les codes `liens`, `sante`, `docs` et `api` sont réservés.
+        expire_le:
+          type: "string"
+          format: "date-time"
+          description: "Date d'expiration facultative, strictement dans le futur."
+
+    LienPage:
+      type: "object"
+      additionalProperties: false
+      required: ["items", "page", "limit", "total"]
+      properties:
+        items:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Lien"
+        page:
+          type: "integer"
+          minimum: 1
+        limit:
+          type: "integer"
+          minimum: 1
+          maximum: 100
+        total:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+
+    Problem:
+      type: "object"
+      additionalProperties: true
+      description: "Objet d'erreur RFC 9457."
+      required: ["type", "title", "status"]
+      properties:
+        type:
+          type: "string"
+          format: "uri-reference"
+          default: "about:blank"
+        title:
+          type: "string"
+        status:
+          type: "integer"
+          minimum: 100
+          maximum: 599
+        detail:
+          type: "string"
+        instance:
+          type: "string"
+          format: "uri-reference"
+        code:
+          type: "string"
+          description: "Code stable et lisible par une machine."
+          examples: ["URL_INVALIDE", "CODE_DEJA_UTILISE", "LIEN_EXPIRE"]
+        errors:
+          type: "array"
+          description: "Détail des erreurs de validation."
+          items:
+            $ref: "#/components/schemas/ProblemError"
+
+    ProblemError:
+      type: "object"
+      additionalProperties: false
+      required: ["detail", "pointer"]
+      properties:
+        detail:
+          type: "string"
+        pointer:
+          type: "string"
+          description: "Pointeur JSON vers le champ fautif, par exemple `#/url_originale`."
+
+  responses:
+    BadRequest:
+      description: "Requête invalide"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "https://sho.rt/problemes/validation"
+            title: "Requête invalide"
+            status: 400
+            detail: "Le champ url_originale doit commencer par http:// ou https://."
+            instance: "/liens"
+            code: "URL_INVALIDE"
+            errors:
+              - detail: "Le schéma doit être http ou https."
+                pointer: "#/url_originale"
+
+    NotFound:
+      description: "Ressource absente"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "about:blank"
+            title: "Not Found"
+            status: 404
+            detail: "Aucun lien ne correspond à cet identifiant."
+
+    Conflict:
+      description: "Conflit d'état"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "https://sho.rt/problemes/code-deja-utilise"
+            title: "Code déjà utilisé"
+            status: 409
+            detail: "Le code 'systeme1' est déjà pris."
+            code: "CODE_DEJA_UTILISE"
+
+    Gone:
+      description: "Lien expiré ou désactivé"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "https://sho.rt/problemes/lien-indisponible"
+            title: "Lien indisponible"
+            status: 410
+            detail: "Ce lien a expiré ou a été désactivé."
+            code: "LIEN_EXPIRE"
+
+    PayloadTooLarge:
+      description: "Corps de requête trop volumineux"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "about:blank"
+            title: "Payload Too Large"
+            status: 413
+            detail: "Le corps de la requête dépasse la limite de 8 Ko."
+
+    ServiceUnavailable:
+      description: "Dépendance momentanément indisponible"
+      headers:
+        Retry-After:
+          description: "Délai conseillé avant nouvel essai, en secondes"
+          schema:
+            type: "integer"
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: "https://sho.rt/problemes/base-indisponible"
+            title: "Service indisponible"
+            status: 503
+            detail: "La base de données ne répond pas. Réessayez dans quelques secondes."
+            code: "BASE_INDISPONIBLE"

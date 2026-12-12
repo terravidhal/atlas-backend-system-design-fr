@@ -25,6 +25,11 @@ mesure qui guidera les niveaux suivants.
   arrière, et scripts de mesure de charge reproductibles.
 - `niveau-0/` : six chapitres qui construisent, mesurent et nomment le goulot,
   avec des résumés chiffrés et les commandes pour refaire chaque campagne.
+- `niveau-0/conception/` : la méthode de conception en dix fiches (C-1 à C-10)
+  et leurs modèles à remplir, de l'étude préalable au dossier complet.
+- `niveau-0/fondations-nestjs/` : le cours NestJS progressif (`nestjs-de-zero`,
+  séries A, B et C), dix exercices de system design et le projet de synthèse
+  `projet-01` (raccourcisseur d'URL).
 - `programme/` : programme complet, catalogue de patterns, cas réels, boîte à
   outils de labo, sources vérifiées et méthode d'apprentissage.
 - `docs/STRUCTURE.md` : comment les niveaux suivants s'ajouteront.

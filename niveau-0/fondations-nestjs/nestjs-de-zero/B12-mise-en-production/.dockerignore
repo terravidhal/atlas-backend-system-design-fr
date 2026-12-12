@@ -1,0 +1,21 @@
+# Le contexte de construction ne doit pas contenir ce qui se régénère.
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+# Aucun secret ni fichier d'environnement réel.
+.env
+.env.*
+!.env.example
+
+# Données locales et fichiers de développement.
+.pgdata
+.pgdata-test
+.git
+.github
+.vscode
+.idea
+*.log
+.DS_Store
+Thumbs.db

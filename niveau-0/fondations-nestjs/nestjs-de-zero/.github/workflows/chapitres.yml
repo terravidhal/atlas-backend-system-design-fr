@@ -1,0 +1,72 @@
+name: Chapitres
+
+# Ce workflow vérifie tous les chapitres présents dans le dépôt.
+# Chaque chapitre reste autonome : la CI entre dans son dossier et lance
+# ses propres scripts. Un chapitre publié seul utilise la CI de modele-depot.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chapitres-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decouvrir:
+    name: Découvrir les chapitres
+    runs-on: ubuntu-latest
+    outputs:
+      chapitres: ${{ steps.liste.outputs.chapitres }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Lister les dossiers de chapitres
+        id: liste
+        run: echo "chapitres=$(node scripts/lister-chapitres.mjs)" >> "$GITHUB_OUTPUT"
+
+  verifier:
+    name: ${{ matrix.chapitre }}
+    needs: decouvrir
+    if: needs.decouvrir.outputs.chapitres != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chapitre: ${{ fromJSON(needs.decouvrir.outputs.chapitres) }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: ${{ matrix.chapitre }}/package-lock.json
+
+      - name: Installer les dépendances
+        working-directory: ${{ matrix.chapitre }}
+        run: npm ci
+
+      - name: Lint
+        working-directory: ${{ matrix.chapitre }}
+        run: npm run lint
+
+      - name: Tests
+        working-directory: ${{ matrix.chapitre }}
+        run: npm test
+
+      - name: Build
+        working-directory: ${{ matrix.chapitre }}
+        run: npm run build

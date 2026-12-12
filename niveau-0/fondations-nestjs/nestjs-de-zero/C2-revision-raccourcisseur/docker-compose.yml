@@ -1,0 +1,59 @@
+# Déploiement local de démonstration : PostgreSQL + API.
+# Les valeurs par défaut sont des valeurs de développement. En production, les
+# secrets viennent de l'environnement de l'hébergeur, jamais d'un fichier commité.
+services:
+  db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-raccourcisseur}
+      POSTGRES_USER: ${POSTGRES_USER:-raccourcisseur}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_seulement}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # `pg_isready` renvoie 0 quand PostgreSQL accepte les connexions.
+      # Les `$$` empêchent Compose d'interpréter les variables : c'est le shell
+      # du conteneur qui les lit.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      target: production
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # L'hôte `db` est le nom du service dans le réseau Compose.
+      DATABASE_URL: postgres://${POSTGRES_USER:-raccourcisseur}:${POSTGRES_PASSWORD:-dev_seulement}@db:5432/${POSTGRES_DB:-raccourcisseur}
+      DATABASE_LOGGING: ${DATABASE_LOGGING:-false}
+      MIGRATIONS_AU_DEMARRAGE: ${MIGRATIONS_AU_DEMARRAGE:-true}
+    ports:
+      - "${PORT_LOCAL:-3000}:3000"
+    # Défense en profondeur : l'application n'écrit pas sur le disque et n'a pas
+    # besoin de privilèges. `/tmp` reste inscriptible pour Node.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "docker/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  postgres_data:

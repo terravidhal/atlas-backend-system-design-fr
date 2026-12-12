@@ -30,6 +30,16 @@ Le niveau 0 est franchi quand tu peux montrer :
 | [05 — Contrat, CI et déploiement](05-contrat-ci-deploiement.md) | OpenAPI 3.1, tests de contrat, CI, déploiement compose, rollback, mesure finale |
 | [06 — Mesure conteneurisée](06-mesure-conteneurisee.md) | La mesure dans les limites réelles (`cpus: 2`, `mem_limit: 2g`) et ce qu'elle a confirmé |
 
+Deux dossiers accompagnent ces chapitres :
+
+- [conception/](conception/README.md) — la méthode de conception en dix fiches
+  (C-1 à C-10) et leurs modèles à remplir : étude préalable, cahier des charges,
+  modèle relationnel, UML/C4, DDD, choix de base, sécurité, hébergement, tests
+  et dossier complet ;
+- [fondations-nestjs/](fondations-nestjs/README.md) — le cours NestJS progressif
+  (`nestjs-de-zero`), les dix exercices de system design et le projet de
+  synthèse `projet-01`.
+
 ## Les résultats en bref
 
 Toutes les campagnes ci-dessous ont été faites sur une **machine de labo
@@ -53,7 +63,16 @@ suite a confirmé à 150, 300 et 500 utilisateurs virtuels.
 
 ## Comment lire ce niveau
 
-Lis les chapitres dans l'ordre. Chaque chapitre suit la même boucle :
+Tu peux lire les chapitres dans l'ordre, puis choisir ta porte d'entrée :
+
+- tu débutes avec NestJS : commence par
+  [fondations-nestjs/nestjs-de-zero/](fondations-nestjs/nestjs-de-zero/README.md) ;
+- tu veux d'abord apprendre à concevoir avant de coder : commence par
+  [conception/](conception/README.md) ;
+- tu veux mesurer tout de suite : lis les chapitres 01 à 06 et lance
+  [atlas-core](../atlas-core/README.md).
+
+Chaque chapitre suit la même boucle :
 
 1. le **problème** observé ou anticipé ;
 2. la **plus petite brique** qui le règle ;
