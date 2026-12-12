@@ -416,10 +416,9 @@ async function startEphemeralStack(seedRows) {
 
 function makeHttpClient(base) {
   const target = new URL(base);
-  const agent = new http.Agent({
-    keepAlive: true,
-    maxSockets: MAX_IN_FLIGHT,
-  });
+  const httpPool = http.globalAgent;
+  httpPool.keepAlive = true;
+  httpPool.maxSockets = MAX_IN_FLIGHT;
 
   return {
     get() {
@@ -432,7 +431,6 @@ function makeHttpClient(base) {
             port: target.port || 80,
             path: TARGET_ROUTE,
             method: 'GET',
-            agent,
             headers: { connection: 'keep-alive' },
           },
           (response) => {
@@ -463,7 +461,7 @@ function makeHttpClient(base) {
       });
     },
     close() {
-      agent.destroy();
+      httpPool.destroy();
     },
   };
 }

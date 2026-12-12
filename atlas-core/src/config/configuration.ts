@@ -58,7 +58,7 @@ export interface LoginRateLimitConfiguration {
 
 // Step 1: graceful shutdown. The delay lets the load balancer observe the 503
 // from /health/ready and remove the instance; the timeout bounds the wait for
-// requests already in flight. See ADR-0014.
+// requests already in flight. See the lifecycle note.
 export interface ShutdownConfiguration {
   drainDelayMs: number;
   drainTimeoutMs: number;

@@ -17,7 +17,7 @@ import { Injectable } from '@nestjs/common';
 //
 // The service only tracks *correctness* state for shutdown. Sessions were
 // already externalized (JWT + refresh tokens in PostgreSQL). The login gate and
-// the slow rate limiter stay per process on purpose; see ADR-0013.
+// the slow rate limiter stay per process on purpose; see the local-limits note.
 @Injectable()
 export class LifecycleService {
   private draining = false;

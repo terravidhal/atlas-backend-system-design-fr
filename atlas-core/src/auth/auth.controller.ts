@@ -33,7 +33,7 @@ export class AuthController {
   login(@Body() input: LoginDto, @Req() request: Request): Promise<TokenPair> {
     // Express resolves the source address. The rate limiter uses it as the
     // per-address key; behind a proxy this is the proxy unless trust proxy is
-    // configured deliberately. See ADR-0009.
+    // configured deliberately. See the design note.
     return this.auth.login(input.email, input.password, request.ip);
   }
 

@@ -38,9 +38,8 @@
   casse donc pas les comptes existants.
 - Le sel est aléatoire (16 octets) et unique par hash. Le mot de passe n'est
   **jamais** journalisé, renvoyé par l'API ou stocké en clair.
-- Le coût est mesuré : voir `docs/N0-SEMAINE-5.md` et
-  `mesures/auth-2026-12-08T14-03-45.200Z.json`. Sur cette machine, un hash
-  Argon2id prend environ **41 ms en médiane**.
+- Le coût est mesuré : voir `../../niveau-0/04-auth-et-isolation.md`. Sur cette
+  machine, un hash Argon2id prend environ **41 ms en médiane**.
 
 ### 2.2 Politique de mot de passe
 
@@ -142,7 +141,7 @@ workspaces, lecture et écriture croisées refusées.
 | Accès aux données d'un autre tenant | gardes de ressource + filtre `workspace_id` en SQL |
 | Énumération des workspaces | `404` pour un non-membre, pas `403` |
 | Énumération des e-mails | même `401` et même coût de hachage |
-| Rafale de logins | borne de concurrence (4 hachages + 4 en file) et `429` + `Retry-After` ; voir ADR-0008 |
+| Rafale de logins | borne de concurrence (4 hachages + 4 en file) et `429` + `Retry-After` ; voir la note de conception correspondante |
 | Attaque lente et répartie | fenêtre glissante par compte (**3/60 s**) et par adresse (**6/60 s**), `429` + `Retry-After`, contrôle **avant** la lecture du compte ; voir la fiche de mesure de la limitation de débit |
 | Entrée invalide | DTO + `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`) |
 | Fuite de détail technique | `500` neutre ; détail seulement dans les logs serveur |
@@ -230,7 +229,8 @@ Aucun n'est présenté comme résolu.
   identique pour un compte connu et inconnu).
 - Tests unitaires : `src/auth/password.spec.ts`, `src/auth/jwt.spec.ts`,
   `src/auth/refresh-token.spec.ts`.
-- Mesure du coût : `docs/N0-SEMAINE-5.md`, fiche brute dans `mesures/`.
+- Mesure du coût : `../../niveau-0/04-auth-et-isolation.md`. Les fichiers bruts
+  restent locaux.
 
 Une phrase de ce document sans test correspondant est une intention, pas une
 garantie.

@@ -124,7 +124,7 @@ export class SlidingWindowLimiter {
   // are removed first; if the Map is still too large, the least recently active
   // key is dropped. This is a safety valve, not a security guarantee: an
   // attacker who can flood unique keys can evict another key. The address
-  // limiter still applies, and the cap is documented in ADR-0009.
+  // limiter still applies, and the cap is documented in the design note.
   private evict(now: number): void {
     if (this.attempts.size <= this.maxKeys) {
       return;

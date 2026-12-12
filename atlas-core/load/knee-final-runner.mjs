@@ -506,10 +506,9 @@ async function startExternalStack(options) {
 
 function makeHttpClient(base, route, token) {
   const target = new URL(base);
-  const agent = new http.Agent({
-    keepAlive: true,
-    maxSockets: MAX_IN_FLIGHT,
-  });
+  const httpPool = http.globalAgent;
+  httpPool.keepAlive = true;
+  httpPool.maxSockets = MAX_IN_FLIGHT;
 
   return {
     get() {
@@ -522,7 +521,6 @@ function makeHttpClient(base, route, token) {
             port: target.port || 80,
             path: route,
             method: 'GET',
-            agent,
             headers: {
               connection: 'keep-alive',
               authorization: `Bearer ${token}`,
@@ -557,7 +555,7 @@ function makeHttpClient(base, route, token) {
       });
     },
     close() {
-      agent.destroy();
+      httpPool.destroy();
     },
   };
 }

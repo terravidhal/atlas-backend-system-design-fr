@@ -9,7 +9,7 @@
 - **Date de la mesure** : 8 décembre 2026, 09:30–09:32 UTC.
 - **Code mesuré** : branche locale d'`atlas-core`, version `0.1.0`, image
   construite depuis `npm run build` (pas de mode `--watch`).
-- **Fiche brute** : `mesures/baseline-v0-2026-12-08T09-32-12.652Z.json`.
+- **Données brutes** : conservées en local, non publiées.
 
 ---
 
@@ -47,8 +47,8 @@ générateur a donc tenu la consigne, sans requête perdue.
 ### 2.1 Reproductibilité — deuxième exécution, même jour
 
 La même commande a été relancée le 8 décembre 2026 à 09:43 UTC, sur la même
-machine et le même code, pour vérifier que la mesure se répète. Fiche brute :
-`mesures/baseline-v0-2026-12-08T09-43-05.687Z.json`.
+machine et le même code, pour vérifier que la mesure se répète. Les données
+brutes restent locales, non publiées.
 
 | Indicateur | 1re exécution (09:32) | 2e exécution (09:43) | Écart |
 |---|---:|---:|---:|
