@@ -99,7 +99,7 @@ compilée, conduit la charge, lit `/metrics`, écrit un fichier JSON dans
 `mesures/`, puis arrête et supprime tout.
 
 ```bash
-cd atlas/atlas-core
+cd atlas-core
 npm ci
 npm run build
 timeout --signal=INT --kill-after=30s 150s \

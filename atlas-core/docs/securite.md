@@ -6,7 +6,7 @@
 > sans mesure est marquée comme hypothèse ou comme travail futur.
 
 - **Date** : 8 décembre 2026.
-- **Périmètre** : `atlas/atlas-core`, semaines 1 à 5.
+- **Périmètre** : `atlas-core`, semaines 1 à 5.
 - **Auteur des commits** : `Atlas contributors`.
 - **Aucun secret dans le dépôt** : seul `.env.example` est versionné.
 
