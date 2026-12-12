@@ -1,7 +1,9 @@
 # Structure du dépôt et ajout des niveaux
 
-Ce dépôt grandit **niveau par niveau**. Le niveau 0 est publié ; les niveaux
-suivants s'ajouteront sans réécrire l'histoire.
+Ce dépôt grandit **niveau par niveau**. Le niveau 0 est publié ; le niveau 1 est
+en cours. Les niveaux suivants s'ajouteront sans réécrire l'histoire : un
+dossier `niveau-N/` et un tag annoté `vN` apparaissent au moment de la
+publication, pas avant.
 
 ## Arborescence actuelle
 

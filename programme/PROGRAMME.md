@@ -10,7 +10,7 @@
 >
 > **Sources** : ce document ne crée **aucun lien externe nouveau**. Il renvoie aux codes de `SOURCES.md`, dont les liens, dates, éditions, étoiles et derniers commits ont été vérifiés le **1er décembre 2026**. Les noms de dépôts `atlas-*` sont des **dépôts à créer** : aucun chiffre d'étoiles ni de dernier commit ne s'y applique.
 >
-> **Machine de labo** : 8 cœurs, 23 Go de RAM, environ 120 Go de disque libres, **partagée avec des sites en production**. Ce document ne fait qu'écrire : rien n'est installé, aucun conteneur n'est lancé, aucune charge n'est générée. Toute exécution future passe par le contrat de sécurité de `LABO.md`.
+> **Machine de labo** : 8 cœurs, 23 Go de RAM, environ 120 Go de disque libres, **partagée avec d'autres usages**. Ce document ne fait qu'écrire : rien n'est installé, aucun conteneur n'est lancé, aucune charge n'est générée. Toute exécution future passe par le contrat de sécurité de `LABO.md`.
 
 ---
 

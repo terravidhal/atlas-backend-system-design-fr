@@ -16,7 +16,7 @@ programmer et qui veulent devenir seniors en architecture backend.
 | Niveau | Contenu | Statut |
 |---|---|---|
 | **N0** | Fondations NestJS, PostgreSQL, auth, tests, observabilité, déploiement, première mesure | **publié** |
-| **N1** | Le fil rouge `atlas-core` : la même application, dix étapes mesurées | **à venir** |
+| **N1** | Le fil rouge `atlas-core` : la même application, dix étapes mesurées | **en cours** |
 | **N2** | Capstones inspirés de systèmes réels (e-commerce, VTC, streaming, chat, paiements, recherche…) | **à venir** |
 | **N3** | Synthèse à très grande échelle : SLO, coût, sécurité, game day | **à venir** |
 | **N4** | Transmission : un site d'apprentissage construit sur les dépôts | **à venir** |
