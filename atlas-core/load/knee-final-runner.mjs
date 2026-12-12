@@ -14,7 +14,7 @@
 //   - PostgreSQL CPU from `/proc`, and connections by application name;
 //   - the server-side latency histogram, diffed between tier start and end.
 //
-// Safety on the shared machine de labo: binds to 127.0.0.1 only, uses its own ports
+// Safety on the shared lab machine: binds to 127.0.0.1 only, uses its own ports
 // (55437 for PostgreSQL, 3924 for the API), lowers its priority to nice 19, and
 // lasts under two minutes. Everything is stopped and removed in a finally.
 //
@@ -23,6 +23,7 @@
 //     nice -n 19 node load/knee-final-runner.mjs --rates=40,80,160 --duration=20
 
 import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
@@ -40,10 +41,10 @@ const API_PORT = 3924;
 const SEED_ROWS = 500;
 const PG_DIRECTORY = join(tmpdir(), 'atlas-core-knee-final-pg');
 const DATABASE = 'atlas_knee_final';
+const PG_PASSWORD = randomUUID();
 const API_APPLICATION_NAME = 'atlas-api';
 const RUNNER_APPLICATION_NAME = 'atlas-runner';
-const JWT_SECRET =
-  'measure_only_secret_0123456789abcdef0123456789abcdef';
+const JWT_SECRET = `measure_only_${randomUUID()}`;
 
 const DEFAULT_RATES = [40, 80, 160];
 const DEFAULT_SECONDS = 20;
@@ -340,7 +341,7 @@ async function jsonRequest(base, method, path, body, token) {
 // mode, so both modes measure the same authenticated read path.
 async function prepareScenario(base, dataSource) {
   const email = `knee-final-${Date.now()}@example.test`;
-  const password = 'measurement-password-2026';
+  const password = randomUUID();
   const registration = await jsonRequest(base, 'POST', '/auth/register', {
     email,
     password,
@@ -391,7 +392,7 @@ async function startEphemeralStack() {
   const pg = new EmbeddedPostgres({
     databaseDir: PG_DIRECTORY,
     user: 'atlas',
-    password: 'dev_only',
+    password: PG_PASSWORD,
     port: PG_PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -402,8 +403,8 @@ async function startEphemeralStack() {
   await pg.start();
   await pg.createDatabase(DATABASE);
 
-  const runnerUrl = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}?application_name=${RUNNER_APPLICATION_NAME}`;
-  const apiUrl = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}?application_name=${API_APPLICATION_NAME}`;
+  const runnerUrl = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}?application_name=${RUNNER_APPLICATION_NAME}`;
+  const apiUrl = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}?application_name=${API_APPLICATION_NAME}`;
   const dataSource = new DataSource(
     buildDataSourceOptions({ url: runnerUrl, logging: false }, [
       CreateTasksTable1765000000000,

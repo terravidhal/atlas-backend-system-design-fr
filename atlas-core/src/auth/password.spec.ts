@@ -49,27 +49,4 @@ describe('password hashing', () => {
 
     await expect(verifyPassword('password', unsupported)).resolves.toBe(false);
   });
-
-  it('forwards hash and verify derivations through the optional runner', async () => {
-    const operations: string[] = [];
-    const runner = async <T>(
-      operation: 'hash' | 'verify',
-      task: () => Promise<T>,
-    ): Promise<T> => {
-      operations.push(operation);
-      return task();
-    };
-
-    const encoded = await hashPassword(
-      'correct horse battery staple',
-      FAST,
-      runner,
-    );
-
-    await expect(
-      verifyPassword('correct horse battery staple', encoded, runner),
-    ).resolves.toBe(true);
-
-    expect(operations).toEqual(['hash', 'verify']);
-  });
 });

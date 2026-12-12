@@ -62,15 +62,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     response
       .status(problem.status)
-      .type('application/problem+json');
-
-    // RFC 9110: a 429 that tells the client when to retry should carry the
-    // same delay in the Retry-After header as in the problem body.
-    if (typeof problem.retryAfterSeconds === 'number') {
-      response.setHeader('Retry-After', String(problem.retryAfterSeconds));
-    }
-
-    response.json(problem);
+      .type('application/problem+json')
+      .json(problem);
   }
 }
 

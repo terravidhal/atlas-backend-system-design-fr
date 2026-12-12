@@ -3,7 +3,6 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { configureApplication } from '../src/config/application.js';
-import { LifecycleService } from '../src/lifecycle/lifecycle.service.js';
 import {
   startTestDatabase,
   stopTestDatabase,
@@ -45,14 +44,5 @@ describe('Health (e2e)', () => {
       .expect(200);
 
     expect(response.body).toEqual({ status: 'ok', database: 'ok' });
-  });
-
-  // Keep this test last: draining is one-way on a real instance.
-  it('turns readiness to 503 while draining and keeps liveness at 200', async () => {
-    const lifecycle = app.get(LifecycleService);
-    lifecycle.startDraining();
-
-    await request(app.getHttpServer()).get('/health/ready').expect(503);
-    await request(app.getHttpServer()).get('/health').expect(200);
   });
 });

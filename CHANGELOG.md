@@ -18,7 +18,7 @@ mesure qui guidera les niveaux suivants.
 - Authentification Argon2id, jeton d'accès court, refresh opaque avec rotation,
   workspaces, adhésions et isolation multi-tenant prouvée par des tests.
 - Observabilité : métriques Prometheus sur `/metrics`, traces W3C
-  `traceparent`, instrumentation de la base et du hachage.
+  `traceparent`, logs JSON corrélés.
 - Quadruple suite de tests : unitaires, intégration sur une vraie base
   PostgreSQL, bout en bout HTTP, et contrat OpenAPI 3.1.
 - Image Docker multi-étapes, healthcheck, déploiement Compose local avec retour

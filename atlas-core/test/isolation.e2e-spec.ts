@@ -118,20 +118,6 @@ describe('Workspace isolation (e2e)', () => {
       .expect(404);
   });
 
-  it('returns 401 when the account behind a signed token no longer exists', async () => {
-    // The access token is still cryptographically valid, but the account is
-    // gone. The authorization context must refuse it before any workspace data
-    // is read: a deleted account is not a non-member.
-    await database.dataSource.query('DELETE FROM users WHERE email = $1', [
-      'alice@example.test',
-    ]);
-
-    await request(app.getHttpServer())
-      .get(`/workspaces/${bobWorkspace}/tasks`)
-      .set('Authorization', `Bearer ${aliceToken}`)
-      .expect(401);
-  });
-
   it('returns 404 when a non-member reads a task through that workspace', async () => {
     await request(app.getHttpServer())
       .get(`/workspaces/${bobWorkspace}/tasks/${aliceTask}`)

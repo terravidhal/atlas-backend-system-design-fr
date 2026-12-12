@@ -20,13 +20,6 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# The N1 k6 summaries embed ephemeral access tokens for seed users.
-# Keep them local; never publish them (step-0 baseline and knee run).
-mesures/n1-*-summary-*.json
-# Step 1 also writes HAProxy stats snapshots; they are measurement output, not
-# source. Logs are already covered by *.log.
-mesures/n1-*-haproxy-stats-*.csv
-
 # Editors
 .idea/
 .vscode/*

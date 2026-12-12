@@ -6,15 +6,12 @@ import { UsersService } from '../users/users.service.js';
 
 interface RequestWithUser {
   headers: { authorization?: string };
-  params?: { workspaceId?: string };
   user?: AuthenticatedUser;
 }
 
-// Reads `Authorization: Bearer <token>` and verifies the signature and expiry.
-// On routes with a `:workspaceId`, WorkspaceAccessGuard runs next and performs
-// the authoritative account + membership check in a single query, so this guard
-// does not reload the user there. Every other authenticated route keeps the
-// reload, so a token for a deleted account is still refused.
+// Reads `Authorization: Bearer <token>`, verifies the signature and expiry, and
+// reloads the user. A token for a deleted account is refused even if its
+// signature is still valid.
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
   constructor(
@@ -30,22 +27,15 @@ export class JwtAuthGuard implements CanActivate {
       throw this.unauthorized();
     }
 
-    let payload: { sub: string; email: string };
+    let subject: string;
 
     try {
-      payload = this.tokens.verifyAccessToken(token);
+      subject = this.tokens.verifyAccessToken(token).sub;
     } catch {
       throw this.unauthorized();
     }
 
-    // Workspace routes authorize in one query inside WorkspaceAccessGuard.
-    if (request.params?.workspaceId) {
-      request.user = { id: payload.sub, email: payload.email };
-
-      return true;
-    }
-
-    const user = await this.users.findById(payload.sub);
+    const user = await this.users.findById(subject);
 
     if (!user) {
       throw this.unauthorized();

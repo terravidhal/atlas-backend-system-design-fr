@@ -37,10 +37,6 @@ export function buildDataSourceOptions(
     synchronize: false,
     migrationsRun: false,
     logging: database.logging,
-    // The pg pool size is explicit instead of relying on its default of 10.
-    // Measurement runs change it through the environment (DB_POOL_MAX); the
-    // measured default is 20; a run can override it.
-    extra: { max: database.poolMax },
   };
 }
 

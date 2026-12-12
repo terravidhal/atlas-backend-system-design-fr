@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 import EmbeddedPostgres from 'embedded-postgres';
 import { DataSource } from 'typeorm';
@@ -14,6 +15,7 @@ export interface TestDatabase {
 const DIRECTORY = './.pgdata-test';
 const PORT = 55434;
 const DATABASE = 'atlas_test';
+const PASSWORD = randomUUID();
 const MIGRATIONS = [
   CreateTasksTable1765000000000,
   CreateAuthAndWorkspaces1765000000001,
@@ -23,7 +25,7 @@ const MIGRATIONS = [
 //
 // Priority:
 // 1. TEST_DATABASE_URL: a container started from compose.test.yaml, preferred
-//    for reproducible CI and for the shared machine de labo.
+//    for reproducible CI and for the shared lab machine.
 // 2. embedded-postgres on port 55434: fallback for a machine without Docker.
 //
 // In both cases the real migrations are applied, so a schema mistake is caught.
@@ -32,10 +34,7 @@ export async function startTestDatabase(): Promise<TestDatabase> {
 
   if (existingUrl) {
     const dataSource = new DataSource(
-      buildDataSourceOptions(
-        { url: existingUrl, logging: false, poolMax: 10 },
-        MIGRATIONS,
-      ),
+      buildDataSourceOptions({ url: existingUrl, logging: false }, MIGRATIONS),
     );
     await dataSource.initialize();
     await dataSource.runMigrations();
@@ -50,7 +49,7 @@ export async function startTestDatabase(): Promise<TestDatabase> {
   const pg = new EmbeddedPostgres({
     databaseDir: DIRECTORY,
     user: 'atlas',
-    password: 'dev_only',
+    password: PASSWORD,
     port: PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -61,11 +60,11 @@ export async function startTestDatabase(): Promise<TestDatabase> {
   await pg.start();
   await pg.createDatabase(DATABASE);
 
-  const url = `postgres://atlas:dev_only@localhost:${PORT}/${DATABASE}`;
+  const url = `postgres://atlas:${PASSWORD}@localhost:${PORT}/${DATABASE}`;
   process.env.DATABASE_URL = url;
 
   const dataSource = new DataSource(
-    buildDataSourceOptions({ url, logging: false, poolMax: 10 }, MIGRATIONS),
+    buildDataSourceOptions({ url, logging: false }, MIGRATIONS),
   );
   await dataSource.initialize();
   await dataSource.runMigrations();

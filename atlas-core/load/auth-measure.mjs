@@ -10,7 +10,7 @@
 // migrations, starts the compiled API on 127.0.0.1 and removes everything in a
 // finally block. No Docker, no k6, no external service.
 //
-// Safety on the shared machine de labo: about one minute, binds to 127.0.0.1 only, uses
+// Safety on the shared lab machine: about one minute, binds to 127.0.0.1 only, uses
 // free ports (55436 for PostgreSQL, 3923 for the API). Run it under nice and a
 // timeout after `npm run build`:
 //
@@ -18,6 +18,7 @@
 //     nice -n 19 node load/auth-measure.mjs
 
 import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { cpus, setPriority, tmpdir } from 'node:os';
@@ -34,8 +35,9 @@ const API_PORT = 3923;
 const API_BASE = `http://127.0.0.1:${API_PORT}`;
 const PG_DIRECTORY = join(tmpdir(), 'atlas-core-auth-pg');
 const DATABASE = 'atlas_auth_measure';
+const PG_PASSWORD = randomUUID();
 
-const PASSWORD = 'measurement-password-2026';
+const PASSWORD = randomUUID();
 const DEFAULT_EMAIL = `measure-${Date.now()}@example.test`;
 let activeBase = API_BASE;
 
@@ -288,7 +290,7 @@ async function startEphemeralStack() {
   const pg = new EmbeddedPostgres({
     databaseDir: PG_DIRECTORY,
     user: 'atlas',
-    password: 'dev_only',
+    password: PG_PASSWORD,
     port: PG_PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -299,7 +301,7 @@ async function startEphemeralStack() {
   await pg.start();
   await pg.createDatabase(DATABASE);
 
-  const url = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}`;
+  const url = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}`;
   const dataSource = new DataSource(
     buildDataSourceOptions({ url, logging: false }, [
       CreateTasksTable1765000000000,
@@ -318,9 +320,7 @@ async function startEphemeralStack() {
       DATABASE_URL: url,
       DATABASE_LOGGING: 'false',
       MIGRATIONS_ON_START: 'false',
-      JWT_SECRET:
-        process.env.JWT_SECRET ??
-        'measure_only_secret_0123456789abcdef0123456789abcdef',
+      JWT_SECRET: process.env.JWT_SECRET ?? `measure_only_${randomUUID()}`,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -359,7 +359,7 @@ async function startEphemeralStack() {
 
 async function main() {
   // Same intention as `nice -n 19`: this short measurement must never compete
-  // with the production sites on the shared machine de labo. The child API inherits it.
+  // with the production sites on the shared lab machine. The child API inherits it.
   try {
     setPriority(0, 19);
   } catch {

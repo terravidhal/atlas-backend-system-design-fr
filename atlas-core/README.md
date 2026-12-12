@@ -129,8 +129,7 @@ src/
   config/         validation de l'environnement
   common/         erreurs RFC 9457, logs JSON
   health/         sondes de vie et de disponibilité
-  observability/  métriques, traces, instrumentation
-  lifecycle/      arrêt propre
+  observability/  métriques, traces, corrélation
 migrations/       schéma versionné
 test/             intégration, bout en bout, contrat
 load/             scénarios de charge

@@ -82,7 +82,7 @@ Une décision d'architecture doit citer au moins une mesure ou une source docume
 | **S** | `atlas-stream` | Streaming vidéo |
 | **V** | `atlas-visio` | Visioconférence |
 | **H** | `atlas-chat` | Chat |
-| **A** | `atlas-ai` | Assistant conversationnel temps réel |
+| **A** | `atlas-assistant` | Assistant conversationnel temps réel |
 | **P** | `atlas-pay` | Paiements et grand livre |
 | **Q** | `atlas-search` | Recherche |
 | **T** | `atlas-tickets` | Billetterie à forte demande |
@@ -284,7 +284,7 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 **Pourquoi** : une application qui ne se déploie pas de façon reproductible n’est pas un système. Le déploiement fait partie du produit.
 
-**Pratique** : `docker compose` sur la machine de labo de labo, limites CPU/mémoire, migration avant démarrage, healthcheck, retour arrière.
+**Pratique** : `docker compose` sur la machine de laboratoire, limites CPU/mémoire, migration avant démarrage, healthcheck, retour arrière.
 
 **Sources** : `S-12FACTOR`, `S-K8S`, `S-K3S`, `S-BM2`, `S-ARGOCD`.
 
@@ -730,7 +730,7 @@ Chaque dépôt `atlas-*` doit contenir :
 | S | `atlas-stream` | Streaming type Netflix / YouTube | 5 semaines | Encodage, HLS/DASH, CDN, stockage objet |
 | V | `atlas-visio` | Visioconférence type Zoom | 5 semaines | WebRTC, SFU, TURN, signalisation |
 | H | `atlas-chat` | Chat type Discord / WhatsApp | 6 semaines | WebSocket à grande échelle, partitions, coalescing |
-| A | `atlas-ai` | Assistant conversationnel temps réel | 5 semaines | Files GPU, batching, streaming, RAG |
+| A | `atlas-assistant` | Assistant conversationnel temps réel | 5 semaines | Files GPU, batching, streaming, RAG |
 | P | `atlas-pay` | Paiements | 5 semaines | Idempotence, grand livre, outbox, saga, webhooks |
 | Q | `atlas-search` | Recherche | 4 semaines | Index inversé, CDC, pertinence, cache |
 | T | `atlas-tickets` | Billetterie à forte demande | 4 semaines | Verrou, hold, file d’attente, fair queuing |
@@ -1025,7 +1025,7 @@ flowchart LR
 
 ---
 
-### 4.8 `atlas-ai` — assistant conversationnel temps réel
+### 4.8 `atlas-assistant` — assistant conversationnel temps réel
 
 **Cas réel de référence** : assistant conversationnel temps réel (`CAS-REELS.md` §6). Sources : `S-VLLM`, `S-PAGED`, `S-ANYSCALE`, `S-ANTHROPIC`, `S-HF`, `S-MLS`, `S-RAY`.
 
@@ -1386,7 +1386,7 @@ flowchart TB
     BFF --> TICK["atlas-tickets"]
     BFF --> CHAT["atlas-chat"]
     BFF --> FEED["atlas-feed"]
-    BFF --> AI["atlas-ai"]
+    BFF --> ASSIST["atlas-assistant"]
     CAT --> Q["Broker / événements"]
     PAY --> Q
     TICK --> Q
@@ -1403,7 +1403,7 @@ flowchart TB
     PLATFORM --> TICK
     PLATFORM --> CHAT
     PLATFORM --> FEED
-    PLATFORM --> AI
+    PLATFORM --> ASSIST
 ```
 
 **Patterns couverts** : tous ceux du parcours complet, avec une priorité sur `§5.1`, `§5.2`, `§5.4`, `§6.7`–`§6.9`, `§8.4`, `§8.5`, `§8.7`, `§12.4`, `§12.5`, `§13.2`–`§13.6`, `§A.1`–`§A.13`.
@@ -1446,7 +1446,7 @@ Un pattern est considéré comme **couvert** dès qu’il a au moins un **●** 
 | **S** | `atlas-stream` |
 | **V** | `atlas-visio` |
 | **H** | `atlas-chat` |
-| **A** | `atlas-ai` |
+| **A** | `atlas-assistant` |
 | **P** | `atlas-pay` |
 | **Q** | `atlas-search` |
 | **T** | `atlas-tickets` |

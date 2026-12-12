@@ -6,7 +6,7 @@
 #
 # Start:  docker compose -p atlas-core-test -f compose.test.yaml up -d --wait
 # Stop:   docker compose -p atlas-core-test -f compose.test.yaml down -v --remove-orphans
-# Then:   TEST_DATABASE_URL=postgres://atlas:${POSTGRES_PASSWORD}@127.0.0.1:55433/atlas_test \
+# Then:   TEST_DATABASE_URL=postgres://atlas:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}@127.0.0.1:55433/atlas_test \
 #         nice -n 19 npm run test:integration
 name: atlas-core-test
 
@@ -25,7 +25,7 @@ services:
     ports:
       - "127.0.0.1:55433:5432"
     tmpfs:
-      - /var/lib/postgresql/data
+      - /var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U atlas -d atlas_test"]
       interval: 2s

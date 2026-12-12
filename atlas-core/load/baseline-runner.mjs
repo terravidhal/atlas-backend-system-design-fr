@@ -1,7 +1,7 @@
 // Reproducible baseline runner for atlas-core.
 //
 // Why this file exists: the k6 script (load/baseline.js) is the reference
-// load generator, but k6 is an external binary and this machine de labo does not have it.
+// load generator, but k6 is an external binary and this lab machine does not have it.
 // This runner measures the same things with Node only, so the first baseline
 // can be produced, dated and repeated without installing anything:
 //   - p50 / p95 / p99 latency, throughput and error rate;
@@ -15,7 +15,7 @@
 //   2. --base-url=http://127.0.0.1:3000: only drive the load against an
 //      already running instance (API and database managed elsewhere).
 //
-// Safety on the shared machine de labo: the load lasts about one minute, binds to
+// Safety on the shared lab machine: the load lasts about one minute, binds to
 // 127.0.0.1 only, uses free ports (55435 for PostgreSQL, 3921 for the API) and
 // is meant to run under `nice` and `timeout`:
 //
@@ -25,6 +25,7 @@
 // Run it after `npm run build`: the runner starts `node dist/main.js`.
 
 import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -41,6 +42,7 @@ const TARGET_ROUTE = '/tasks?page=1&limit=20';
 const SEED_ROWS = 500;
 const PG_DIRECTORY = join(tmpdir(), 'atlas-core-baseline-pg');
 const DATABASE = 'atlas_baseline';
+const PG_PASSWORD = randomUUID();
 
 // The exact shape of the k6 scenario (load/baseline.js), expressed in
 // seconds: start at 5 req/s, ramp to 20 req/s over 20 s, hold 20 req/s for
@@ -141,7 +143,7 @@ async function startEphemeralStack() {
   const pg = new EmbeddedPostgres({
     databaseDir: PG_DIRECTORY,
     user: 'atlas',
-    password: 'dev_only',
+    password: PG_PASSWORD,
     port: PG_PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -152,7 +154,7 @@ async function startEphemeralStack() {
   await pg.start();
   await pg.createDatabase(DATABASE);
 
-  const url = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}`;
+  const url = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}`;
   const dataSource = new DataSource(
     buildDataSourceOptions({ url, logging: false }, [
       CreateTasksTable1765000000000,

@@ -2,7 +2,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 // Short baseline for atlas-core. Duration is under two minutes on purpose:
-// the machine de labo is shared with production sites.
+// the lab machine is shared with production sites.
 //
 // Run it under nice and with a hard timeout:
 //   nice -n 19 k6 run load/baseline.js

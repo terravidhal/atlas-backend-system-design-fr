@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import EmbeddedPostgres from 'embedded-postgres';
@@ -11,11 +12,17 @@ import EmbeddedPostgres from 'embedded-postgres';
 const directory = './.pgdata';
 const versionFile = `${directory}/PG_VERSION`;
 const port = Number(process.env.PGPORT ?? 55432);
+const password = process.env.POSTGRES_PASSWORD;
+
+if (!password) {
+  console.error('Set POSTGRES_PASSWORD in .env (copy .env.example to .env).');
+  process.exit(1);
+}
 
 const pg = new EmbeddedPostgres({
   databaseDir: directory,
   user: 'atlas',
-  password: 'dev_only',
+  password,
   port,
   persistent: true,
   autoRehydrateSymlinks: true,

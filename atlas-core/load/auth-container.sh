@@ -7,7 +7,7 @@
 #
 # Docker is not usable on the machine that produced this repository, so
 # this script has NOT been executed there. Run it with sudo (or with Docker
-# access) on the shared machine de labo:
+# access) on the shared lab machine:
 #
 #   sudo sh load/auth-container.sh
 #
@@ -18,7 +18,8 @@
 # Prerequisites:
 #   - Docker with the Compose plugin;
 #   - Node.js 24 and this repository's dependencies (`npm ci`);
-#   - a fresh build (`npm run build`), because the runner imports `dist/`.
+#   - a fresh build (`npm run build`), because the runner imports `dist/`;
+#   - a `.env` created from `.env.example` (POSTGRES_PASSWORD, JWT_SECRET).
 set -eu
 
 PROJECT=atlas-core-knee

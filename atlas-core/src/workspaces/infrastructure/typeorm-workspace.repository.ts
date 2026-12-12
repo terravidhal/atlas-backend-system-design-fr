@@ -1,12 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, QueryFailedError, Repository } from 'typeorm';
-import { UserEntity } from '../../database/entities/user.entity.js';
 import { WorkspaceMemberEntity } from '../../database/entities/workspace-member.entity.js';
 import { WorkspaceEntity } from '../../database/entities/workspace.entity.js';
 import { WorkspaceMemberExistsError } from '../domain/workspace-errors.js';
 import type {
-  WorkspaceAuthorizationContext,
   WorkspaceMemberView,
   WorkspaceMembership,
   WorkspaceRepository,
@@ -66,58 +64,15 @@ export class TypeOrmWorkspaceRepository implements WorkspaceRepository {
     return row ? this.toDomain(row) : null;
   }
 
-  // One query answers both authorization questions: does the account still
-  // exist, and is it a member of this workspace? A LEFT JOIN keeps the account
-  // row visible when the membership is missing, so the guard can still tell a
-  // deleted account (401) from a non-member (404) without a second round trip.
-  // This read model joins `users`; it does not duplicate any user rule.
-  async findAuthorizationContext(
+  async findMembership(
     workspaceId: string,
     userId: string,
-  ): Promise<WorkspaceAuthorizationContext | null> {
+  ): Promise<WorkspaceMembership | null> {
     const row = await this.dataSource
-      .getRepository(UserEntity)
-      .createQueryBuilder('user')
-      .leftJoin(
-        WorkspaceMemberEntity,
-        'member',
-        'member.user_id = user.id AND member.workspace_id = :workspaceId',
-        { workspaceId },
-      )
-      .select('user.id', 'userId')
-      .addSelect('user.email', 'email')
-      .addSelect('member.workspace_id', 'membershipWorkspaceId')
-      .addSelect('member.user_id', 'membershipUserId')
-      .addSelect('member.role', 'membershipRole')
-      .addSelect('member.created_at', 'membershipCreatedAt')
-      .where('user.id = :userId', { userId })
-      .getRawOne<{
-        userId: string;
-        email: string;
-        membershipWorkspaceId: string | null;
-        membershipUserId: string | null;
-        membershipRole: WorkspaceRole | null;
-        membershipCreatedAt: Date | null;
-      }>();
+      .getRepository(WorkspaceMemberEntity)
+      .findOne({ where: { workspaceId, userId } });
 
-    if (!row) {
-      return null;
-    }
-
-    return {
-      user: { id: row.userId, email: row.email },
-      membership:
-        row.membershipWorkspaceId === null
-          ? null
-          : {
-              workspaceId: row.membershipWorkspaceId,
-              userId: row.membershipUserId as string,
-              role: row.membershipRole as WorkspaceRole,
-              createdAt: new Date(
-                row.membershipCreatedAt as Date,
-              ).toISOString(),
-            },
-    };
+    return row ? toMembership(row) : null;
   }
 
   async listMembers(workspaceId: string): Promise<WorkspaceMemberView[]> {
@@ -195,6 +150,15 @@ export class TypeOrmWorkspaceRepository implements WorkspaceRepository {
       updatedAt: new Date(row.updatedAt).toISOString(),
     });
   }
+}
+
+function toMembership(row: WorkspaceMemberEntity): WorkspaceMembership {
+  return {
+    workspaceId: row.workspaceId,
+    userId: row.userId,
+    role: row.role as WorkspaceRole,
+    createdAt: new Date(row.createdAt).toISOString(),
+  };
 }
 
 function isUniqueViolation(error: unknown): boolean {

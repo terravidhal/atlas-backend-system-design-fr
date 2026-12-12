@@ -18,9 +18,8 @@ import { buildDataSourceOptions } from '../config/database.config.js';
       useFactory: (config: ConfigService) => {
         const url = config.getOrThrow<string>('database.url');
         const logging = config.getOrThrow<boolean>('database.logging');
-        const poolMax = config.getOrThrow<number>('database.poolMax');
 
-        return buildDataSourceOptions({ url, logging, poolMax }, []);
+        return buildDataSourceOptions({ url, logging }, []);
       },
     }),
   ],

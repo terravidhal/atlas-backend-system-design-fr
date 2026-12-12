@@ -21,7 +21,7 @@
 //   2. --base-url=http://127.0.0.1:3000 [--database-url=...]: drive an
 //      instance managed elsewhere (for example the Docker Compose stack).
 //
-// Safety on the shared machine de labo: binds to 127.0.0.1 only, uses its own ports (55436
+// Safety on the shared lab machine: binds to 127.0.0.1 only, uses its own ports (55436
 // for PostgreSQL, 3922 for the API), lowers its own priority to `nice 19` (the
 // child API and PostgreSQL inherit it), and lasts well under two minutes:
 //
@@ -31,6 +31,7 @@
 // Run it after `npm run build`: it starts `node dist/main.js`.
 
 import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
@@ -48,6 +49,7 @@ const TARGET_ROUTE = '/tasks?page=1&limit=20';
 const SEED_ROWS = 500;
 const PG_DIRECTORY = join(tmpdir(), 'atlas-core-knee-pg');
 const DATABASE = 'atlas_knee';
+const PG_PASSWORD = randomUUID();
 const API_APPLICATION_NAME = 'atlas-api';
 const RUNNER_APPLICATION_NAME = 'atlas-runner';
 
@@ -330,7 +332,7 @@ async function startEphemeralStack(seedRows) {
   const pg = new EmbeddedPostgres({
     databaseDir: PG_DIRECTORY,
     user: 'atlas',
-    password: 'dev_only',
+    password: PG_PASSWORD,
     port: PG_PORT,
     persistent: false,
     autoRehydrateSymlinks: true,
@@ -341,8 +343,8 @@ async function startEphemeralStack(seedRows) {
   await pg.start();
   await pg.createDatabase(DATABASE);
 
-  const runnerUrl = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}?application_name=${RUNNER_APPLICATION_NAME}`;
-  const apiUrl = `postgres://atlas:dev_only@localhost:${PG_PORT}/${DATABASE}?application_name=${API_APPLICATION_NAME}`;
+  const runnerUrl = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}?application_name=${RUNNER_APPLICATION_NAME}`;
+  const apiUrl = `postgres://atlas:${PG_PASSWORD}@localhost:${PG_PORT}/${DATABASE}?application_name=${API_APPLICATION_NAME}`;
   const dataSource = new DataSource(
     buildDataSourceOptions({ url: runnerUrl, logging: false }, [
       CreateTasksTable1765000000000,

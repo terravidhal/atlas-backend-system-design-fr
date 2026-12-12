@@ -9,7 +9,7 @@
 
 Jusqu'à la semaine 4, l'API était publique : les tâches n'avaient ni compte ni
 tenant. Avant d'ouvrir l'API, il faut des comptes, des sessions et une garantie
-qu'un utilisateur ne lit pas les données d'un autre. La machine de labo est partagé et
+qu'un utilisateur ne lit pas les données d'un autre. La machine de labo est partagée et
 l'application reste un monolithe modulaire.
 
 ## Décision

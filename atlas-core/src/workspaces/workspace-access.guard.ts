@@ -22,12 +22,10 @@ const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 // Resource-level authorization. It runs after JwtAuthGuard and turns the
-// `:workspaceId` parameter into an authorization context:
-//   - account gone            -> 401 (the token may still be signed);
-//   - no membership           -> 404 (do not reveal that the workspace exists);
-//   - membership, wrong role  -> 403 (the user knows the workspace exists).
-// The account and the membership are fetched in one query: on this route the
-// account reload is not a separate round trip.
+// `:workspaceId` parameter into a membership check:
+//   - no membership        -> 404 (do not reveal that the workspace exists);
+//   - membership, wrong role -> 403 (the user knows the workspace exists).
+// Every workspace and task route goes through this guard.
 @Injectable()
 export class WorkspaceAccessGuard implements CanActivate {
   constructor(
@@ -40,7 +38,12 @@ export class WorkspaceAccessGuard implements CanActivate {
     const user = request.user;
 
     if (!user) {
-      throw this.unauthorized();
+      throw new UnauthorizedException({
+        type: 'https://atlas-core.dev/problems/unauthorized',
+        title: 'Unauthorized',
+        status: 401,
+        detail: 'A valid bearer access token is required.',
+      });
     }
 
     const workspaceId = request.params.workspaceId;
@@ -49,24 +52,14 @@ export class WorkspaceAccessGuard implements CanActivate {
       throw this.notFound();
     }
 
-    const authorization = await this.workspaces.findAuthorizationContext(
+    const membership = await this.workspaces.findMembership(
       user.id,
       workspaceId,
     );
 
-    // No row: the account behind a still-signed token no longer exists.
-    if (!authorization) {
-      throw this.unauthorized();
-    }
-
-    const membership = authorization.membership;
-
     if (!membership) {
       throw this.notFound();
     }
-
-    // The database row is authoritative; it replaces the token claim.
-    request.user = authorization.user;
 
     const roles = this.reflector.getAllAndOverride<WorkspaceRole[]>(
       WORKSPACE_ROLES_KEY,
@@ -85,15 +78,6 @@ export class WorkspaceAccessGuard implements CanActivate {
     request.workspaceMembership = membership;
 
     return true;
-  }
-
-  private unauthorized(): UnauthorizedException {
-    return new UnauthorizedException({
-      type: 'https://atlas-core.dev/problems/unauthorized',
-      title: 'Unauthorized',
-      status: 401,
-      detail: 'A valid bearer access token is required.',
-    });
   }
 
   private notFound(): NotFoundException {

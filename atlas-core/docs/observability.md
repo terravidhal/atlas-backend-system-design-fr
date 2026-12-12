@@ -1,10 +1,11 @@
 # Observabilité de base
 
-> **Pour toi.** Trois signaux suffisent pour la première baseline : des
+> **Bienvenue.** Trois signaux suffisent pour la première baseline : des
 > **logs** pour savoir ce qui s'est passé, des **métriques** pour chiffrer le
 > débit, la latence et les ressources, et des **traces** pour relier une requête
-> à ses lignes de log. Tout est local, sans collecteur ni service externe : le but est de
-> mesurer, pas de monter une plateforme d'observabilité avant d'en avoir besoin.
+> à ses lignes de log. Tout est local, sans collecteur ni service externe : le but
+> est de mesurer, pas de monter une plateforme d'observabilité avant d'en avoir
+> besoin.
 
 ---
 
@@ -55,8 +56,6 @@ Prometheus peut scraper la route directement.
 | `http_requests_total` | counter | `method`, `route`, `status` | débit et taux d'erreur par route |
 | `http_request_duration_seconds` | histogram | `method`, `route` | p50/p95/p99 par route |
 | `http_requests_in_flight` | gauge | — | saturation instantanée |
-| `login_rate_limited_total` | counter | `axis` (`account` \| `address`) | refus du limiteur de débit lent (N1-4), par axe |
-| `login_busy_total` | counter | — | refus de la porte de concurrence (N1-3) |
 | `process_cpu_seconds_total` | counter | — | CPU consommé par le processus |
 | `process_resident_memory_bytes` | gauge | — | mémoire résidente (RSS) |
 | `nodejs_heap_size_used_bytes` | gauge | — | tas JavaScript utilisé |
@@ -64,21 +63,13 @@ Prometheus peut scraper la route directement.
 | `nodejs_external_memory_bytes` | gauge | — | mémoire des objets C++ |
 | `process_start_time_seconds` | gauge | — | date de démarrage du processus |
 
-Trois choix volontaires :
+Deux choix volontaires :
 
 - **le label `route` est le gabarit Express** (`/tasks/:id`), jamais l'URL
   brute. Un client qui essaie des chemins aléatoires ne fait pas exploser le
   nombre de séries ; les tests e2e le vérifient ;
-- **les refus de login n'ont pas de label à forte cardinalité** :
-  `login_rate_limited_total` ne porte que `axis`, et `login_busy_total` n'a
-  aucun label. Jamais l'e-mail, jamais l'adresse source. Trois séries fixes,
-  même sous attaque ; les tests le vérifient ;
 - **aucune bibliothèque cliente Prometheus**. Le format est petit et stable ;
   ajouter une dépendance avant d'en avoir mesuré le besoin serait une dette.
-
-Une règle d'alerte prête à charger vit dans
-`prometheus/alerts/login-refusals.rules.yml`. Ses seuils sont justifiés par la
-re-mesure du 10 décembre 2026.
 
 Les buckets de latence (secondes) sont : `0.005, 0.01, 0.025, 0.05, 0.1, 0.25,
 0.5, 1, 2.5, 5, 10`. Ils couvrent une route en mémoire (< 5 ms) jusqu'à une
@@ -102,8 +93,8 @@ Le middleware :
 2. renvoie un `traceparent` au client avec le nouveau `spanId` ;
 3. écrit une ligne `span` et alimente les métriques HTTP.
 
-Ce n'est pas encore OpenTelemetry : pas de collecteur, pas d'exportateur, pas
-de collecteur global. C'est le plus petit objet qui répond aux deux questions de la
+Ce n'est pas encore OpenTelemetry : pas de collecteur, pas d'exportateur, pas de
+service global. C'est le plus petit objet qui répond aux deux questions de la
 baseline : **quelle requête est-ce ?** et **combien de temps a pris son span
 HTTP ?** Un SDK OpenTelemetry pourra remplacer ce middleware plus tard sans
 toucher aux contrôleurs.
@@ -125,8 +116,7 @@ la charge, puis calcule le CPU et la mémoire de la mesure.
 ## 6. Ce qui manque encore, volontairement
 
 - export OpenTelemetry et collecteur de traces ;
-- tableaux de bord Grafana et routage Alertmanager (les règles d'alerte, elles,
-  existent pour les refus de login) ;
+- tableaux de bord Grafana et règles d'alerte ;
 - métriques PostgreSQL (connexions, requêtes lentes) et du pool de connexions ;
 - métriques métier (tâches créées, par statut).
 

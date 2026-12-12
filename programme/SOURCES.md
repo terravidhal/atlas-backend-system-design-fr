@@ -289,7 +289,7 @@ Les livres de 2003 à 2020 restent utiles pour les **concepts** ; les livres de 
   - *État critique et consensus* : ch. 23.
   - *Scheduling distribué* : ch. 24.
   - *Pipelines de données* : ch. 25.
-- **Limite** : contexte Google ; adapter les seuils à ton machine de labo.
+- **Limite** : contexte Google ; adapter les seuils à ta machine de labo.
 
 ### The Site Reliability Workbook
 
@@ -774,7 +774,7 @@ Les livres de 2003 à 2020 restent utiles pour les **concepts** ; les livres de 
 
 - **Lien** : <https://www.anthropic.com/engineering>
 - **Vérification** : page ouverte le 01/12/2026 ; dernier article visible daté du 25/11/2026.
-- **Pourquoi** : articles d'ingénierie sur les systèmes autour des modèles : évaluation, outils, agents, fiabilité.
+- **Pourquoi** : articles d'ingénierie sur les systèmes autour des modèles : évaluation, outils, orchestration, fiabilité.
 - **À lire pour** : passer du prototype ML au système exploitable.
 
 ### OpenAI — Scaling Kubernetes to 7,500 nodes
@@ -1014,7 +1014,7 @@ Tous les dépôts ci-dessous ont été vérifiés. Les étoiles sont arrondies p
 - **Vérification** : page ouverte le 01/12/2026.
 - **Ce que c'est** : des cours textuels illustrés (system design, ML system design, GenAI system design, coding patterns) et une chaîne YouTube. Les livres *System Design Interview* viennent du même auteur.
 - **Pourquoi l'utiliser** : les schémas et les cas concrets sont excellents pour préparer un entretien ou structurer une réponse.
-- **Comment l'utiliser** : prendre un cours, puis refaire le cas sur ton machine de labo avec des mesures réelles.
+- **Comment l'utiliser** : prendre un cours, puis refaire le cas sur ta machine de labo avec des mesures réelles.
 
 ## 4.2 Cours universitaires
 

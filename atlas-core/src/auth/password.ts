@@ -16,16 +16,6 @@ export interface Argon2Options {
   parallelism: number;
 }
 
-// N1-2a: an optional wrapper around the costly derivation. When it is absent the
-// functions behave exactly as before. `PasswordHasher` passes the measuring
-// runner only when `HASH_INSTRUMENTATION=true`.
-export type Argon2Operation = 'hash' | 'verify';
-
-export type Argon2Runner = <T>(
-  operation: Argon2Operation,
-  task: () => Promise<T>,
-) => Promise<T>;
-
 // OWASP baseline: 19 MiB, two passes, one lane. The values are configurable so
 // the real cost can be measured on the target machine.
 export const DEFAULT_ARGON2_OPTIONS: Argon2Options = {
@@ -45,10 +35,9 @@ const PHC_PATTERN =
 export async function hashPassword(
   password: string,
   options: Argon2Options = DEFAULT_ARGON2_OPTIONS,
-  runner?: Argon2Runner,
 ): Promise<string> {
   const salt = randomBytes(SALT_BYTES);
-  const hash = await runDerivation('hash', password, salt, options, runner);
+  const hash = await derive(password, salt, options);
 
   return [
     '',
@@ -63,7 +52,6 @@ export async function hashPassword(
 export async function verifyPassword(
   password: string,
   encoded: string,
-  runner?: Argon2Runner,
 ): Promise<boolean> {
   const parsed = parsePhc(encoded);
 
@@ -72,13 +60,7 @@ export async function verifyPassword(
   }
 
   try {
-    const candidate = await runDerivation(
-      'verify',
-      password,
-      parsed.salt,
-      parsed.options,
-      runner,
-    );
+    const candidate = await derive(password, parsed.salt, parsed.options);
 
     return (
       candidate.length === parsed.hash.length &&
@@ -88,18 +70,6 @@ export async function verifyPassword(
     // A malformed or unsupported hash must fail closed, not crash the login.
     return false;
   }
-}
-
-function runDerivation(
-  operation: Argon2Operation,
-  password: string,
-  salt: Buffer,
-  options: Argon2Options,
-  runner: Argon2Runner | undefined,
-): Promise<Buffer> {
-  const task = (): Promise<Buffer> => derive(password, salt, options);
-
-  return runner ? runner(operation, task) : task();
 }
 
 function derive(

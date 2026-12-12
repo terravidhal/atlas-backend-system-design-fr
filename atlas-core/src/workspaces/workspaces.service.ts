@@ -8,10 +8,8 @@ import {
 import { normalizeEmail, User } from '../users/domain/user.js';
 import { UserDomainError } from '../users/domain/user-errors.js';
 import { UsersService } from '../users/users.service.js';
-import type {
-  WorkspaceAuthorizationContext,
-  WorkspaceRepository,
-} from './domain/workspace-repository.js';
+import type { WorkspaceMembership } from './domain/workspace-repository.js';
+import type { WorkspaceRepository } from './domain/workspace-repository.js';
 import { WORKSPACE_REPOSITORY } from './domain/workspace-repository.js';
 import { WorkspaceMemberExistsError, WorkspaceDomainError } from './domain/workspace-errors.js';
 import type { WorkspacePrimitives } from './domain/workspace.js';
@@ -81,11 +79,11 @@ export class WorkspacesService {
     }
   }
 
-  findAuthorizationContext(
+  findMembership(
     userId: string,
     workspaceId: string,
-  ): Promise<WorkspaceAuthorizationContext | null> {
-    return this.repository.findAuthorizationContext(workspaceId, userId);
+  ): Promise<WorkspaceMembership | null> {
+    return this.repository.findMembership(workspaceId, userId);
   }
 
   listMembers(workspaceId: string) {

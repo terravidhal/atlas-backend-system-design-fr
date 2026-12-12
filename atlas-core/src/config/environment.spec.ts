@@ -8,7 +8,7 @@ const SECRET = 'a'.repeat(48);
 
 function base(extra: Record<string, unknown> = {}) {
   return {
-    DATABASE_URL: 'postgres://atlas:dev_only@localhost:55432/atlas',
+    DATABASE_URL: 'postgres://atlas:fixture@localhost:55432/atlas',
     JWT_SECRET: SECRET,
     ...extra,
   };
@@ -19,7 +19,7 @@ describe('validateEnvironment', () => {
     const result = validateEnvironment({
       NODE_ENV: 'test',
       PORT: '4000',
-      DATABASE_URL: 'postgres://atlas:dev_only@localhost:55432/atlas',
+      DATABASE_URL: 'postgres://atlas:fixture@localhost:55432/atlas',
       DATABASE_LOGGING: 'true',
       JWT_SECRET: SECRET,
       JWT_ACCESS_TTL_SECONDS: '600',
@@ -32,22 +32,8 @@ describe('validateEnvironment', () => {
     expect(result).toEqual({
       NODE_ENV: 'test',
       PORT: 4000,
-      DATABASE_URL: 'postgres://atlas:dev_only@localhost:55432/atlas',
+      DATABASE_URL: 'postgres://atlas:fixture@localhost:55432/atlas',
       DATABASE_LOGGING: true,
-      DB_POOL_MAX: 20,
-      DB_INSTRUMENTATION: false,
-      DB_INSTRUMENTATION_DEBUG: false,
-      HASH_INSTRUMENTATION: false,
-      LOGIN_CONCURRENCY_LIMIT: true,
-      LOGIN_MAX_CONCURRENT_HASHES: 4,
-      LOGIN_MAX_QUEUED_HASHES: 4,
-      LOGIN_RETRY_AFTER_SECONDS: 1,
-      LOGIN_RATE_LIMIT: true,
-      LOGIN_RATE_LIMIT_WINDOW_SECONDS: 60,
-      LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT: 3,
-      LOGIN_RATE_LIMIT_MAX_PER_ADDRESS: 6,
-      SHUTDOWN_DRAIN_DELAY_MS: 3000,
-      SHUTDOWN_DRAIN_TIMEOUT_MS: 25000,
       JWT_SECRET: SECRET,
       JWT_ACCESS_TTL_SECONDS: 600,
       JWT_REFRESH_TTL_SECONDS: 86400,
@@ -63,20 +49,6 @@ describe('validateEnvironment', () => {
     expect(result.NODE_ENV).toBe('development');
     expect(result.PORT).toBe(3000);
     expect(result.DATABASE_LOGGING).toBe(false);
-    expect(result.DB_POOL_MAX).toBe(20);
-    expect(result.DB_INSTRUMENTATION).toBe(false);
-    expect(result.DB_INSTRUMENTATION_DEBUG).toBe(false);
-    expect(result.HASH_INSTRUMENTATION).toBe(false);
-    expect(result.LOGIN_CONCURRENCY_LIMIT).toBe(true);
-    expect(result.LOGIN_MAX_CONCURRENT_HASHES).toBe(4);
-    expect(result.LOGIN_MAX_QUEUED_HASHES).toBe(4);
-    expect(result.LOGIN_RETRY_AFTER_SECONDS).toBe(1);
-    expect(result.LOGIN_RATE_LIMIT).toBe(true);
-    expect(result.LOGIN_RATE_LIMIT_WINDOW_SECONDS).toBe(60);
-    expect(result.LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT).toBe(3);
-    expect(result.LOGIN_RATE_LIMIT_MAX_PER_ADDRESS).toBe(6);
-    expect(result.SHUTDOWN_DRAIN_DELAY_MS).toBe(3000);
-    expect(result.SHUTDOWN_DRAIN_TIMEOUT_MS).toBe(25000);
     expect(result.JWT_ACCESS_TTL_SECONDS).toBe(900);
     expect(result.JWT_REFRESH_TTL_SECONDS).toBe(2592000);
     expect(result.ARGON2_MEMORY_KIB).toBe(19456);
@@ -93,7 +65,7 @@ describe('validateEnvironment', () => {
   it('refuses to start without JWT_SECRET', () => {
     expect(() =>
       validateEnvironment({
-        DATABASE_URL: 'postgres://atlas:dev_only@localhost/atlas',
+        DATABASE_URL: 'postgres://atlas:fixture@localhost/atlas',
       }),
     ).toThrow(/JWT_SECRET is required/);
   });
@@ -136,117 +108,6 @@ describe('validateEnvironment', () => {
     expect(() =>
       validateEnvironment(base({ DATABASE_LOGGING: 'sometimes' })),
     ).toThrow(/DATABASE_LOGGING/);
-  });
-
-  it('parses the PostgreSQL pool size', () => {
-    expect(validateEnvironment(base({ DB_POOL_MAX: '20' })).DB_POOL_MAX).toBe(
-      20,
-    );
-  });
-
-  it('refuses an out-of-range PostgreSQL pool size', () => {
-    expect(() => validateEnvironment(base({ DB_POOL_MAX: '0' }))).toThrow(
-      /DB_POOL_MAX/,
-    );
-    expect(() => validateEnvironment(base({ DB_POOL_MAX: '101' }))).toThrow(
-      /DB_POOL_MAX/,
-    );
-  });
-
-  it('parses the database instrumentation flags as booleans', () => {
-    const disabled = validateEnvironment(
-      base({ DB_INSTRUMENTATION: 'false', DB_INSTRUMENTATION_DEBUG: 'false' }),
-    );
-    expect(disabled.DB_INSTRUMENTATION).toBe(false);
-    expect(disabled.DB_INSTRUMENTATION_DEBUG).toBe(false);
-
-    const enabled = validateEnvironment(
-      base({ DB_INSTRUMENTATION: 'true', DB_INSTRUMENTATION_DEBUG: 'TRUE' }),
-    );
-    expect(enabled.DB_INSTRUMENTATION).toBe(true);
-    expect(enabled.DB_INSTRUMENTATION_DEBUG).toBe(true);
-  });
-
-  it('refuses an invalid DB_INSTRUMENTATION value', () => {
-    expect(() =>
-      validateEnvironment(base({ DB_INSTRUMENTATION: 'sometimes' })),
-    ).toThrow(/DB_INSTRUMENTATION/);
-  });
-
-  it('parses the hashing instrumentation flag as a boolean', () => {
-    expect(
-      validateEnvironment(base({ HASH_INSTRUMENTATION: 'false' }))
-        .HASH_INSTRUMENTATION,
-    ).toBe(false);
-    expect(
-      validateEnvironment(base({ HASH_INSTRUMENTATION: 'TRUE' }))
-        .HASH_INSTRUMENTATION,
-    ).toBe(true);
-  });
-
-  it('refuses an invalid HASH_INSTRUMENTATION value', () => {
-    expect(() =>
-      validateEnvironment(base({ HASH_INSTRUMENTATION: 'sometimes' })),
-    ).toThrow(/HASH_INSTRUMENTATION/);
-  });
-
-  it('parses the login concurrency limit', () => {
-    const result = validateEnvironment(
-      base({
-        LOGIN_CONCURRENCY_LIMIT: 'false',
-        LOGIN_MAX_CONCURRENT_HASHES: '2',
-        LOGIN_MAX_QUEUED_HASHES: '0',
-        LOGIN_RETRY_AFTER_SECONDS: '3',
-      }),
-    );
-
-    expect(result.LOGIN_CONCURRENCY_LIMIT).toBe(false);
-    expect(result.LOGIN_MAX_CONCURRENT_HASHES).toBe(2);
-    expect(result.LOGIN_MAX_QUEUED_HASHES).toBe(0);
-    expect(result.LOGIN_RETRY_AFTER_SECONDS).toBe(3);
-  });
-
-  it('refuses an invalid login concurrency limit', () => {
-    expect(() =>
-      validateEnvironment(base({ LOGIN_MAX_CONCURRENT_HASHES: '0' })),
-    ).toThrow(/LOGIN_MAX_CONCURRENT_HASHES/);
-    expect(() =>
-      validateEnvironment(base({ LOGIN_CONCURRENCY_LIMIT: 'sometimes' })),
-    ).toThrow(/LOGIN_CONCURRENCY_LIMIT/);
-    expect(() =>
-      validateEnvironment(base({ LOGIN_MAX_QUEUED_HASHES: '-1' })),
-    ).toThrow(/LOGIN_MAX_QUEUED_HASHES/);
-  });
-
-  it('parses the slow login rate limit', () => {
-    const result = validateEnvironment(
-      base({
-        LOGIN_RATE_LIMIT: 'false',
-        LOGIN_RATE_LIMIT_WINDOW_SECONDS: '30',
-        LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT: '2',
-        LOGIN_RATE_LIMIT_MAX_PER_ADDRESS: '8',
-      }),
-    );
-
-    expect(result.LOGIN_RATE_LIMIT).toBe(false);
-    expect(result.LOGIN_RATE_LIMIT_WINDOW_SECONDS).toBe(30);
-    expect(result.LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT).toBe(2);
-    expect(result.LOGIN_RATE_LIMIT_MAX_PER_ADDRESS).toBe(8);
-  });
-
-  it('refuses an invalid slow login rate limit', () => {
-    expect(() =>
-      validateEnvironment(base({ LOGIN_RATE_LIMIT: 'sometimes' })),
-    ).toThrow(/LOGIN_RATE_LIMIT/);
-    expect(() =>
-      validateEnvironment(base({ LOGIN_RATE_LIMIT_WINDOW_SECONDS: '0' })),
-    ).toThrow(/LOGIN_RATE_LIMIT_WINDOW_SECONDS/);
-    expect(() =>
-      validateEnvironment(base({ LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT: '0' })),
-    ).toThrow(/LOGIN_RATE_LIMIT_MAX_PER_ACCOUNT/);
-    expect(() =>
-      validateEnvironment(base({ LOGIN_RATE_LIMIT_MAX_PER_ADDRESS: '-1' })),
-    ).toThrow(/LOGIN_RATE_LIMIT_MAX_PER_ADDRESS/);
   });
 
   it('refuses an out-of-range Argon2 cost', () => {

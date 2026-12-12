@@ -31,7 +31,7 @@
 
 ## 0. Le contrat de sécurité, avant tout
 
-La machine de labo n'est pas une machine de laboratoire vide. Elle héberge des sites en production. Un conteneur sans limite, un test de charge lancé à 14 h, un `docker system prune` mal filtré, ou un broker qui remplit le disque peuvent faire tomber ces sites. La sécurité du labo passe avant la qualité de la mesure.
+La machine de labo n'est pas une machine vide. Elle héberge des sites en production. Un conteneur sans limite, un test de charge lancé à 14 h, un `docker system prune` mal filtré, ou un broker qui remplit le disque peuvent faire tomber ces sites. La sécurité du labo passe avant la qualité de la mesure.
 
 ### 0.1 Les sept règles non négociables
 

@@ -7,7 +7,7 @@
 #
 # Docker is not usable on the machine that produced this repository, so
 # this script has NOT been executed there. Run it with sudo (or with Docker
-# access) on the shared machine de labo:
+# access) on the shared lab machine:
 #
 #   sudo sh load/knee-container.sh
 #

@@ -1,13 +1,14 @@
 # Sécurité — authentification, sessions et isolation multi-tenant
 
-> **Pour toi.** Ce document décrit ce qui est **vraiment** en place après la
+> **Bienvenue.** Ce document décrit ce qui est **vraiment** en place après la
 > semaine 5, ce qui reste ouvert, et comment le vérifier. Ce n'est pas une
 > certification : c'est un modèle de menace honnête. Une phrase sans test ou
 > sans mesure est marquée comme hypothèse ou comme travail futur.
 
 - **Date** : 8 décembre 2026.
 - **Périmètre** : `atlas/atlas-core`, semaines 1 à 5.
-- - **Aucun secret dans le dépôt** : seul `.env.example` est versionné.
+- **Auteur des commits** : `Atlas contributors`.
+- **Aucun secret dans le dépôt** : seul `.env.example` est versionné.
 
 ---
 
@@ -19,7 +20,7 @@
 | Jetons d'accès et de rafraîchissement | un vol ouvre une session |
 | Données d'un workspace (tâches, membres) | elles ne doivent jamais fuiter vers un autre tenant |
 | Base PostgreSQL | elle contient les hachages et l'état des sessions |
-| Disponibilité de la machine de labo partagée | elle héberge des sites en production |
+| Disponibilité de la machine de laboratoire partagée | il héberge des sites en production |
 | Secret de signature `JWT_SECRET` | s'il fuit, un attaquant peut forger des jetons d'accès |
 
 ---
@@ -38,8 +39,9 @@
   casse donc pas les comptes existants.
 - Le sel est aléatoire (16 octets) et unique par hash. Le mot de passe n'est
   **jamais** journalisé, renvoyé par l'API ou stocké en clair.
-- Le coût est mesuré : voir `../../niveau-0/04-auth-et-isolation.md`. Sur cette
-  machine, un hash Argon2id prend environ **41 ms en médiane**.
+- Le coût est mesuré et résumé dans
+  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/04-auth-et-isolation.md).
+  Sur cette machine, un hash Argon2id prend environ **41 ms en médiane**.
 
 ### 2.2 Politique de mot de passe
 
@@ -141,8 +143,6 @@ workspaces, lecture et écriture croisées refusées.
 | Accès aux données d'un autre tenant | gardes de ressource + filtre `workspace_id` en SQL |
 | Énumération des workspaces | `404` pour un non-membre, pas `403` |
 | Énumération des e-mails | même `401` et même coût de hachage |
-| Rafale de logins | borne de concurrence (4 hachages + 4 en file) et `429` + `Retry-After` ; voir la note de conception correspondante |
-| Attaque lente et répartie | fenêtre glissante par compte (**3/60 s**) et par adresse (**6/60 s**), `429` + `Retry-After`, contrôle **avant** la lecture du compte ; voir la fiche de mesure de la limitation de débit |
 | Entrée invalide | DTO + `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`) |
 | Fuite de détail technique | `500` neutre ; détail seulement dans les logs serveur |
 | Secret dans Git | `.env.example` uniquement ; `.env` ignoré |
@@ -157,22 +157,9 @@ workspaces, lecture et écriture croisées refusées.
 Ces points sont **connus** et volontairement laissés pour une brique dédiée.
 Aucun n'est présenté comme résolu.
 
-- **Limitation de débit et verrouillage de compte** : une **borne de
-  concurrence** sur le login existe depuis la brique de concurrence (4 hachages simultanés, 4 en
-  file, puis `429` + `Retry-After`). Un **limiteur de débit lent**
-  la complète : fenêtre glissante par compte (**3 tentatives / 60 s**) et par
-  adresse (**6 / 60 s**), contrôle avant toute lecture du compte, `429` +
-  `Retry-After`, réponse identique pour un compte connu et inconnu. Mesuré le
-  10 décembre 2026 : sur 10 devinettes/s réparties sur 60 comptes et 20
-  adresses, les devinettes admises passent de **300/300 (0 % de refus)** à
-  **120/300 (60 % de refus)**, avec **0 `429`** sur les logins légitimes ; voir
-  la section correspondante de ce document.
-  **Ce qui reste ouvert** : le limiteur est **par processus** (pas partagé
-  entre instances), un attaquant peut encore consommer la fenêtre d'un compte
-  victime (gêne d'au plus 60 s, pas de verrouillage), et un NAT peut gêner
-  plusieurs utilisateurs d'une même adresse. Le **verrouillage de compte**
-  n'existe toujours pas, par choix (déni de service par verrouillage).
-  **Mesure du trou avant la brique** : voir la fiche de mesure locale.
+- **Limitation de débit sur le login** : pas encore de rate limiting ni de
+  verrouillage de compte. Un attaquant peut tenter des mots de passe en boucle
+  (le coût Argon2id ralentit, mais ne bloque pas).
 - **TLS / HTTPS** : non terminé dans l'application. En production, un proxy doit
   terminer TLS ; sinon les jetons circulent en clair.
 - **Vérification d'e-mail et réinitialisation de mot de passe** : absentes.
@@ -194,17 +181,17 @@ Aucun n'est présenté comme résolu.
 
 - `JWT_SECRET` est **obligatoire** et validé au démarrage : moins de 32
   caractères arrête l'application.
-- `.env.example` contient une valeur de développement (`dev_only...`). Elle ne
-  doit jamais servir en production.
+- `.env.example` contient uniquement des valeurs de développement. Elles ne
+  doivent jamais servir en production.
 - Générer un secret réel : `openssl rand -hex 32` (64 caractères hexadécimaux).
 - Le secret ne doit apparaître ni dans les logs, ni dans une réponse HTTP, ni
   dans l'image Docker. L'API ne le journalise jamais.
-- Les mots de passe PostgreSQL de démonstration (`dev_only`) sont des valeurs de
-  labo, pas des secrets de production.
+- Les mots de passe PostgreSQL de démonstration sont des valeurs de labo, pas
+  des secrets de production.
 
 ---
 
-## 8. Règles pour la machine de labo partagée
+## 8. Règles pour la machine de laboratoire partagée
 
 - Ne jamais lancer un conteneur sans limites (`--cpus 2 --memory 2g`).
 - Ne tester la charge que sur une instance locale, en priorité basse, avec un
@@ -221,16 +208,11 @@ Aucun n'est présenté comme résolu.
   workspaces, `404` et `403` attendus).
 - Tests d'authentification : `test/auth.e2e-spec.ts` (hachage non exposé,
   rotation, réutilisation, déconnexion, `/auth/me`).
-- Test de surcharge du login : `test/auth-login-limit.e2e-spec.ts` (`429`,
-  `Retry-After`, `problem+json`) et `src/auth/login-hash-limiter.spec.ts`.
-- Test du limiteur de débit lent : `src/auth/login-rate-limiter.spec.ts`
-  (fenêtre, compte, adresse, casse, absence de fuite) et
-  `test/auth-login-rate-limit.e2e-spec.ts` (`429`, `Retry-After`, réponse
-  identique pour un compte connu et inconnu).
 - Tests unitaires : `src/auth/password.spec.ts`, `src/auth/jwt.spec.ts`,
   `src/auth/refresh-token.spec.ts`.
-- Mesure du coût : `../../niveau-0/04-auth-et-isolation.md`. Les fichiers bruts
-  restent locaux.
+- Mesure du coût :
+  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/04-auth-et-isolation.md)
+  (résumé chiffré).
 
 Une phrase de ce document sans test correspondant est une intention, pas une
 garantie.

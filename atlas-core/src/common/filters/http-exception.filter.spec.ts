@@ -3,9 +3,7 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import type { ArgumentsHost } from '@nestjs/common';
-import { LoginBusyError } from '../../auth/login-hash-limiter.js';
-import { buildProblem, HttpExceptionFilter } from './http-exception.filter.js';
+import { buildProblem } from './http-exception.filter.js';
 
 describe('buildProblem', () => {
   it('turns an unknown error into a neutral 500', () => {
@@ -86,48 +84,5 @@ describe('buildProblem', () => {
     const exception = new HttpException('teapot', 418);
 
     expect(buildProblem(exception, '/x').title).toBe('HTTP Error');
-  });
-});
-
-describe('HttpExceptionFilter', () => {
-  it('sets Retry-After when the problem carries a retry delay', () => {
-    const headers: Record<string, string> = {};
-    let status = 0;
-    let body: unknown = null;
-
-    const response = {
-      status(value: number) {
-        status = value;
-        return this;
-      },
-      type() {
-        return this;
-      },
-      setHeader(name: string, value: string) {
-        headers[name] = value;
-        return this;
-      },
-      json(value: unknown) {
-        body = value;
-        return this;
-      },
-    };
-
-    const host = {
-      switchToHttp: () => ({
-        getResponse: () => response,
-        getRequest: () => ({ originalUrl: '/auth/login' }),
-      }),
-    } as unknown as ArgumentsHost;
-
-    new HttpExceptionFilter().catch(new LoginBusyError(2), host);
-
-    expect(status).toBe(HttpStatus.TOO_MANY_REQUESTS);
-    expect(headers['Retry-After']).toBe('2');
-    expect(body).toMatchObject({
-      type: 'https://atlas-core.dev/problems/login-busy',
-      status: HttpStatus.TOO_MANY_REQUESTS,
-      retryAfterSeconds: 2,
-    });
   });
 });

@@ -1,7 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { HashingInstrumentation } from '../observability/hashing-instrumentation.service.js';
 import type { Argon2Options } from './password.js';
 import { hashPassword, verifyPassword } from './password.js';
 
@@ -13,10 +12,7 @@ export class PasswordHasher {
   private readonly options: Argon2Options;
   private dummyHash: Promise<string> | null = null;
 
-  constructor(
-    config: ConfigService,
-    private readonly hashing: HashingInstrumentation,
-  ) {
+  constructor(config: ConfigService) {
     this.options = {
       memoryKib: config.getOrThrow<number>('password.memoryKib'),
       timeCost: config.getOrThrow<number>('password.timeCost'),
@@ -25,26 +21,21 @@ export class PasswordHasher {
   }
 
   hash(password: string): Promise<string> {
-    const runner = this.hashing.runner;
-
-    return runner
-      ? hashPassword(password, this.options, runner)
-      : hashPassword(password, this.options);
+    return hashPassword(password, this.options);
   }
 
   verify(password: string, encoded: string): Promise<boolean> {
-    const runner = this.hashing.runner;
-
-    return runner
-      ? verifyPassword(password, encoded, runner)
-      : verifyPassword(password, encoded);
+    return verifyPassword(password, encoded);
   }
 
   // Burn the same Argon2 cost when the account does not exist, so a timing
   // difference does not reveal which emails are registered.
   async verifyAgainstDummy(password: string): Promise<void> {
-    this.dummyHash ??= this.hash(randomBytes(16).toString('hex'));
+    this.dummyHash ??= hashPassword(
+      randomBytes(16).toString('hex'),
+      this.options,
+    );
 
-    await this.verify(password, await this.dummyHash);
+    await verifyPassword(password, await this.dummyHash);
   }
 }

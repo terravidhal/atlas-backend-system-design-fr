@@ -14,8 +14,6 @@ import type {
   RefreshTokenRepository,
 } from './domain/refresh-token-repository.js';
 import { REFRESH_TOKEN_REPOSITORY } from './domain/refresh-token-repository.js';
-import { LoginHashLimiter } from './login-hash-limiter.js';
-import { LoginRateLimiter } from './login-rate-limiter.js';
 import { PasswordHasher } from './password.hasher.js';
 import { generateRefreshToken, hashRefreshToken } from './refresh-token.js';
 import { TokenService } from './token.service.js';
@@ -41,8 +39,6 @@ export class AuthService {
   constructor(
     private readonly users: UsersService,
     private readonly passwords: PasswordHasher,
-    private readonly loginRateLimiter: LoginRateLimiter,
-    private readonly loginLimiter: LoginHashLimiter,
     private readonly tokens: TokenService,
     @Inject(REFRESH_TOKEN_REPOSITORY)
     private readonly refreshTokens: RefreshTokenRepository,
@@ -84,26 +80,7 @@ export class AuthService {
     return user.toPrimitives();
   }
 
-  async login(
-    email: string,
-    password: string,
-    clientAddress?: string,
-  ): Promise<TokenPair> {
-    // The slow rate limit runs first: it is cheap, it refuses before any
-    // database read or hash, and because it keys on the claimed email it
-    // answers the same for an existing and an unknown account.
-    this.loginRateLimiter.check(email, clientAddress);
-
-    // The gate wraps the whole login, not only the hash. A refused login must
-    // not even read the database: otherwise a burst still pays the lookup and
-    // only the hash is bounded.
-    return this.loginLimiter.run(() => this.loginWithinLimit(email, password));
-  }
-
-  private async loginWithinLimit(
-    email: string,
-    password: string,
-  ): Promise<TokenPair> {
+  async login(email: string, password: string): Promise<TokenPair> {
     const user = await this.findByEmail(email);
 
     if (!user) {

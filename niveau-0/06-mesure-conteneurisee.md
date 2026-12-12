@@ -71,6 +71,10 @@ avec un mélange 70 % lecture / 20 % écriture / 10 % login.
 | 500 VU, pool 10 | plateau à 500 VU | débit ≈ 467 req/s, p95 291 ms, p99 501 ms, jusqu'à 298 clients en attente sur le pool |
 | 500 VU, pool 20 | même charge, pool 20 | débit ≈ 492 req/s, p95 47 ms, p99 261 ms, file du pool réduite |
 
+La comparaison « pool 20 » est une expérience de mesure du niveau 1 : elle
+changeait uniquement la taille du pool pour la campagne. Le code du niveau 0
+publié ici garde le réglage par défaut.
+
 **Ce que cela dit.**
 
 - à 150 VU, rien n'est saturé : l'API reste à 56 % de son cgroup, le pool a
