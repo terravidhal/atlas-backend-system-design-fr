@@ -28,8 +28,8 @@ réponse **cohérente**, avec des hypothèses visibles et des décisions justifi
 
 ## 2. Le parcours
 
-Les dix exercices sont écrits. On les fait dans l'ordre, un par semaine, en
-parallèle du projet B.
+Les dix exercices sont écrits. On les fait dans l'ordre, un par semaine,
+après la méthode de conception et avant le projet B.
 
 | N° | Exercice | Niveau | Thème principal | État |
 |---|---|---|---|---|
