@@ -504,9 +504,9 @@ Il n'existe pas de raccourcisseur dans nos dépôts. On réutilise donc les
 conventions déjà écrites :
 
 - les erreurs au format RFC 9457 viennent de
-  [`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
+  [`../nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
 - l'authentification et le propriétaire viennent de
-  [`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/) ;
+  [`../nestjs/B05-authentification/`](../nestjs/B05-authentification/) ;
 - la limitation de création peut réutiliser l'idée du limiteur de B05, mais pas
   son stockage : B05 compte dans PostgreSQL, alors qu'un quota par compte à fort
   débit demande un compteur atomique dans Redis (voir exercice 02).

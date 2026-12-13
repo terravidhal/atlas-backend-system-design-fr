@@ -8,6 +8,20 @@ sur `GET /sante`.
 Le guide pas à pas, les explications de fichiers, les erreurs fréquentes et
 l'exercice corrigé sont dans [`GUIDE.md`](GUIDE.md).
 
+## Le même projet, deux rôles
+
+« Prêt de matériel entre voisins » apparaît deux fois, et ce n'est pas un
+doublon :
+
+- [`niveau-0/conception/10`](../../conception/10-dossier-de-conception-complet.md)
+  montre le **dossier de conception complet et rempli**, comme modèle de
+  méthode, avant le projet B ;
+- **B01** applique ce dossier : il reprend les besoins, les règles de gestion,
+  le modèle de données et les routes, puis produit un squelette NestJS.
+
+C'est le même cas vu d'abord comme **modèle**, ensuite comme **implémentation**.
+Les chapitres B02 à B12 construisent ensuite l'API réelle, brique par brique.
+
 ## Objectif
 
 À la fin de ce chapitre :

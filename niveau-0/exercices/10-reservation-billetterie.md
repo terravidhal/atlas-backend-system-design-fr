@@ -743,11 +743,11 @@ réponse du navigateur.
 La règle la plus proche existe déjà dans le projet B « Prêt de matériel ». Elle
 empêche deux emprunts actifs de se chevaucher sur le même matériel.
 
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
+- `../nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
   à `:22` : contrainte `pas_de_chevauchement`, `EXCLUDE USING gist` sur
   `daterange(debut_le, retour_prevu_le, '[]') WITH &&`, limitée aux statuts
   actifs.
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
+- `../nestjs/B02-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
   à `:114` : la même règle expliquée.
 
 Cette contrainte répond à la même question que la billetterie : **deux
@@ -769,9 +769,9 @@ Autres briques réutilisables :
   l'[exercice 06](06-file-taches-planifiees.md) ;
 - l'idempotence du paiement et des webhooks reprend l'[exercice 07](07-paiement.md) ;
 - la pagination et les erreurs RFC 9457 viennent de
-  [`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
+  [`../nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
 - l'identité et le contrôle du propriétaire viennent de
-  [`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/).
+  [`../nestjs/B05-authentification/`](../nestjs/B05-authentification/).
 
 Ce qui manque et qu'il faudrait écrire : le stock atomique, la salle d'attente,
 les réservations expirantes, les commandes, les webhooks de paiement, le

@@ -416,7 +416,7 @@ et débit.
 ## 9. Lien avec notre code
 
 Le projet B05 contient déjà un limiteur simple, dans
-[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/) :
+[`../nestjs/B05-authentification/`](../nestjs/B05-authentification/) :
 
 - `src/auth/auth.service.ts:36` définit une fenêtre de 15 minutes ;
 - `src/auth/auth.service.ts:37` définit un maximum de 5 essais ;

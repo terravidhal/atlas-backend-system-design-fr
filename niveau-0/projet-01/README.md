@@ -7,11 +7,29 @@
 
 `POST /liens` crée un lien, `GET /{code}` redirige vers l'URL d'origine et `GET /liens/{id}` renvoie les statistiques. Une seule API NestJS, une seule base PostgreSQL.
 
+## Rôle dans le parcours
+
+Le raccourcisseur d'URL apparaît trois fois, avec trois buts différents :
+
+| Où | Ce que tu produis | Moment |
+|---|---|---|
+| [`exercices/01-raccourcisseur-url.md`](../exercices/01-raccourcisseur-url.md) | une réponse de conception écrite en 45 minutes, sans code | après la méthode de conception |
+| **`projet-01/`** (ce dossier) | une API NestJS simple en SQL direct, avec tests | après C02, ou après B01 à B12 |
+| [`nestjs/C02-revision-raccourcisseur/`](../nestjs/C02-revision-raccourcisseur/README.md) | une seconde version, avec TypeORM, auth, droits et Docker | après B01 à B12 |
+
+L'exercice 01 travaille la **conception**, `projet-01` travaille la **livraison
+simple**, C02 travaille la **révision avancée**. Les trois ne se remplacent pas.
+
 ## État
 
-**Étapes 1 à 8 terminées.** Le dossier contient la conception complète et l'API NestJS dans [`api/`](api/README.md), avec PostgreSQL en production via `DATABASE_URL`, PGlite pour les tests, validation, erreurs RFC 9457, Swagger et tests unitaires et e2e.
+Le projet couvre les étapes 1 à 8 : la conception et l'API NestJS dans
+[`api/`](api/README.md), avec PostgreSQL en production via `DATABASE_URL`,
+PGlite pour les tests, validation, erreurs RFC 9457, Swagger et tests unitaires
+et e2e. Les étapes 9 et 10 (observabilité, montée en charge) restent à faire.
 
-Les étapes 9 et 10 (observabilité, montée en charge) restent à faire.
+Les documents de conception sont numérotés `00`, `01`, `02`, `04`, `05`, `07`,
+`08`. Les étapes 3 et 6 sont des livrables (`openapi.yaml` et les ADR) sans
+document séparé ; les étapes 9 et 10 n'ont pas encore de fichier.
 
 ## Livrables
 

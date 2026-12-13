@@ -694,7 +694,7 @@ Deux briques existantes sont utiles à connaître :
 
 - l'authentification de B05, pour protéger les routes d'administration et
   identifier l'opérateur qui rembourse :
-  [`../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117`](../nestjs/B05-authentification/src/auth/auth.service.ts) ;
+  [`../nestjs/B05-authentification/src/auth/auth.service.ts:117`](../nestjs/B05-authentification/src/auth/auth.service.ts) ;
 - la tâche planifiée de `certifstudio`, qui montre un rappel quotidien protégé
   par un secret :
   `app/api/cron/rattrapage/route.ts:9` et `vercel.json:3`.

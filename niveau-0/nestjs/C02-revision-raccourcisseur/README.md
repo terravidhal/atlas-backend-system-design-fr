@@ -16,6 +16,19 @@ données et l'API sont détaillés dans [`docs/`](docs/00-sujet.md).
 > code final de C01. C'est la seule exception au « code de départ = code final du
 > chapitre précédent », et elle est imposée par le sujet de révision.
 
+## Rôle de C02 dans le parcours
+
+C02 ne remplace ni l'exercice 01 ni `projet-01`. Lis d'abord la **conception**
+de `projet-01` (ses documents et son contrat), puis fais C02, puis réalise
+l'API de `projet-01`. Les trois étapes du raccourcisseur ont des rôles
+distincts :
+
+- [`exercices/01-raccourcisseur-url.md`](../../exercices/01-raccourcisseur-url.md) :
+  concevoir en 45 minutes, sans code ;
+- [`projet-01/`](../../projet-01/README.md) : livrer une API simple en SQL
+  direct ;
+- **C02** : réviser avec TypeORM, auth, droits, requêtes avancées et Docker.
+
 ## Objectif
 
 À la fin de ce chapitre :
@@ -31,7 +44,7 @@ données et l'API sont détaillés dans [`docs/`](docs/00-sujet.md).
 - on applique les migrations compilées au déploiement ;
 - on expose `GET /sante` et `GET /sante/pret` ;
 - on écrit des tests unitaires, d'intégration et e2e ;
-- les décisions du 06/12 restent inchangées.
+- les décisions de conception de `projet-01` sont reprises sans changement non justifié.
 
 ## Prérequis
 
@@ -302,7 +315,7 @@ Les tests couvrent notamment :
 - Aucun gestionnaire de secrets.
 - Aucune sauvegarde ni restauration PostgreSQL.
 - Aucun quota par compte.
-- Aucun changement aux décisions du 06/12.
+- Aucun changement non justifié aux décisions de conception.
 
 ## Sources
 

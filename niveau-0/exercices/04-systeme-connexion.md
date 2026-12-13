@@ -584,9 +584,9 @@ système. On le lit avant de répondre, puis on compare.
 
 | Sujet | Fichier | Ce qu'on y trouve |
 |---|---|---|
-| Hachage | [`../niveau-0/nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
+| Hachage | [`../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
 | Hash factice | [`.../hacheur-argon2.ts:33`](../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | même temps pour un email inconnu |
-| Durée de session | [`../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:33`](../nestjs/B05-authentification/src/auth/auth.service.ts) | 8 heures |
+| Durée de session | [`../nestjs/B05-authentification/src/auth/auth.service.ts:33`](../nestjs/B05-authentification/src/auth/auth.service.ts) | 8 heures |
 | Limite d'essais | [`.../auth.service.ts:36`](../nestjs/B05-authentification/src/auth/auth.service.ts) | fenêtre de 15 minutes, 5 essais |
 | Comptage avant vérification | [`.../auth.service.ts:67`](../nestjs/B05-authentification/src/auth/auth.service.ts) | la limite est vérifiée avant Argon2id |
 | Enregistrement d'un échec | [`.../auth.service.ts:89`](../nestjs/B05-authentification/src/auth/auth.service.ts) | une ligne par échec |

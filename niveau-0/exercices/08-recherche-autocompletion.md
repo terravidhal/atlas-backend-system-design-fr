@@ -589,7 +589,7 @@ lignes. Avec des millions d'objets, il faut soit un index GIN de trigrammes
 
 Dans `niveau-0/nestjs`, la pagination de B04 utilise aussi un décalage :
 
-- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` : `findAndCount` avec `skip` et `take`.
 
 C'est simple et lisible pour un catalogue de petite taille. Une recherche à
@@ -597,9 +597,9 @@ grande échelle préfère une pagination par curseur, car `OFFSET` oblige la bas
 parcourir les lignes précédentes.
 
 À réutiliser : les erreurs RFC 9457 de
-[`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/),
+[`../nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/),
 l'authentification et le propriétaire de
-[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/),
+[`../nestjs/B05-authentification/`](../nestjs/B05-authentification/),
 et la contrainte d'unicité de B02 comme modèle de garantie côté base.
 
 Ce qui manque et qu'il faudrait écrire : un index de recherche, une outbox

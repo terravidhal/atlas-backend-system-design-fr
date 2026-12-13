@@ -11,6 +11,13 @@
 > d'exploitation. Ce dossier servira de base au chapitre **B01** du projet B
 > « Prêt de matériel entre voisins ».
 
+**Rôle de ce dossier.** Le projet « Prêt de matériel » est traité deux fois :
+ici comme **modèle de conception complet**, dans
+[`niveau-0/nestjs/B01-conception/`](../nestjs/B01-conception/README.md) comme
+**application de ce modèle** et début de l'implémentation. Ce n'est pas un
+doublon : le premier te montre à quoi ressemble un dossier fini, le second te
+fait le produire et le transformer en code.
+
 ---
 
 ## 1. Objectif

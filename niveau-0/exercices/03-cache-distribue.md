@@ -569,9 +569,9 @@ Voir la fiche OWASP sur l'empoisonnement de cache.
 Il n'y a pas de cache distribué dans nos dépôts. Le lien le plus direct est la
 validation de session de B05 :
 
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117` —
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:117` —
   `validerSession` lit la base à chaque requête ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
+- `../nestjs/B05-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
   — la lecture se fait par empreinte de jeton.
 
 On pourrait mettre la session en cache pour éviter cette lecture. Mais il

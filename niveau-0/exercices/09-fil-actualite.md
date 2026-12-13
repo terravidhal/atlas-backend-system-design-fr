@@ -605,9 +605,9 @@ Il n'existe pas encore de fil d'actualité dans nos dépôts. Deux briques déj�
 
 **Pagination par décalage dans B04** :
 
-- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` : `findAndCount` avec `skip` et `take`.
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts`
+- `../nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts`
   crée l'index `materiel_cree_le_idx`, qui sert un tri chronologique.
 
 Un fil d'actualité qui change en permanence ne peut pas utiliser `OFFSET` sans
@@ -624,7 +624,7 @@ coûterait plus cher à chaque page profonde, et le contenu bougerait entre deux
 pages.
 
 **Identité et droits** : on réutilise l'authentification et la session de
-[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/).
+[`../nestjs/B05-authentification/`](../nestjs/B05-authentification/).
 Le contrôle du propriétaire d'un message suit le même principe que le contrôle
 d'une ressource dans B05.
 

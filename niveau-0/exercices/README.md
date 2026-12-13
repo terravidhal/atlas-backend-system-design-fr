@@ -51,6 +51,12 @@ l'argent. Les exercices difficiles ajoutent trois problèmes distincts :
 l'indexation et le classement (08), le fan-out et le cache de fil (09), et la
 très forte concurrence sur le stock (10).
 
+**Le raccourcisseur d'URL revient trois fois.** L'exercice 01 est une réponse
+de conception chronométrée, sans code. [`projet-01`](../projet-01/README.md)
+est la première livraison, en SQL direct. C02 est la révision avancée avec
+TypeORM, auth, droits et Docker. Ce sont trois moments différents du parcours,
+pas trois copies du même travail.
+
 ### Pourquoi ces trois exercices difficiles
 
 La liste source contient plus de trois cas difficiles. On a gardé les trois plus
@@ -67,7 +73,7 @@ variantes du même :
   comptes très suivis.
 - **10, réservation et billetterie** : il relie le capstone « billetterie », il
   pousse la concurrence et les transactions à leur maximum, et il réutilise
-  directement la règle de non-chevauchement déjà écrite dans B02.
+  directement la règle de non-chevauchement qui sera écrite dans B02.
 
 Le chat temps réel n'a pas été retenu comme exercice séparé : la livraison et la
 reprise sont déjà travaillées dans l'exercice 05, et le transport temps réel
@@ -211,35 +217,35 @@ prétend pas qu'un composant existe s'il n'existe pas.
 
 Chemins utiles pour l'exercice 02 :
 
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:36` — fenêtre
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:36` — fenêtre
   de 15 minutes et seuil de 5 essais ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:67` — comptage
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:67` — comptage
   avant de vérifier le mot de passe ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:180` — calcul
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:180` — calcul
   du `Retry-After` ;
-- `../niveau-0/nestjs/B05-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts:8`
+- `../nestjs/B05-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts:8`
   — une ligne par échec, avec une empreinte d'e-mail ;
-- `../niveau-0/nestjs/B05-authentification/docs/06-authentification.md:218` —
+- `../nestjs/B05-authentification/docs/06-authentification.md:218` —
   explication de la limite et de ses manques.
 
 Chemins utiles pour l'exercice 03 :
 
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117` —
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:117` —
   `validerSession` lit la base à chaque requête ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
+- `../nestjs/B05-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
   — lecture de la session.
 
 Chemins utiles pour l'exercice 04 :
 
-- `../niveau-0/nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`
+- `../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`
   — Argon2id et ses paramètres ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:33` — durée
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:33` — durée
   de session de 8 heures ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117` —
+- `../nestjs/B05-authentification/src/auth/auth.service.ts:117` —
   validation de la session ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/infrastructure/cookies.ts:54`
+- `../nestjs/B05-authentification/src/auth/infrastructure/cookies.ts:54`
   — attributs du cookie ;
-- `../niveau-0/nestjs/B05-authentification/src/auth/infrastructure/generateur-jeton.ts:6`
+- `../nestjs/B05-authentification/src/auth/infrastructure/generateur-jeton.ts:6`
   — jeton de 32 octets.
 
 Pour l'exercice 05, le code existe dans un autre dépôt (`certifstudio`) :
@@ -264,7 +270,7 @@ Chemins utiles pour l'exercice 08 :
   `ilike '%q%'` sur quatre colonnes ;
 - `certifstudio/lib/certs/registry-export.ts:82` à `:84` — tri et pagination
   par `offset` ;
-- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` — `findAndCount` avec `skip` et `take`.
 
 Le chemin de `certifstudio` peut varier selon la machine : le dépôt est ailleurs
@@ -273,18 +279,18 @@ que `system-design`. Les chemins ci-dessus sont donc relatifs au dépôt
 
 Chemins utiles pour l'exercice 09 :
 
-- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` — pagination par décalage, à remplacer par un curseur ;
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:29`
+- `../nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:29`
   — index `materiel_cree_le_idx`, utile pour un tri chronologique ;
 - `certifstudio/lib/certs/registry-export.ts:82` à `:84` — `orderBy` et
   `offset` sur un registre stable.
 
 Chemins utiles pour l'exercice 10 :
 
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
+- `../nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
   à `:22` — contrainte `pas_de_chevauchement` (`EXCLUDE USING gist`) ;
-- `../niveau-0/nestjs/B02-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
+- `../nestjs/B02-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
   à `:114` — la même règle expliquée ;
 - l'expiration des réservations reprend l'[exercice 06](06-file-taches-planifiees.md) ;
 - l'idempotence du paiement reprend l'[exercice 07](07-paiement.md).

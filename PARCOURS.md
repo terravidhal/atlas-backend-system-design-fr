@@ -65,6 +65,17 @@ exercices avant le projet B.
 | `niveau-0/projet-01/` | 24.22.1, aligné sur `atlas-core` | npm ; PGlite pour les tests |
 | `niveau-0/fil-rouge/` et `atlas-core/` | 24.22.1 ; minimum 24.7 | PostgreSQL 18, Docker optionnel, k6 optionnel |
 
+## Trois projets, trois buts
+
+| Projet | Où | But |
+|---|---|---|
+| « Carnet » | `niveau-0/nestjs/A01` à `A05` | apprendre NestJS sans base de données |
+| « Prêt de matériel » | `niveau-0/nestjs/B01` à `B12` | apprendre le backend complet : base, auth, droits, tests |
+| `atlas-core` | `niveau-0/fil-rouge/01` à `06` + `atlas-core/` | mesurer une API réelle et nommer les goulots |
+
+Le même cas « Prêt de matériel » est aussi le dossier de conception complet de
+`niveau-0/conception/10` : c'est un modèle avant d'être une implémentation.
+
 ## Règle de lecture
 
 - Le parcours officiel est **linéaire** pour un débutant.
