@@ -1,7 +1,7 @@
 # Guide du bloc Exercices
 
 <!-- parcours-nav:start -->
-> **Tu es ici : entrée du bloc Exercices — étapes 16 à 25 sur 47 du parcours.**
+> **Tu es ici : étape 16 sur 47 du parcours.** Entrée du bloc Exercices (étapes 16 à 25).
 > **Difficulté : légère — lecture seule, avec un chronomètre.**
 <!-- parcours-nav:end -->
 

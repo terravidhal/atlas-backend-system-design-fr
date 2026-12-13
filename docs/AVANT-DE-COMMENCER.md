@@ -22,6 +22,9 @@ Ces versions viennent des fichiers du dépôt : `package.json`, `.node-version`,
 `docker-compose.yml`, `compose.yaml` et les README. Le détail par partie est
 aussi dans [PARCOURS.md](../PARCOURS.md).
 
+Les niveaux 1 à 4 ne sont pas encore publiés. Rien de plus n'est à installer
+pour l'instant ; cette page sera mise à jour quand un niveau sortira.
+
 ### Node.js
 
 Vérifie ce que tu as déjà :

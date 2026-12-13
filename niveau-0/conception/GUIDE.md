@@ -1,7 +1,7 @@
 # Guide du bloc Conception
 
 <!-- parcours-nav:start -->
-> **Tu es ici : entrée du bloc Conception — étapes 6 à 15 sur 47 du parcours.**
+> **Tu es ici : étape 6 sur 47 du parcours.** Entrée du bloc Conception (étapes 6 à 15).
 > **Difficulté : légère — lecture seule.**
 <!-- parcours-nav:end -->
 
