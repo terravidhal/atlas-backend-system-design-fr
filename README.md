@@ -7,9 +7,11 @@
 
 # Atlas — system design backend
 
-[![Langue : français](https://img.shields.io/badge/langue-fran%C3%A7ais-0055A4)](README.md) [![English version](https://img.shields.io/badge/English-edition-0055A4)](https://github.com/terravidhal/atlas-backend-system-design-en) [![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE) [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-blue)](LICENSE-docs)
+[![Langue : français](https://img.shields.io/badge/langue-fran%C3%A7ais-0055A4)](README.md) [![English version](https://img.shields.io/badge/English-edition-0055A4)](https://github.com/terravidhal/atlas-backend-system-design-en) [![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE) [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-blue)](LICENSE-docs) [![Étoiles GitHub](https://img.shields.io/github/stars/terravidhal/atlas-backend-system-design-fr?style=social)](https://github.com/terravidhal/atlas-backend-system-design-fr/stargazers)
 
 > 🇬🇧 *Read it in English: [atlas-backend-system-design-en](https://github.com/terravidhal/atlas-backend-system-design-en).*
+
+> ⭐ **Si Atlas t'aide, mets une étoile au dépôt.** C'est gratuit, ça nous encourage à continuer, et ça aide d'autres développeurs à le trouver.
 
 
 Atlas est un dépôt public pour apprendre le **system design backend** en
@@ -120,6 +122,14 @@ atlas-core/          le code du fil rouge (NestJS + PostgreSQL)
 scripts/             outils de vérification (liens Markdown)
 .github/workflows/   la CI (lint, typecheck, tests, build, image, compose, liens)
 ```
+
+## Soutenir Atlas
+
+Atlas est gratuit et le restera. Pour nous aider à continuer :
+
+- ⭐ **mets une étoile au dépôt** (bouton **Star** en haut à droite) ;
+- partage-le à un développeur qui veut progresser en architecture backend ;
+- signale une erreur ou propose une mesure reproductible (voir [Contribuer](CONTRIBUTING.md)).
 
 ## Contribuer
 
