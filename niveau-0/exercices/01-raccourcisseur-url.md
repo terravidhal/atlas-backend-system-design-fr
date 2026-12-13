@@ -2,7 +2,7 @@
 
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -28,12 +28,12 @@ facturation, applications mobiles, liens chiffrés.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
 Avant de dessiner, réponds à ces questions. Ne saute pas celles qui te semblent
 évidentes : ce sont souvent celles qui changent l'architecture.
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -46,7 +46,7 @@ Avant de dessiner, réponds à ces questions. Ne saute pas celles qui te semblen
 | Quelle est la contrainte de budget ? | Hébergement, stockage, bande passante |
 | Quelle est la contrainte légale ? | Conservation des données, suppression |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -426,7 +426,7 @@ Chaque changement doit être déclenché par une mesure, pas par la peur.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -504,11 +504,11 @@ Il n'existe pas de raccourcisseur dans nos dépôts. On réutilise donc les
 conventions déjà écrites :
 
 - les erreurs au format RFC 9457 viennent de
-  [`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs/B4-reponses-serialisation/) ;
+  [`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
 - l'authentification et le propriétaire viennent de
-  [`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/) ;
-- la limitation de création peut réutiliser l'idée du limiteur de B5, mais pas
-  son stockage : B5 compte dans PostgreSQL, alors qu'un quota par compte à fort
+  [`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/) ;
+- la limitation de création peut réutiliser l'idée du limiteur de B05, mais pas
+  son stockage : B05 compte dans PostgreSQL, alors qu'un quota par compte à fort
   débit demande un compteur atomique dans Redis (voir exercice 02).
 
 Ce qui manque et qu'il faudrait écrire : validation d'URL, liste de blocage,

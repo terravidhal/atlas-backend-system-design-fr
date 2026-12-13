@@ -37,7 +37,7 @@ nouvel ADR si le projet change de contraintes.
 
 ## Alternatives considérées
 
-### 1. JWT autoporteur — non retenu pour B5
+### 1. JWT autoporteur — non retenu pour B05
 
 **Points forts**
 
@@ -55,7 +55,7 @@ nouvel ADR si le projet change de contraintes.
 - un jeton mal stocké côté navigateur peut être volé plus facilement qu'un
   cookie `HttpOnly`.
 
-### 2. Passport et `@nestjs/passport` — non retenu pour B5
+### 2. Passport et `@nestjs/passport` — non retenu pour B05
 
 **Points forts**
 
@@ -90,9 +90,9 @@ nouvel ADR si le projet change de contraintes.
 
 ### Actions
 
-1. B5 ajoute une migration pour `session_utilisateur` et
+1. B05 ajoute une migration pour `session_utilisateur` et
    `tentative_connexion`.
-2. B5 ajoute une garde exportée par `AuthModule`.
+2. B05 ajoute une garde exportée par `AuthModule`.
 3. Les chapitres suivants réutilisent la garde pour protéger leurs routes.
 4. Un changement de mécanisme passera par un nouvel ADR.
 

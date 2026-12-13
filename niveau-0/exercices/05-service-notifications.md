@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -31,9 +31,9 @@ d'e-mail.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -47,7 +47,7 @@ d'e-mail.
 | Quelles données personnelles circulent ? | Email, numéro, jeton de désinscription |
 | Qui peut envoyer à qui ? | Un service compromis ne doit pas envoyer à tous |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -564,7 +564,7 @@ le supprime pas toujours.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 

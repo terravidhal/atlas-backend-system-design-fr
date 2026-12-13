@@ -47,7 +47,7 @@ Crée `GUIDE.md` dans le dossier du chapitre et remplis toutes les sections.
 Supprime les crochets `[...]` : ils ne doivent pas rester dans un chapitre fini.
 
 ````markdown
-# [A1] — [Titre court du chapitre]
+# [A01] — [Titre court du chapitre]
 
 > **Durée** : [2 h] · **Prérequis** : [aucun / chapitre précédent] ·
 > **Livrable** : [une API qui répond sur GET /sante]
@@ -241,14 +241,14 @@ compte.
 - [ ] Les sources sont citées et libres.
 ````
 
-## 4. Exemple rempli — extrait du chapitre A1
+## 4. Exemple rempli — extrait du chapitre A01
 
 Cet extrait montre le niveau de détail attendu. Il est original et peut être
 réutilisé comme modèle.
 
 ### Objectif
 
-À la fin du chapitre A1, tu sais lancer une application NestJS et répondre à
+À la fin du chapitre A01, tu sais lancer une application NestJS et répondre à
 `GET /sante` avec un JSON. Tu sais aussi écrire un test e2e qui prouve que la
 route existe.
 

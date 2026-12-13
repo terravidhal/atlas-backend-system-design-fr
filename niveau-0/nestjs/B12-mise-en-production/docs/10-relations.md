@@ -1,4 +1,4 @@
-# Relations entre entités — notes du chapitre B9
+# Relations entre entités — notes du chapitre B09
 
 > Ce document complète `GUIDE.md`. Il explique les types de relations TypeORM,
 > le côté qui possède la clé étrangère, la table de liaison, le chargement
@@ -6,7 +6,7 @@
 
 ## 1. Pourquoi des relations
 
-Depuis B2, les clés étrangères existent en base :
+Depuis B02, les clés étrangères existent en base :
 
 - `materiel.proprietaire_id` pointe vers `utilisateur.id` ;
 - `emprunt.materiel_id` pointe vers `materiel.id` ;
@@ -58,7 +58,7 @@ materiels: Relation<Materiel[]>;
 ```
 
 `@JoinColumn` indique le nom exact de la colonne. On le garde explicite pour
-que la base reste lisible et pour réutiliser la colonne créée en B2.
+que la base reste lisible et pour réutiliser la colonne créée en B02.
 
 Pour un plusieurs-à-plusieurs, il n'y a pas de clé étrangère dans les deux
 tables. TypeORM utilise une **table de liaison**. Un seul côté porte
@@ -89,7 +89,7 @@ Trois points à retenir :
 
 La migration `1764850400000-AjouterCategoriesEtLiaisons.ts` crée ces deux
 tables. Les relations un-à-plusieurs, elles, ne demandent aucune migration :
-leurs colonnes existent depuis B2.
+leurs colonnes existent depuis B02.
 
 ## 5. Chargement explicite, pas de `eager`
 

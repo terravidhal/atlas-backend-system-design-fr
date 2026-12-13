@@ -57,7 +57,7 @@ minutes, erreurs RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et
    lecture seule, `cap_drop: ALL` et `no-new-privileges:true`.
 
 7. **Aucune nouvelle variable obligatoire.** B12 réutilise `NODE_ENV`, `PORT`,
-   `DATABASE_URL` et `DATABASE_LOGGING` de B8, et ajoute seulement deux réglages
+   `DATABASE_URL` et `DATABASE_LOGGING` de B08, et ajoute seulement deux réglages
    de déploiement local : `MIGRATIONS_AU_DEMARRAGE` et `PORT_LOCAL`.
 
 ## Alternatives examinées

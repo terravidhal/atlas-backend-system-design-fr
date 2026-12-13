@@ -37,7 +37,7 @@ flowchart LR
     G -->|non| I["Accès refusé"]
 ```
 
-En B3, on apprend à produire le hash. En B5, on apprend à le vérifier avec
+En B03, on apprend à produire le hash. En B05, on apprend à le vérifier avec
 `argon2.verify`, puis à ouvrir une session. On vérifie aussi un hash factice
 quand l'email est inconnu, pour que la durée de réponse ne révèle pas
 l'existence d'un compte.
@@ -137,7 +137,7 @@ du NIST SP 800-63B-4 :
 - comparaison et hachage côté serveur uniquement.
 
 En production, on ajoute aussi une liste de mots de passe compromis ou trop
-courants. La limitation du nombre de tentatives, elle, est traitée en B5 :
+courants. La limitation du nombre de tentatives, elle, est traitée en B05 :
 cinq échecs par email et par fenêtre de quinze minutes, puis une réponse `429`.
 La liste de mots de passe compromis reste un sujet ultérieur.
 

@@ -116,8 +116,8 @@ LICENSE-docs         licence CC BY 4.0 des textes
 docs/STRUCTURE.md    comment les niveaux suivants s'ajouteront
 programme/           le programme, les patterns, les cas réels, le labo, les sources
 niveau-0/            le cours du niveau 0, chapitre par chapitre
-  conception/        la méthode de conception (C-1 à C-10) et ses modèles
-  fondations-nestjs/ le cours NestJS, les exercices et le projet de synthèse
+  conception/        la méthode de conception (01 à 10) et ses modèles
+  niveau-0/ le cours NestJS, les exercices et le projet de synthèse
 atlas-core/          le code du fil rouge (NestJS + PostgreSQL)
 scripts/             outils de vérification (liens Markdown)
 .github/workflows/   la CI (lint, typecheck, tests, build, image, compose, liens)

@@ -807,8 +807,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    C1["Web"] --> BFF["BFF web"]
-    C2["Mobile"] --> BFF
+    C01["Web"] --> BFF["BFF web"]
+    C02["Mobile"] --> BFF
     BFF --> G["API gateway"]
     G --> S1["Service REST"]
     G --> S2["Service gRPC"]
@@ -1006,8 +1006,8 @@ flowchart TD
     A -->|"WebSocket"| W["Passerelle temps réel"]
     W --> P["Présence / pub-sub"]
     A -->|"HLS / DASH"| CDN["CDN et segments"]
-    SFU --> A2["Autres clients"]
-    CDN --> A2
+    SFU --> A02["Autres clients"]
+    CDN --> A02
 ```
 
 ### 9.1 WebSocket à grande échelle

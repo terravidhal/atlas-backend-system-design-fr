@@ -30,16 +30,16 @@ Le script :
 | `materiel` | Perceuse (Outillage), Échelle (Outillage, Jardin), Machine à raclette (Cuisine), Appareil à fondue (Cuisine, masqué) |
 | `emprunt` | une demande `en_attente` d'Alex sur la Perceuse, du 10 au 17 décembre 2026 |
 
-Depuis B9, le seed crée aussi les catégories et les liaisons
+Depuis B09, le seed crée aussi les catégories et les liaisons
 `materiel_categorie`. Depuis B10, Morgan est administrateur : il sert à tester
 les routes réservées aux admins et la gestion des matériels d'autres comptes.
 Le seed reste idempotent : une deuxième exécution complète les liaisons
 manquantes sans créer de doublon.
 
-Aucun nom de ville ni de pays n'est utilisé. Depuis B3, le seed ne stocke plus
+Aucun nom de ville ni de pays n'est utilisé. Depuis B03, le seed ne stocke plus
 une chaîne factice : il hache un mot de passe de démonstration avec Argon2id
 avant l'insertion. Ce mot de passe n'est pas un secret réel ; il ne sert qu'à
-une base locale. Depuis B5, on peut s'en servir pour se connecter :
+une base locale. Depuis B05, on peut s'en servir pour se connecter :
 
 ```bash
 curl -s -c cookies.txt -X POST http://localhost:3000/sessions \

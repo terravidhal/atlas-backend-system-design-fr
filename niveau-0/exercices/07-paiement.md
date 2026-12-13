@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -31,9 +31,9 @@ prestataire ou à un composant dédié, et ne garde qu'un jeton et une référen
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -48,7 +48,7 @@ prestataire ou à un composant dédié, et ne garde qu'un jeton et une référen
 | Quelles données de carte touche-t-on ? | Périmètre PCI et choix d'architecture |
 | Quelle devise et quelle précision ? | Les centimes ne sont pas des nombres flottants |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -618,7 +618,7 @@ peuvent être éventuellement cohérents. On ne mélange pas les deux.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -692,9 +692,9 @@ pas relier cet exercice à un composant qui n'existe pas.
 
 Deux briques existantes sont utiles à connaître :
 
-- l'authentification de B5, pour protéger les routes d'administration et
+- l'authentification de B05, pour protéger les routes d'administration et
   identifier l'opérateur qui rembourse :
-  [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:117`](../nestjs/B5-authentification/src/auth/auth.service.ts) ;
+  [`../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117`](../nestjs/B05-authentification/src/auth/auth.service.ts) ;
 - la tâche planifiée de `certifstudio`, qui montre un rappel quotidien protégé
   par un secret :
   `app/api/cron/rattrapage/route.ts:9` et `vercel.json:3`.

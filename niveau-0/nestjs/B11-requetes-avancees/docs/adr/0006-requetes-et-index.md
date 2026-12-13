@@ -2,7 +2,7 @@
 
 > **Date** : 6 décembre 2026.
 > **Statut** : proposé, à valider par toi.
-> **Contexte** : chapitre B11, après B10 (droits) et B9 (relations).
+> **Contexte** : chapitre B11, après B10 (droits) et B09 (relations).
 
 ## 1. Contexte
 

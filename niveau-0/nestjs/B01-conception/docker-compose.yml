@@ -1,0 +1,23 @@
+# PostgreSQL local pour le projet B.
+# Ce fichier n'est pas utilisé par le squelette B01 : il prépare le chapitre B02.
+# La version de l'image est la même que celle de la CI (PostgreSQL 18.7).
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: b1-conception-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-prets}
+      POSTGRES_USER: ${POSTGRES_USER:-prets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prets} -d ${POSTGRES_DB:-prets}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

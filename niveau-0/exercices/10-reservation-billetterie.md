@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -31,9 +31,9 @@ marketplace de revente entre particuliers, billet physique.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -47,7 +47,7 @@ marketplace de revente entre particuliers, billet physique.
 | Quel est le risque de revente ? | Bots, files d'attente, prix |
 | Comment définir l'équité ? | Premier arrivé, loterie, file d'attente |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Réponse attendue |
 |---|---|
@@ -673,7 +673,7 @@ réponse du navigateur.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -743,11 +743,11 @@ réponse du navigateur.
 La règle la plus proche existe déjà dans le projet B « Prêt de matériel ». Elle
 empêche deux emprunts actifs de se chevaucher sur le même matériel.
 
-- `../nestjs-de-zero/B2-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
+- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:17`
   à `:22` : contrainte `pas_de_chevauchement`, `EXCLUDE USING gist` sur
   `daterange(debut_le, retour_prevu_le, '[]') WITH &&`, limitée aux statuts
   actifs.
-- `../nestjs-de-zero/B2-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
+- `../niveau-0/nestjs/B02-base-de-donnees-orm/docs/00-modele-de-donnees.md:109`
   à `:114` : la même règle expliquée.
 
 Cette contrainte répond à la même question que la billetterie : **deux
@@ -769,9 +769,9 @@ Autres briques réutilisables :
   l'[exercice 06](06-file-taches-planifiees.md) ;
 - l'idempotence du paiement et des webhooks reprend l'[exercice 07](07-paiement.md) ;
 - la pagination et les erreurs RFC 9457 viennent de
-  [`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs/B4-reponses-serialisation/) ;
+  [`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/) ;
 - l'identité et le contrôle du propriétaire viennent de
-  [`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/).
+  [`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/).
 
 Ce qui manque et qu'il faudrait écrire : le stock atomique, la salle d'attente,
 les réservations expirantes, les commandes, les webhooks de paiement, le

@@ -1,4 +1,4 @@
-# Tests unitaires approfondis — notes du chapitre B6
+# Tests unitaires approfondis — notes du chapitre B06
 
 > Ce document complète `GUIDE.md`. Il explique les notions qui reviennent dans
 > les tests : les doublures, le rythme Arrange/Act/Assert, les cas limites, la
@@ -31,7 +31,7 @@ Une doublure remplace un objet de production pendant un test. Martin Fowler
 regroupe sous le terme **Test Double** plusieurs rôles. Le vocabulaire aide à
 choisir la bonne doublure.
 
-| Rôle | Définition | Exemple dans B6 |
+| Rôle | Définition | Exemple dans B06 |
 |---|---|---|
 | **Dummy** | Objet passé mais jamais utilisé, seulement pour remplir un paramètre. | Une requête vide castée en `RequeteAuthentifiee` pour prouver qu'une session absente lève une erreur. |
 | **Stub** | Réponse préparée à l'avance, sans logique. | `authAvec(async () => null)` dans les tests de la garde. |
@@ -265,8 +265,8 @@ Il exclut volontairement :
 - `src/seed/**`, qui remplit une base réelle ;
 - les fichiers `domain/**`, qui ne contiennent que des types et des contrats.
 
-Ces fichiers ne sont pas « cachés » : ils sont vérifiés par les tests e2e de B5
-et le seront par les tests d'intégration de B7. Un test unitaire ne doit pas
+Ces fichiers ne sont pas « cachés » : ils sont vérifiés par les tests e2e de B05
+et le seront par les tests d'intégration de B07. Un test unitaire ne doit pas
 simuler PostgreSQL pour se donner l'impression de le couvrir.
 
 ### 5.4 Le piège du chiffre
@@ -283,7 +283,7 @@ n'attrape rien. On écrit donc des assertions fortes et des cas limites.
 | **Intégration** | Le code réel contre une vraie base ou un vrai adaptateur. | Une migration crée la table `session_utilisateur`. |
 | **e2e** | Le parcours HTTP complet, du cookie à la base. | Se connecter, lire `/sessions/moi`, se déconnecter. |
 
-B6 approfondit le premier. B5 garde ses tests e2e. B7 ajoutera l'intégration.
+B06 approfondit le premier. B05 garde ses tests e2e. B07 ajoutera l'intégration.
 Les trois se complètent ; aucun ne remplace les autres.
 
 ## 7. Ce qu'un test unitaire ne doit pas tester

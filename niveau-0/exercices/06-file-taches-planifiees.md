@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -39,9 +39,9 @@ programme complet envoyé par un client.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -55,7 +55,7 @@ programme complet envoyé par un client.
 | Combien de temps garder l'historique ? | Stockage et audit |
 | Que faire d'une tâche qui échoue toujours ? | File des messages morts et alerte |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -561,7 +561,7 @@ classement recalculé.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 

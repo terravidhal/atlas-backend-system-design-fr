@@ -8,7 +8,7 @@
 
 ## Contexte
 
-Depuis B2, le code lit `process.env.DATABASE_URL` directement. Depuis B5, le
+Depuis B02, le code lit `process.env.DATABASE_URL` directement. Depuis B05, le
 cookie lit `process.env.NODE_ENV`. Ces accès fonctionnent, mais ils posent trois
 problèmes :
 
@@ -18,8 +18,8 @@ problèmes :
 3. il n'existe pas de règle unique pour choisir un fichier `.env` selon
    l'environnement.
 
-B8 doit rendre la configuration lisible, validée et sûre, sans changer le
-comportement de l'API ni les décisions de sécurité de B5.
+B08 doit rendre la configuration lisible, validée et sûre, sans changer le
+comportement de l'API ni les décisions de sécurité de B05.
 
 ## Décision
 
@@ -56,7 +56,7 @@ nouvel ADR si le projet change de contraintes.
 - les noms de variables se dispersent dans tous les modules ;
 - il est facile d'oublier une variable obligatoire.
 
-### 2. Utiliser Joi pour le schéma — non retenu pour B8
+### 2. Utiliser Joi pour le schéma — non retenu pour B08
 
 **Points forts**
 
@@ -67,7 +67,7 @@ nouvel ADR si le projet change de contraintes.
 **Pourquoi il n'est pas retenu**
 
 - Joi ajoute une dépendance de plus ;
-- `class-validator` est déjà présent depuis B3 pour les DTO ;
+- `class-validator` est déjà présent depuis B03 pour les DTO ;
 - le chapitre veut montrer qu'un schéma peut se construire avec un outil déjà
   connu, sans masquer la notion derrière un nouveau paquet.
 
@@ -80,7 +80,7 @@ reste du code : c'est l'intérêt d'avoir isolé le schéma dans
 Vault, AWS Secrets Manager ou Parameter Store sont de bonnes solutions en
 production. Ils demandent une infrastructure, une authentification et une
 procédure de rotation qui n'ont pas leur place dans un chapitre de
-configuration locale. B8 prépare le terrain : le code lit déjà des variables
+configuration locale. B08 prépare le terrain : le code lit déjà des variables
 d'environnement, donc un gestionnaire pourra les injecter sans changer les
 modules.
 
@@ -105,11 +105,11 @@ modules.
 
 ### Actions
 
-1. B8 ajoute `@nestjs/config@12.1.1`.
-2. B8 ajoute `src/config/environnement.ts`, `configuration.ts` et leurs tests.
-3. B8 branche `ConfigModule` dans `AppModule`, `ConfigService` dans
+1. B08 ajoute `@nestjs/config@12.1.1`.
+2. B08 ajoute `src/config/environnement.ts`, `configuration.ts` et leurs tests.
+3. B08 branche `ConfigModule` dans `AppModule`, `ConfigService` dans
    `main.ts` et `BaseDeDonneesModule`.
-4. B8 ajoute `test/setup-environnement.ts` pour les suites qui importent
+4. B08 ajoute `test/setup-environnement.ts` pour les suites qui importent
    `AppModule`.
 5. B12 choisira le moyen de fournir les secrets en production et documentera la
    rotation.

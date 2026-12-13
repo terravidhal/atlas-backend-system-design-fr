@@ -1,0 +1,740 @@
+openapi: 3.1.0
+
+info:
+  title: "Prêt de matériel entre voisins — contrat du projet B"
+  version: "0.4.0"
+  license:
+    name: "MIT"
+    identifier: "MIT"
+  description: |
+    Contrat d'API du projet B, écrit avant le code au chapitre B01.
+    Le chapitre B02 implémente GET /sante, GET /materiels et GET /materiels/{id}
+    en lecture seule, sur une vraie base PostgreSQL.
+    Le chapitre B03 ajoute POST /utilisateurs.
+    Le chapitre B04 ajoute GET /utilisateurs/{id}, l'enveloppe de réponse,
+    la pagination par page et taille, et le format d'erreur RFC 9457 unique.
+    Le chapitre B05 ajoute l'authentification : POST /sessions, DELETE /sessions,
+    la session serveur dans un cookie HttpOnly et la route protégée
+    GET /sessions/moi. Les autres routes seront ajoutées au fil des chapitres
+    B06 à B10. Toutes les décisions de ce contrat sont proposées, à valider par
+    toi.
+
+servers:
+  - url: "http://localhost:3000"
+    description: "Développement local"
+
+paths:
+  /sante:
+    get:
+      summary: "Vérifier que l'API répond"
+      operationId: verifierSante
+      security: []
+      responses:
+        "200":
+          description: "L'API répond"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SanteEnveloppe"
+
+  /utilisateurs:
+    post:
+      summary: "Créer un compte"
+      operationId: creerUtilisateur
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UtilisateurInput"
+      responses:
+        "201":
+          description: "Compte créé"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurEnveloppe"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /utilisateurs/{id}:
+    get:
+      summary: "Lire un compte"
+      operationId: lireUtilisateur
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Compte trouvé, sans hash de mot de passe"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtilisateurEnveloppe"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /sessions:
+    post:
+      summary: "Se connecter"
+      operationId: creerSession
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SessionInput"
+      responses:
+        "201":
+          description: "Session créée"
+          headers:
+            Set-Cookie:
+              description: "Cookie de session HttpOnly, Secure et SameSite"
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionEnveloppe"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    delete:
+      summary: "Se déconnecter"
+      operationId: supprimerSession
+      security:
+        - sessionAuth: []
+      responses:
+        "204":
+          description: "Session fermée"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /sessions/moi:
+    get:
+      summary: "Lire la session courante"
+      operationId: lireSessionCourante
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: "Session valide et utilisateur courant"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionCouranteEnveloppe"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /materiels:
+    get:
+      summary: "Lister les matériels visibles"
+      operationId: listerMateriels
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: "Numéro de page, à partir de 1."
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: taille
+          in: query
+          description: "Nombre d'éléments par page, entre 1 et 50."
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        "200":
+          description: "Liste paginée"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaterielPageEnveloppe"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      summary: "Publier un matériel"
+      operationId: publierMateriel
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaterielInput"
+      responses:
+        "201":
+          description: "Matériel publié"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Materiel"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /materiels/{id}:
+    get:
+      summary: "Lire la fiche d'un matériel"
+      operationId: lireMateriel
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Matériel trouvé"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaterielEnveloppe"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /emprunts:
+    post:
+      summary: "Demander un prêt"
+      operationId: demanderEmprunt
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          description: "Clé fournie par le client pour éviter un double envoi"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmpruntInput"
+      responses:
+        "201":
+          description: "Demande créée au statut en_attente"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Emprunt"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /emprunts/{id}:
+    get:
+      summary: "Lire un emprunt"
+      operationId: lireEmprunt
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Emprunt trouvé"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Emprunt"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /emprunts/{id}/acceptation:
+    post:
+      summary: "Accepter une demande"
+      operationId: accepterEmprunt
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Demande acceptée"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Emprunt"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /emprunts/{id}/refus:
+    post:
+      summary: "Refuser une demande"
+      operationId: refuserEmprunt
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Demande refusée"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Emprunt"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /emprunts/{id}/retour:
+    post:
+      summary: "Déclarer le retour d'un matériel"
+      operationId: declarerRetour
+      security:
+        - sessionAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Id"
+      responses:
+        "200":
+          description: "Emprunt clôturé"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Emprunt"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /utilisateurs/moi/emprunts:
+    get:
+      summary: "Lister ses propres emprunts"
+      operationId: listerMesEmprunts
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: "Liste paginée des emprunts de l'utilisateur connecté"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmpruntPage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+components:
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+
+  schemas:
+    Utilisateur:
+      type: object
+      required: ["id", "email", "nom", "role", "statut", "cree_le"]
+      properties:
+        id:
+          type: integer
+          format: int64
+        email:
+          type: string
+          format: email
+        nom:
+          type: string
+        role:
+          type: string
+          enum: ["membre", "moderateur", "admin"]
+        statut:
+          type: string
+          enum: ["actif", "suspendu"]
+        cree_le:
+          type: string
+          format: date-time
+
+    UtilisateurInput:
+      type: object
+      required: ["email", "nom", "mot_de_passe"]
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        nom:
+          type: string
+          minLength: 1
+          maxLength: 120
+        mot_de_passe:
+          type: string
+          minLength: 12
+          maxLength: 200
+
+    SessionInput:
+      type: object
+      required: ["email", "mot_de_passe"]
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+          format: email
+        mot_de_passe:
+          type: string
+
+    Session:
+      type: object
+      required: ["utilisateur_id", "expire_le"]
+      properties:
+        utilisateur_id:
+          type: integer
+          format: int64
+        expire_le:
+          type: string
+          format: date-time
+
+    SessionCourante:
+      type: object
+      required: ["utilisateur", "expire_le"]
+      properties:
+        utilisateur:
+          $ref: "#/components/schemas/Utilisateur"
+        expire_le:
+          type: string
+          format: date-time
+
+    Materiel:
+      type: object
+      required: ["id", "nom", "etat", "proprietaire_id", "cree_le"]
+      properties:
+        id:
+          type: integer
+          format: int64
+        nom:
+          type: string
+        etat:
+          type: string
+          enum: ["neuf", "bon", "use"]
+        description:
+          type: ["string", "null"]
+        proprietaire_id:
+          type: integer
+          format: int64
+        cree_le:
+          type: string
+          format: date-time
+
+    MaterielInput:
+      type: object
+      required: ["nom", "etat"]
+      additionalProperties: false
+      properties:
+        nom:
+          type: string
+          minLength: 1
+          maxLength: 120
+        etat:
+          type: string
+          enum: ["neuf", "bon", "use"]
+        description:
+          type: string
+          maxLength: 2000
+
+    Pagination:
+      type: object
+      required: ["page", "taille", "total", "nombre_pages"]
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        taille:
+          type: integer
+          minimum: 1
+          maximum: 50
+        total:
+          type: integer
+          minimum: 0
+        nombre_pages:
+          type: integer
+          minimum: 0
+
+    MaterielPage:
+      type: object
+      required: ["elements", "pagination"]
+      properties:
+        elements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Materiel"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    Emprunt:
+      type: object
+      required:
+        - "id"
+        - "materiel_id"
+        - "emprunteur_id"
+        - "debut_le"
+        - "retour_prevu_le"
+        - "statut"
+        - "cree_le"
+      properties:
+        id:
+          type: integer
+          format: int64
+        materiel_id:
+          type: integer
+          format: int64
+        emprunteur_id:
+          type: integer
+          format: int64
+        debut_le:
+          type: string
+          format: date
+        retour_prevu_le:
+          type: string
+          format: date
+        retourne_le:
+          type: ["string", "null"]
+          format: date
+        statut:
+          type: string
+          enum:
+            - "en_attente"
+            - "accepte"
+            - "refuse"
+            - "annule"
+            - "en_cours"
+            - "termine"
+            - "litige"
+        cree_le:
+          type: string
+          format: date-time
+
+    EmpruntInput:
+      type: object
+      required: ["materiel_id", "debut_le", "retour_prevu_le"]
+      additionalProperties: false
+      properties:
+        materiel_id:
+          type: integer
+          format: int64
+          minimum: 1
+        debut_le:
+          type: string
+          format: date
+        retour_prevu_le:
+          type: string
+          format: date
+
+    EmpruntPage:
+      type: object
+      required: ["items", "page", "limit", "total"]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Emprunt"
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+
+    EnveloppeMeta:
+      type: object
+      required: ["chemin", "methode", "horodatage"]
+      properties:
+        chemin:
+          type: string
+          description: "Chemin demandé, paramètres compris."
+        methode:
+          type: string
+          description: "Méthode HTTP de la requête."
+        horodatage:
+          type: string
+          format: date-time
+
+    Sante:
+      type: object
+      required: ["statut"]
+      properties:
+        statut:
+          type: string
+          const: "ok"
+
+    SanteEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/Sante"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    UtilisateurEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/Utilisateur"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    SessionEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/Session"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    SessionCouranteEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/SessionCourante"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    MaterielEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/Materiel"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    MaterielPageEnveloppe:
+      type: object
+      required: ["donnees", "meta"]
+      properties:
+        donnees:
+          $ref: "#/components/schemas/MaterielPage"
+        meta:
+          $ref: "#/components/schemas/EnveloppeMeta"
+
+    Problem:
+      type: object
+      required: ["type", "title", "status", "detail", "instance"]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          default: "about:blank"
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+        erreurs:
+          type: array
+          description: "Messages de validation, quand la requête est invalide."
+          items:
+            type: string
+        retry_after_secondes:
+          type: integer
+          minimum: 0
+          description: "Extension RFC 9457 : secondes avant de réessayer (429)."
+
+  responses:
+    BadRequest:
+      description: "Requête invalide (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: "Session absente ou expirée (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Forbidden:
+      description: "Action non autorisée (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: "Ressource absente (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: "Conflit d'état (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    TooManyRequests:
+      description: "Trop de tentatives (RFC 9457)"
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"

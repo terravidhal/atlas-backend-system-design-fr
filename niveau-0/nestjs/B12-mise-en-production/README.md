@@ -28,7 +28,7 @@ déploiement est consigné dans
 - on renvoie `503` au format RFC 9457 quand PostgreSQL ne répond pas ;
 - on démarre PostgreSQL et l'API avec `docker compose`, dans le bon ordre ;
 - on journalise méthode, chemin, statut et durée, sans cookie ni corps ;
-- on réutilise les variables de B8 et on garde les secrets hors du dépôt ;
+- on réutilise les variables de B08 et on garde les secrets hors du dépôt ;
 - les tests unitaires, d'intégration et e2e passent ;
 - les décisions du 06/12 restent inchangées.
 
@@ -200,7 +200,7 @@ vaut `false` par défaut.
 
 ### Variables et secrets
 
-B12 réutilise `NODE_ENV`, `PORT`, `DATABASE_URL` et `DATABASE_LOGGING` de B8.
+B12 réutilise `NODE_ENV`, `PORT`, `DATABASE_URL` et `DATABASE_LOGGING` de B08.
 Deux réglages locaux s'ajoutent : `MIGRATIONS_AU_DEMARRAGE` et `PORT_LOCAL`.
 Aucun secret réel n'est versionné.
 
@@ -267,7 +267,7 @@ B12-mise-en-production/
   docs/
     13-mise-en-production.md            NOUVEAU : image, migrations, sondes, logs
     adr/0007-deploiement.md             NOUVEAU : décision de B12
-    ...                                 docs de B1 à B11
+    ...                                 docs de B01 à B11
   scripts/postgres-embedded.mjs         option sans Docker
   openapi.yaml                          contrat d'API, version 0.8.0
   vitest.config.ts                      tests unitaires et couverture
@@ -353,7 +353,7 @@ Les tests de B12 couvrent :
 - le journal d'accès (méthode, chemin, statut, durée) ;
 - le choix des migrations TypeScript en développement et compilées en
   production ;
-- les parcours de B3 à B11, inchangés.
+- les parcours de B03 à B11, inchangés.
 
 ## Décisions
 
@@ -383,7 +383,7 @@ Les tests de B12 couvrent :
 - Aucune sauvegarde ni restauration PostgreSQL.
 - Aucun reverse proxy, limiteur par IP ou en-tête de sécurité supplémentaire.
 - Aucune rotation d'image ni stratégie de retour arrière.
-- Aucun changement aux seuils de sécurité de B5 ni aux décisions de B8 à B11.
+- Aucun changement aux seuils de sécurité de B05 ni aux décisions de B08 à B11.
 
 ## Sources
 

@@ -59,7 +59,7 @@ Le DTO `ListerMaterielsDto` valide les paramètres d'URL avant le service :
 - `categorie` : slug en minuscules, chiffres et tirets.
 
 Un paramètre inconnu ou une valeur hors liste donne `400`. C'est le
-`ValidationPipe` de B4 qui s'en charge.
+`ValidationPipe` de B04 qui s'en charge.
 
 ## 3. Recherche et échappement des jokers
 
@@ -147,7 +147,7 @@ requete.skip((filtres.page - 1) * filtres.taille).take(filtres.taille);
 
 `skip` et `take` sont préférés à `offset` et `limit` : avec des jointures,
 TypeORM construit une sous-requête qui pagine les identifiants, puis recharge
-les relations de la page. C'est le comportement attendu depuis B9.
+les relations de la page. C'est le comportement attendu depuis B09.
 
 Le total vient de `getManyAndCount()`. Il compte les lignes **après** les
 filtres, pas seulement la page. Le service calcule :
@@ -256,7 +256,7 @@ d'expression explicite et reproductible.
 
 ### 6.4 Filtre par catégorie
 
-L'index existant depuis B9 sert la jointure :
+L'index existant depuis B09 sert la jointure :
 
 ```sql
 CREATE INDEX materiel_categorie_categorie_id_idx

@@ -34,7 +34,7 @@ l'API. B11 montre aussi comment ajouter un index sans deviner : on mesure avec
 
 ```mermaid
 flowchart LR
-    B9["B9<br/>relations<br/>N+1 corrigé"] --> B10["B10<br/>droits<br/>rôles, propriété"]
+    B09["B09<br/>relations<br/>N+1 corrigé"] --> B10["B10<br/>droits<br/>rôles, propriété"]
     B10 --> B11["B11<br/>requêtes avancées<br/>recherche, stats, index"]
     B11 --> B12["B12<br/>mise en production"]
 ```
@@ -42,14 +42,14 @@ flowchart LR
 **Ce que l'on ne fait pas encore.** On ne fait pas de recherche plein texte
 avec dictionnaire français. On ne replie pas les accents. On ne met pas de
 cache sur les statistiques. On ne fait pas de pagination par curseur. On ne
-touche pas aux routes d'emprunt. On ne change aucune décision de B5, B8, B9 ou
+touche pas aux routes d'emprunt. On ne change aucune décision de B05, B08, B09 ou
 B10.
 
 **Décisions validées le 6 décembre 2026, conservées sans changement.**
 
 | Sujet | Décision |
 |---|---|
-| Hachage | Argon2id, paramètres OWASP déjà écrits dans B3 |
+| Hachage | Argon2id, paramètres OWASP déjà écrits dans B03 |
 | Session | session serveur de 8 heures |
 | Cookie | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
 | Limitation | 5 essais par fenêtre de 15 minutes |
@@ -114,11 +114,11 @@ B11-requetes-avancees/
     auth.e2e-spec.ts                    authentification
     integration/
       recherche-statistiques.integration-spec.ts   NOUVEAU : q, stats, EXPLAIN
-      ...                               autres fichiers de B7 à B10
+      ...                               autres fichiers de B07 à B10
   docs/
     12-requetes-avancees.md             NOUVEAU : query builder, index, EXPLAIN
     adr/0006-requetes-et-index.md       NOUVEAU : décision de B11
-    ...                                 docs de B1 à B10
+    ...                                 docs de B01 à B10
   scripts/postgres-embedded.mjs         option sans Docker
   docker-compose.yml                    option avec Docker
   .env.example                          noms et valeurs de développement
@@ -728,10 +728,10 @@ GET /statistiques/proprietaires
 
 ### Indice
 
-La jointure `materiel.proprietaire` existe depuis B9. Utilise
+La jointure `materiel.proprietaire` existe depuis B09. Utilise
 `COUNT(materiel.id)::int`, `groupBy('proprietaire.id')`,
 `addGroupBy('proprietaire.nom')` et `limit(limite)`. L'index
-`materiel_proprietaire_id_idx` existe déjà depuis B2.
+`materiel_proprietaire_id_idx` existe déjà depuis B02.
 
 ### Correction
 
@@ -882,7 +882,7 @@ masqués n'apparaît pas.
 
 Une statistique est une requête d'agrégation, pas une boucle JavaScript. La
 jointure vers `proprietaire` existe déjà : on peut grouper dessus sans ajouter
-de table. L'index `materiel_proprietaire_id_idx` de B2 sert déjà ce type de
+de table. L'index `materiel_proprietaire_id_idx` de B02 sert déjà ce type de
 requête.
 
 ## 7. Pour aller plus loin
@@ -928,5 +928,5 @@ requête.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
-- [ ] Les décisions validées de B5, B8, B9 et B10 sont conservées sans
+- [ ] Les décisions validées de B05, B08, B09 et B10 sont conservées sans
       changement.

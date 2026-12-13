@@ -2,11 +2,11 @@
 
 > **Date** : 6 décembre 2026.
 > **Statut** : proposé, à valider par toi.
-> **Contexte** : chapitre B10, après B9 (relations) et B5 (session serveur).
+> **Contexte** : chapitre B10, après B09 (relations) et B05 (session serveur).
 
 ## 1. Contexte
 
-B5 authentifie un compte et protège des routes avec `GardeSession`. Mais toute
+B05 authentifie un compte et protège des routes avec `GardeSession`. Mais toute
 session valide peut encore modifier n'importe quel matériel. Le projet a besoin
 de deux niveaux :
 
@@ -14,7 +14,7 @@ de deux niveaux :
 - un administrateur peut intervenir sur tous les objets et consulter les
   comptes.
 
-Le modèle initial de B2 autorisait trois rôles (`membre`, `moderateur`,
+Le modèle initial de B02 autorisait trois rôles (`membre`, `moderateur`,
 `admin`). Aucune règle métier n'utilise `moderateur`. Garder trois valeurs
 complique la lecture sans apporter de droit réel.
 

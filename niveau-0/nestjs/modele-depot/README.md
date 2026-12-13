@@ -71,12 +71,12 @@ Vérifie que le fichier `package-lock.json` existe avant de commiter.
 ## CI du chapitre
 
 La CI du modèle s'exécute **à la racine du dépôt du chapitre**. Elle teste
-Node 22.23.5, 24.23.0 et 26.14.0. Si un chapitre ajoute PostgreSQL (B2, B7), il
+Node 22.23.5, 24.23.0 et 26.14.0. Si un chapitre ajoute PostgreSQL (B02, B07), il
 ajoute un service PostgreSQL 18.7 dans son propre workflow, avec les variables
 d'environnement nécessaires. Un test d'intégration ne doit pas être remplacé par
 une base factice.
 
-Le workflow racine de `nestjs-de-zero` fait autre chose : il découvre les dossiers
+Le workflow racine de `niveau-0/nestjs` fait autre chose : il découvre les dossiers
 de chapitres présents dans le dépôt et lance leur CI. Les deux mécanismes sont
 complémentaires : le premier sert quand un chapitre est publié seul, le second
 sert à vérifier le dépôt complet.

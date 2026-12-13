@@ -7,7 +7,7 @@
 
 ## 1. Authentification et autorisation
 
-L'**authentification** répond à « qui es-tu ? ». B5 s'en charge : un mot de
+L'**authentification** répond à « qui es-tu ? ». B05 s'en charge : un mot de
 passe vérifié, une session serveur, un cookie `HttpOnly`.
 
 L'**autorisation** répond à « as-tu le droit de faire cette action ? ». B10
@@ -48,7 +48,7 @@ un client ne choisit pas son propre rôle.
 NestJS exécute les gardes **avant** le contrôleur. Une garde peut donc refuser
 la requête sans exécuter la moindre règle métier.
 
-`GardeSession` (B5) vérifie le cookie et pose `requete.sessionActive`.
+`GardeSession` (B05) vérifie le cookie et pose `requete.sessionActive`.
 `GardeRoles` (B10) lit la métadonnée posée par `@Roles('admin')` et compare le
 rôle de la session.
 
@@ -115,7 +115,7 @@ Il n'a pas besoin du nom, des catégories ni du hash pour décider.
 
 ## 5. Le refus 403 au format RFC 9457
 
-Le filtre global de B4 transforme toute `HttpException` en
+Le filtre global de B04 transforme toute `HttpException` en
 `application/problem+json`. B10 ajoute un type dédié :
 
 ```json
@@ -148,7 +148,7 @@ augmente.
 
 `DELETE /materiels/:id` ne supprime pas la ligne. Il remplit `masque_le` avec
 la date du jour. Le catalogue public filtre déjà `masque_le IS NULL` depuis
-B9. Les emprunts passés gardent donc une référence valide.
+B09. Les emprunts passés gardent donc une référence valide.
 
 Le contrôleur répond `204`, sans corps. Une lecture suivante renvoie `404`.
 

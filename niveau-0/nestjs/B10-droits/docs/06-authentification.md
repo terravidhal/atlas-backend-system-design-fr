@@ -14,13 +14,13 @@ Deux questions different souvent :
 - **Autorisation** : « as-tu le droit ? ». On vérifie un rôle ou une
   propriété. Ce sujet arrive en B10.
 
-B5 traite la première question. Une route protégée répond seulement si une
+B05 traite la première question. Une route protégée répond seulement si une
 session valide accompagne la requête. Le rôle et les droits restent pour plus
 tard.
 
 ```mermaid
 flowchart LR
-    A["Inscription<br/>B3"] --> B["Connexion<br/>email + mot de passe"]
+    A["Inscription<br/>B03"] --> B["Connexion<br/>email + mot de passe"]
     B --> C{"Mot de passe<br/>correct ?"}
     C -->|non| D["401<br/>message générique"]
     C -->|oui| E["Créer une session<br/>en base"]
@@ -31,7 +31,7 @@ flowchart LR
 
 ## 2. Vérifier le mot de passe
 
-À l'inscription, B3 a stocké une empreinte Argon2id. À la connexion, on ne
+À l'inscription, B03 a stocké une empreinte Argon2id. À la connexion, on ne
 « déchiffre » rien : on recalcule l'empreinte du mot de passe fourni avec le
 même sel et les mêmes paramètres, puis on compare.
 
@@ -83,7 +83,7 @@ barrière de plus, pas la seule.
 
 Deux grandes familles existent.
 
-| Critère | Session serveur (choix de B5) | Jeton JWT autoporteur |
+| Critère | Session serveur (choix de B05) | Jeton JWT autoporteur |
 |---|---|---|
 | Où vit l'état | en base ou dans un cache serveur | dans le jeton lui-même |
 | Révocation immédiate | oui : on supprime la ligne | non : il faut une liste de révocation ou une courte durée |
@@ -93,7 +93,7 @@ Deux grandes familles existent.
 | Passage à l'échelle | nécessite un stockage partagé | sans état, plus simple à répartir |
 | Risque principal | vol de cookie, CSRF | vol de jeton, mauvaise vérification de signature |
 
-B5 choisit la **session serveur** pour une raison pédagogique et concrète : on
+B05 choisit la **session serveur** pour une raison pédagogique et concrète : on
 peut expliquer la révocation, la déconnexion et l'expiration avec une simple
 table PostgreSQL. Pour ce projet, la révocation immédiate compte plus que le
 passage à l'échelle sans état.
@@ -106,7 +106,7 @@ alors être écrit dans un nouvel ADR.
 ```mermaid
 flowchart TD
     A["Besoin : se connecter"] --> B{"Révocation immédiate<br/>indispensable ?"}
-    B -->|oui| C["Session serveur<br/>choix B5"]
+    B -->|oui| C["Session serveur<br/>choix B05"]
     B -->|non| D{"Plusieurs services<br/>sans stockage partagé ?"}
     D -->|oui| E["Jeton court<br/>+ refresh token"]
     D -->|non| C
@@ -149,7 +149,7 @@ flowchart LR
 
 ### Les attributs du cookie
 
-| Attribut | Valeur B5 | Pourquoi |
+| Attribut | Valeur B05 | Pourquoi |
 |---|---|---|
 | `HttpOnly` | oui | JavaScript ne peut pas lire le jeton ; une faille XSS ne suffit pas à le voler |
 | `Secure` | oui en production | le cookie ne circule que sur HTTPS |
@@ -159,7 +159,7 @@ flowchart LR
 
 `SameSite=Lax` réduit le risque de CSRF, mais ne le supprime pas pour tous les
 navigateurs et tous les cas. Une application qui accepte des formulaires
-inter-sites doit ajouter un jeton CSRF ou exiger un en-tête personnalisé. B5 ne
+inter-sites doit ajouter un jeton CSRF ou exiger un en-tête personnalisé. B05 ne
 le fait pas encore et le dit clairement.
 
 ## 5. La garde NestJS
@@ -215,7 +215,7 @@ une vraie déconnexion : un jeton volé resterait valide jusqu'à expiration.
 
 ## 7. Limiter les essais de connexion
 
-Sans limite, un attaquant peut essayer des milliers de mots de passe. B5
+Sans limite, un attaquant peut essayer des milliers de mots de passe. B05
 applique une limite simple :
 
 - fenêtre de **15 minutes** ;
@@ -268,7 +268,7 @@ faux ». Un compte suspendu reçoit le même message. Le temps de réponse est
 C'est une règle de l'OWASP Authentication Cheat Sheet : les messages d'erreur
 d'authentification doivent être génériques.
 
-## 9. Ce que B5 ne fait pas encore
+## 9. Ce que B05 ne fait pas encore
 
 - pas de réinitialisation de mot de passe ;
 - pas de vérification d'email par lien ;

@@ -61,7 +61,7 @@ pourrait entrer dans l'image.
 
 ## 3. Migrations au déploiement
 
-La règle de B9 reste vraie : `synchronize: false`. Le schéma ne change que par
+La règle de B09 reste vraie : `synchronize: false`. Le schéma ne change que par
 migration. La question du déploiement est **quand** les appliquer.
 
 B12 choisit de les appliquer **au démarrage du conteneur**, dans
@@ -178,7 +178,7 @@ exemple de ligne :
 
 ## 6. Variables et secrets
 
-B12 ne crée pas de nouvelle variable obligatoire. Il réutilise celles de B8 :
+B12 ne crée pas de nouvelle variable obligatoire. Il réutilise celles de B08 :
 
 | Variable | Rôle | Défaut |
 |---|---|---|

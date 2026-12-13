@@ -43,11 +43,11 @@ migration déjà notée.
 
 | Fichier | Ce qu'elle fait |
 |---|---|
-| `migrations/1764850000000-CreerSchemaInitial.ts` | crée l'extension `btree_gist`, les tables `utilisateur`, `materiel`, `emprunt`, leurs clés et leurs `CHECK` (B2) |
-| `migrations/1764850100000-AjouterContraintesEtIndex.ts` | ajoute la contrainte d'exclusion `pas_de_chevauchement` et les index (B2) |
-| `migrations/1764850200000-AjouterEmailNormaliseUtilisateur.ts` | ajoute l'index unique `utilisateur_email_normalise_cle` sur `lower(email)` (B3) |
-| `migrations/1764850300000-AjouterSessionsEtTentatives.ts` | crée `session_utilisateur` (jeton haché, expiration) et `tentative_connexion` (comptage des échecs) (B5) |
-| `migrations/1764850400000-AjouterCategoriesEtLiaisons.ts` | crée `categorie` et la table de liaison `materiel_categorie` du plusieurs-à-plusieurs (B9) |
+| `migrations/1764850000000-CreerSchemaInitial.ts` | crée l'extension `btree_gist`, les tables `utilisateur`, `materiel`, `emprunt`, leurs clés et leurs `CHECK` (B02) |
+| `migrations/1764850100000-AjouterContraintesEtIndex.ts` | ajoute la contrainte d'exclusion `pas_de_chevauchement` et les index (B02) |
+| `migrations/1764850200000-AjouterEmailNormaliseUtilisateur.ts` | ajoute l'index unique `utilisateur_email_normalise_cle` sur `lower(email)` (B03) |
+| `migrations/1764850300000-AjouterSessionsEtTentatives.ts` | crée `session_utilisateur` (jeton haché, expiration) et `tentative_connexion` (comptage des échecs) (B05) |
+| `migrations/1764850400000-AjouterCategoriesEtLiaisons.ts` | crée `categorie` et la table de liaison `materiel_categorie` du plusieurs-à-plusieurs (B09) |
 | `migrations/1764850500000-AjouterRolesAdminEtUtilisateur.ts` | convertit les anciens rôles et remplace la contrainte par `utilisateur` et `admin` (B10) |
 | `migrations/1764850600000-AjouterIndexRechercheEtStatistiques.ts` | active `pg_trgm`, remplace l'index de tri et ajoute les index de recherche et de filtre (B11) |
 

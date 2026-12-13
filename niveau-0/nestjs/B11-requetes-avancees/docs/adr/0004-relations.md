@@ -8,13 +8,13 @@
 
 ## Contexte
 
-Depuis B2, les trois entités métier (`utilisateur`, `materiel`, `emprunt`)
-existent avec leurs clés étrangères. Depuis B8, la configuration est validée au
+Depuis B02, les trois entités métier (`utilisateur`, `materiel`, `emprunt`)
+existent avec leurs clés étrangères. Depuis B08, la configuration est validée au
 démarrage. Le catalogue sait paginer les matériels visibles, mais il ne peut
 pas afficher le nom du propriétaire ni les catégories sans requêtes
 supplémentaires.
 
-B9 doit :
+B09 doit :
 
 - rendre les liens navigables dans le code ;
 - ajouter un plusieurs-à-plusieurs utile au catalogue ;
@@ -123,7 +123,7 @@ clé primaire composite.
 - le coût des relations est visible dans le code ;
 - le N+1 est mesuré et corrigé, avec un test qui échoue si le nombre de
   requêtes grandit ;
-- les colonnes de B2 restent inchangées, donc les migrations précédentes et les
+- les colonnes de B02 restent inchangées, donc les migrations précédentes et les
   données existantes restent valides.
 
 ### Négatives
@@ -137,12 +137,12 @@ clé primaire composite.
 
 ### Actions
 
-1. B9 ajoute les décorateurs de relation aux trois entités métier.
-2. B9 ajoute `Categorie` et la migration `0005`.
-3. B9 met à jour le dépôt du catalogue pour charger explicitement les relations
+1. B09 ajoute les décorateurs de relation aux trois entités métier.
+2. B09 ajoute `Categorie` et la migration `0005`.
+3. B09 met à jour le dépôt du catalogue pour charger explicitement les relations
    et filtrer par catégorie.
-4. B9 ajoute le test de relations et le compteur de requêtes.
-5. B9 met à jour le seed avec trois catégories et leurs liaisons.
+4. B09 ajoute le test de relations et le compteur de requêtes.
+5. B09 met à jour le seed avec trois catégories et leurs liaisons.
 6. B10 utilisera ces relations pour les droits et les routes d'emprunt.
 
 ## Références

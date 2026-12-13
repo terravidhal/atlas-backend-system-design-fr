@@ -28,9 +28,9 @@ publication, pas avant.
 ├── niveau-0/
 │   ├── README.md
 │   ├── 01-...md ... 06-...md   # les six chapitres du niveau 0
-│   ├── conception/            # la méthode de conception C-1 à C-10 et ses modèles
-│   └── fondations-nestjs/     # le cours NestJS, les exercices, le projet de synthèse
-│       ├── nestjs-de-zero/    # chapitres A1–A5, B1–B12, C1–C2
+│   ├── conception/            # la méthode de conception 01 à 10 et ses modèles
+│   └── niveau-0/     # le cours NestJS, les exercices, le projet de synthèse
+│       ├── niveau-0/nestjs/    # chapitres A01–A05, B01–B12, C01–C02
 │       ├── exercices/         # dix exercices de system design
 │       └── projet-01/         # capstone : raccourcisseur d'URL
 └── atlas-core/          # le fil rouge NestJS + PostgreSQL

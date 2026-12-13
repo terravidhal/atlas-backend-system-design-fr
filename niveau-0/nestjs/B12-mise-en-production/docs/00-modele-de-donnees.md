@@ -1,10 +1,10 @@
 # Modèle de données — version B11
 
 > **Date** : 6 décembre 2026.
-> **Origine** : le modèle a été conçu au chapitre B1, puis transformé en
-> migrations SQL et en entités TypeORM au chapitre B2. B3 ajoute l'unicité de
-> l'email insensible à la casse. B5 ajoute deux tables techniques pour
-> l'authentification. B9 ajoute les relations TypeORM et le plusieurs-à-
+> **Origine** : le modèle a été conçu au chapitre B01, puis transformé en
+> migrations SQL et en entités TypeORM au chapitre B02. B03 ajoute l'unicité de
+> l'email insensible à la casse. B05 ajoute deux tables techniques pour
+> l'authentification. B09 ajoute les relations TypeORM et le plusieurs-à-
 > plusieurs du catalogue : `categorie` et `materiel_categorie`. B10 ramène les
 > rôles à deux valeurs, `utilisateur` et `admin`, et ajoute les règles de
 > propriété dans le service du catalogue. B11 n'ajoute aucune table : il ajoute
@@ -20,7 +20,7 @@
 | `categorie` | classement du catalogue | `id` | nom unique, slug unique |
 | `materiel_categorie` | liaison plusieurs-à-plusieurs | `(materiel_id, categorie_id)` | clés étrangères avec `ON DELETE CASCADE` |
 
-### Les deux tables techniques de B5
+### Les deux tables techniques de B05
 
 | Table | Rôle | Clé primaire | Contraintes principales |
 |---|---|---|---|
@@ -125,7 +125,7 @@ concerner un email qui n'a pas de compte.
 Une entité TypeORM ne crée pas la table : `synchronize: false` reste la règle.
 Le schéma vient uniquement des migrations.
 
-## 3. Les relations de B9
+## 3. Les relations de B09
 
 ### Un-à-plusieurs
 
@@ -136,7 +136,7 @@ Le schéma vient uniquement des migrations.
 | Materiel → Emprunt | `Emprunt.materiel` (`@ManyToOne`) | `Materiel.emprunts` (`@OneToMany`) |
 
 Ces relations réutilisent les colonnes `proprietaire_id`, `emprunteur_id` et
-`materiel_id` créées en B2. Aucune migration de schéma n'est nécessaire pour
+`materiel_id` créées en B02. Aucune migration de schéma n'est nécessaire pour
 ces trois liens.
 
 ### Plusieurs-à-plusieurs

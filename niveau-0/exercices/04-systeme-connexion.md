@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -31,9 +31,9 @@ les choix de sécurité doivent être relus et adaptés au produit.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -47,7 +47,7 @@ les choix de sécurité doivent être relus et adaptés au produit.
 | Quelles données personnelles sont conservées ? | Email, adresse IP, en-tête de navigateur, journal de connexion |
 | Quelles obligations légales s'appliquent ? | Durée de conservation, droit d'accès, effacement |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -85,7 +85,7 @@ par une mesure ou une décision produit.
 | H-07 | Appareils moyens par compte | 2 | décision produit |
 | H-08 | Durée d'une session | 8 h | décision de sécurité |
 | H-09 | Temps de vérification Argon2id | 50 ms | banc d'essai sur le matériel réel |
-| H-10 | Mémoire Argon2id | 19 Mio | paramètre de B5, à mesurer |
+| H-10 | Mémoire Argon2id | 19 Mio | paramètre de B05, à mesurer |
 | H-11 | Essais autorisés par fenêtre | 5 par 15 min | décision produit |
 
 ### 3.2 Charge de connexion
@@ -399,19 +399,19 @@ ni jeton, ni adresse IP en clair si une empreinte suffit.
 ```mermaid
 flowchart LR
     C["Navigateur"] -->|"HTTPS"| LB["Répartiteur de charge"]
-    LB --> A1["API session 1"]
-    LB --> A2["API session 2"]
-    A1 -->|"écriture sessions"| PG[("PostgreSQL<br/>source de vérité")]
-    A2 -->|"écriture sessions"| PG
-    A1 -->|"lecture session"| R[("Cache de session<br/>TTL court")]
-    A2 -->|"lecture session"| R
-    A1 -->|"lire comptes"| REP[("Réplica<br/>lecture")]
-    A2 -->|"lire comptes"| REP
-    A1 -->|"lien de réinitialisation"| Q["File de notifications"]
-    A2 -->|"lien de réinitialisation"| Q
+    LB --> A01["API session 1"]
+    LB --> A02["API session 2"]
+    A01 -->|"écriture sessions"| PG[("PostgreSQL<br/>source de vérité")]
+    A02 -->|"écriture sessions"| PG
+    A01 -->|"lecture session"| R[("Cache de session<br/>TTL court")]
+    A02 -->|"lecture session"| R
+    A01 -->|"lire comptes"| REP[("Réplica<br/>lecture")]
+    A02 -->|"lire comptes"| REP
+    A01 -->|"lien de réinitialisation"| Q["File de notifications"]
+    A02 -->|"lien de réinitialisation"| Q
     Q --> MAIL["Service d'e-mail"]
-    A1 -->|"audit"| LOG["Journal d'audit"]
-    A2 -->|"audit"| LOG
+    A01 -->|"audit"| LOG["Journal d'audit"]
+    A02 -->|"audit"| LOG
 ```
 
 ### 6.1 Chemin d'une connexion
@@ -470,7 +470,7 @@ irrévocable.
 Argon2id est recommandé par l'OWASP pour les nouveaux systèmes. Il résiste aux
 attaques par GPU et par canal auxiliaire. bcrypt reste acceptable, mais il a
 une limite de longueur d'entrée et ne bénéficie pas de la mémoire configurable
-de la même façon. On garde les paramètres de B5 tant qu'une mesure ne montre
+de la même façon. On garde les paramètres de B05 tant qu'une mesure ne montre
 pas un coût trop élevé.
 
 ### 7.3 Cookie ou en-tête `Authorization`
@@ -514,7 +514,7 @@ une limite par origine ralentit une attaque distribuée. Les deux seuils sont
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -579,26 +579,26 @@ une limite par origine ralentit une attaque distribuée. Les deux seuils sont
 
 ## 9. Lien avec notre code
 
-Le chapitre B5 de `nestjs-de-zero` contient déjà une bonne partie de ce
+Le chapitre B05 de `niveau-0/nestjs` contient déjà une bonne partie de ce
 système. On le lit avant de répondre, puis on compare.
 
 | Sujet | Fichier | Ce qu'on y trouve |
 |---|---|---|
-| Hachage | [`../nestjs-de-zero/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
-| Hash factice | [`.../hacheur-argon2.ts:33`](../nestjs/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | même temps pour un email inconnu |
-| Durée de session | [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:33`](../nestjs/B5-authentification/src/auth/auth.service.ts) | 8 heures |
-| Limite d'essais | [`.../auth.service.ts:36`](../nestjs/B5-authentification/src/auth/auth.service.ts) | fenêtre de 15 minutes, 5 essais |
-| Comptage avant vérification | [`.../auth.service.ts:67`](../nestjs/B5-authentification/src/auth/auth.service.ts) | la limite est vérifiée avant Argon2id |
-| Enregistrement d'un échec | [`.../auth.service.ts:89`](../nestjs/B5-authentification/src/auth/auth.service.ts) | une ligne par échec |
-| Réinitialisation après succès | [`.../auth.service.ts:93`](../nestjs/B5-authentification/src/auth/auth.service.ts) | le compteur repart à zéro |
-| Validation de session | [`.../auth.service.ts:117`](../nestjs/B5-authentification/src/auth/auth.service.ts) | lecture de la session à chaque requête |
-| Délai `Retry-After` | [`.../auth.service.ts:180`](../nestjs/B5-authentification/src/auth/auth.service.ts) | calcul du délai |
-| Jeton de 32 octets | [`.../auth/infrastructure/generateur-jeton.ts:6`](../nestjs/B5-authentification/src/auth/infrastructure/generateur-jeton.ts) | 256 bits aléatoires |
-| Cookie | [`.../auth/infrastructure/cookies.ts:54`](../nestjs/B5-authentification/src/auth/infrastructure/cookies.ts) | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
-| Table des sessions | [`.../base-de-donnees/entites/session-utilisateur.entity.ts:11`](../nestjs/B5-authentification/src/base-de-donnees/entites/session-utilisateur.entity.ts) | empreinte du jeton unique |
-| Table des tentatives | [`.../base-de-donnees/entites/tentative-connexion.entity.ts:12`](../nestjs/B5-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts) | une ligne par échec, email haché |
+| Hachage | [`../niveau-0/nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
+| Hash factice | [`.../hacheur-argon2.ts:33`](../nestjs/B05-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | même temps pour un email inconnu |
+| Durée de session | [`../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:33`](../nestjs/B05-authentification/src/auth/auth.service.ts) | 8 heures |
+| Limite d'essais | [`.../auth.service.ts:36`](../nestjs/B05-authentification/src/auth/auth.service.ts) | fenêtre de 15 minutes, 5 essais |
+| Comptage avant vérification | [`.../auth.service.ts:67`](../nestjs/B05-authentification/src/auth/auth.service.ts) | la limite est vérifiée avant Argon2id |
+| Enregistrement d'un échec | [`.../auth.service.ts:89`](../nestjs/B05-authentification/src/auth/auth.service.ts) | une ligne par échec |
+| Réinitialisation après succès | [`.../auth.service.ts:93`](../nestjs/B05-authentification/src/auth/auth.service.ts) | le compteur repart à zéro |
+| Validation de session | [`.../auth.service.ts:117`](../nestjs/B05-authentification/src/auth/auth.service.ts) | lecture de la session à chaque requête |
+| Délai `Retry-After` | [`.../auth.service.ts:180`](../nestjs/B05-authentification/src/auth/auth.service.ts) | calcul du délai |
+| Jeton de 32 octets | [`.../auth/infrastructure/generateur-jeton.ts:6`](../nestjs/B05-authentification/src/auth/infrastructure/generateur-jeton.ts) | 256 bits aléatoires |
+| Cookie | [`.../auth/infrastructure/cookies.ts:54`](../nestjs/B05-authentification/src/auth/infrastructure/cookies.ts) | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
+| Table des sessions | [`.../base-de-donnees/entites/session-utilisateur.entity.ts:11`](../nestjs/B05-authentification/src/base-de-donnees/entites/session-utilisateur.entity.ts) | empreinte du jeton unique |
+| Table des tentatives | [`.../base-de-donnees/entites/tentative-connexion.entity.ts:12`](../nestjs/B05-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts) | une ligne par échec, email haché |
 
-Ce que B5 ne fait pas encore, et que l'exercice ajoute :
+Ce que B05 ne fait pas encore, et que l'exercice ajoute :
 
 - la limite par adresse IP en plus de la limite par email ;
 - le cache de session et son invalidation à la déconnexion ;
@@ -609,7 +609,7 @@ Ce que B5 ne fait pas encore, et que l'exercice ajoute :
 - le nettoyage planifié des sessions et des tentatives anciennes ;
 - la mesure du temps Argon2id sur le matériel réel.
 
-Le lien avec B5 est volontairement précis : on ne prétend pas qu'un composant
+Le lien avec B05 est volontairement précis : on ne prétend pas qu'un composant
 existe s'il n'existe pas. Les manques sont écrits, pas cachés.
 
 ---
@@ -625,7 +625,7 @@ existe s'il n'existe pas. Les manques sont écrits, pas cachés.
    environ 10 cœurs.
 3. **Stockage** : 15 000 000 × 200 octets ≈ 3 Go, 6 Go avec index. Le jeton
    fait 32 octets, on stocke son empreinte SHA-256.
-4. **Mot de passe** : Argon2id avec les paramètres de B5, sel aléatoire par
+4. **Mot de passe** : Argon2id avec les paramètres de B05, sel aléatoire par
    compte, hash factice pour les emails inconnus.
 5. **Session** : jeton opaque aléatoire, empreinte en base, cookie `HttpOnly`,
    `Secure`, `SameSite=Lax`, durée de 8 h, révocation immédiate.

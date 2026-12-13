@@ -2,7 +2,7 @@
 
 > **Date** : 5 décembre 2026.
 > **But** : lancer une vraie base PostgreSQL pour les migrations, le seed et les
-> tests e2e du chapitre B2.
+> tests e2e du chapitre B02.
 
 ## 1. La règle
 

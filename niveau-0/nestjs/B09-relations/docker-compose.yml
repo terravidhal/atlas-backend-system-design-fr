@@ -1,0 +1,23 @@
+# PostgreSQL local pour le chapitre B02.
+# Option A : Docker est accessible.
+# Option B : voir scripts/postgres-embedded.mjs si Docker ne l'est pas.
+services:
+  postgres:
+    image: postgres:18.7
+    container_name: b2-base-de-donnees-orm-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-prets}
+      POSTGRES_USER: ${POSTGRES_USER:-prets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prets} -d ${POSTGRES_DB:-prets}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

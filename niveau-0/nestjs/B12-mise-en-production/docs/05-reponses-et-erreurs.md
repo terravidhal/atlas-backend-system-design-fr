@@ -11,7 +11,7 @@ texte, oblige chaque client à écrire un cas particulier. Une erreur en frança
 une autre en anglais, un `409` en texte et un `400` en objet rendent le
 traitement encore plus fragile.
 
-B4 fixe trois règles :
+B04 fixe trois règles :
 
 1. une réponse réussie a **toujours** la même enveloppe ;
 2. une erreur a **toujours** le même format, décrit par la RFC 9457 ;
@@ -65,7 +65,7 @@ premier, et l'enveloppe ne contient que des champs propres.
 
 ## 3. Ne jamais laisser sortir le hash
 
-Le mot de passe est haché en B3. Le hash reste un secret : il ne doit pas
+Le mot de passe est haché en B03. Le hash reste un secret : il ne doit pas
 apparaître dans une réponse, même partiellement.
 
 Deux barrières sont posées :
@@ -144,7 +144,7 @@ Une erreur inattendue ne montre jamais son message technique au client. Le
 serveur la garde dans ses logs. Une fuite de pile d'appels ou de requête SQL est
 une information utile pour un attaquant.
 
-Depuis B5, une réponse `429` peut ajouter un champ d'extension
+Depuis B05, une réponse `429` peut ajouter un champ d'extension
 `retry_after_secondes`. La RFC 9457 autorise ces champs supplémentaires :
 
 ```json
@@ -199,7 +199,7 @@ pagination par curseur, plus stable pour de gros volumes.
 
 ## 6. Ce que le chapitre ne fait pas encore
 
-- B5 ajoute l'authentification et deux routes protégées (`DELETE /sessions` et
+- B05 ajoute l'authentification et deux routes protégées (`DELETE /sessions` et
   `GET /sessions/moi`). La fiche `GET /utilisateurs/{id}` reste publique : les
   droits par rôle et par propriétaire arrivent en B10 ;
 - pas de recherche ni de filtre : les requêtes avancées arrivent en B11 ;

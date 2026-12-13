@@ -1,4 +1,4 @@
-# Tests d'intégration — notes du chapitre B7
+# Tests d'intégration — notes du chapitre B07
 
 > Ce document complète `GUIDE.md`. Il explique ce qu'un test d'intégration
 > prouve de plus qu'un test unitaire, comment démarrer une vraie base, comment
@@ -15,8 +15,8 @@ Les trois mots ne sont pas des niveaux de qualité : ce sont des **périmètres*
 | **Intégration** | Le code réel contre une vraie base, un vrai adaptateur SQL ou une vraie route HTTP. | La contrainte `pas_de_chevauchement` refuse deux emprunts actifs. |
 | **e2e** | Le parcours complet, du client HTTP au stockage. | S'inscrire, se connecter, lire `/sessions/moi`, se déconnecter. |
 
-B6 a approfondi le premier. B5 possédait déjà des tests e2e, mais ils
-partageaient les mêmes données pendant tout un fichier. B7 ajoute une suite
+B06 a approfondi le premier. B05 possédait déjà des tests e2e, mais ils
+partageaient les mêmes données pendant tout un fichier. B07 ajoute une suite
 d'intégration où **chaque test part d'une base vide**.
 
 Un test d'intégration ne remplace pas un test unitaire : il coûte plus cher, il
@@ -30,7 +30,7 @@ dépôt ne peut pas prouver :
 
 ## 2. Démarrer une vraie base
 
-`test/support/base-de-test.ts` existe depuis B2. Il :
+`test/support/base-de-test.ts` existe depuis B02. Il :
 
 1. supprime l'ancien dossier `.pgdata-test` ;
 2. démarre un PostgreSQL jetable avec `embedded-postgres` sur le port `55432` ;
@@ -50,7 +50,7 @@ entre les entités et la base. Un test d'intégration vérifie donc le même sch
 qu'un déploiement réel.
 
 Le chapitre reste sans Docker : `embedded-postgres` est déjà l'option retenue
-depuis B2. `docker compose up -d` reste possible pour lancer l'application à la
+depuis B02. `docker compose up -d` reste possible pour lancer l'application à la
 main.
 
 ## 3. Un contexte par fichier, une base vide par test
@@ -137,7 +137,7 @@ await creerMateriel(contexte.base.dataSource, {
 });
 ```
 
-Règles des fabriques de B7 :
+Règles des fabriques de B07 :
 
 1. **Un défaut lisible, des options explicites.** `nom` vaut `Perceuse` par
    défaut ; un test qui veut un autre nom l'écrit.
@@ -155,7 +155,7 @@ si l'inscription passe par une fabrique, on ne teste plus l'inscription.
 
 ## 6. Parcours complets et erreurs
 
-Les tests de B7 couvrent :
+Les tests de B07 couvrent :
 
 - l'inscription : validation, normalisation, hash Argon2id, email unique ;
 - la connexion : cookie `HttpOnly`, session en base, expiration de 8 heures ;
@@ -185,9 +185,9 @@ respecte pas le contrat. Un test qui compare toute la réponse casse au premier
 champ ajouté : on vérifie les champs qui portent le contrat, pas les détails
 futurs.
 
-## 7. Ce que B7 ne teste pas
+## 7. Ce que B07 ne teste pas
 
-- **Le unitaire déjà couvert par B6.** On ne réécrit pas les règles isolées.
+- **Le unitaire déjà couvert par B06.** On ne réécrit pas les règles isolées.
 - **Les bibliothèques tierces.** On vérifie notre usage d'Argon2id, pas
   l'algorithme lui-même.
 - **Le navigateur.** Supertest simule des requêtes HTTP ; il ne prouve pas

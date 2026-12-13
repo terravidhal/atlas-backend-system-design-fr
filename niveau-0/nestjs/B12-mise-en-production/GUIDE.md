@@ -20,7 +20,7 @@
 - [ ] démarrer PostgreSQL et l'API avec `docker compose`, dans le bon ordre ;
 - [ ] journaliser méthode, chemin, statut et durée sans écrire de donnée
       sensible ;
-- [ ] réutiliser les variables de B8 et garder les secrets hors du dépôt ;
+- [ ] réutiliser les variables de B08 et garder les secrets hors du dépôt ;
 - [ ] expliquer ce qui reste à faire avant un vrai déploiement ;
 - [ ] lancer les tests sans Docker, avec un PostgreSQL jetable.
 
@@ -34,21 +34,21 @@ migrations, des sondes et des logs.
 ```mermaid
 flowchart LR
     B11["B11<br/>recherche, stats<br/>index EXPLAIN"] --> B12["B12<br/>image Docker<br/>compose, sondes, logs"]
-    B12 --> C1["Bonus C1<br/>TypeScript"]
-    C1 --> C2["Bonus C2<br/>révision"]
+    B12 --> C01["Bonus C01<br/>TypeScript"]
+    C01 --> C02["Bonus C02<br/>révision"]
 ```
 
 **Ce que l'on ne fait pas encore.** On ne pousse pas l'image dans un registre,
 on ne signe pas l'image, on ne déploie sur aucun serveur, on ne met pas en place
 TLS, un reverse proxy, un gestionnaire de secrets, des sauvegardes ni
 Kubernetes. On explique ces sujets, on ne les prétend pas faits. On ne change
-aucune décision de B5, B8, B9, B10 ou B11.
+aucune décision de B05, B08, B09, B10 ou B11.
 
 **Décisions validées le 6 décembre 2026, conservées sans changement.**
 
 | Sujet | Décision |
 |---|---|
-| Hachage | Argon2id, paramètres OWASP déjà écrits dans B3 |
+| Hachage | Argon2id, paramètres OWASP déjà écrits dans B03 |
 | Session | session serveur de 8 heures |
 | Cookie | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
 | Limitation | 5 essais par fenêtre de 15 minutes |
@@ -82,7 +82,7 @@ B12-mise-en-production/
       configuration.ts                  configuration typée
       database.config.ts                chemins de migrations selon l'environnement
       data-source.ts                    DataSource pour la CLI et le seed
-      environnement.ts                  validation des variables B8
+      environnement.ts                  validation des variables B08
       validation.ts                     pipe de validation commun
     common/
       journalisation/
@@ -123,7 +123,7 @@ B12-mise-en-production/
   docs/
     13-mise-en-production.md            NOUVEAU : image, migrations, sondes, logs
     adr/0007-deploiement.md             NOUVEAU : décision de B12
-    ...                                 docs de B1 à B11
+    ...                                 docs de B01 à B11
   scripts/postgres-embedded.mjs         option sans Docker
   openapi.yaml                          contrat d'API, version 0.8.0
   package.json                          versions exactes et scripts
@@ -369,7 +369,7 @@ git commit -m "feat(b12): add postgres compose stack"
 #### Étape 7 — Tester la disponibilité
 
 **But.** Prouver contre un vrai PostgreSQL que la sonde répond, et que les
-parcours de B3 à B11 n'ont pas régressé.
+parcours de B03 à B11 n'ont pas régressé.
 
 **Ce qui change.** `test/base-de-donnees.e2e-spec.ts` ajoute un test
 `GET /sante/pret`. Le reste des tests ne change pas.
@@ -665,7 +665,7 @@ attendu par `database.config.ts`.
 
 **Les lignes importantes.**
 
-1. Les variables de B8 restent : `NODE_ENV`, `PORT`, `DATABASE_URL`,
+1. Les variables de B08 restent : `NODE_ENV`, `PORT`, `DATABASE_URL`,
    `DATABASE_LOGGING`.
 2. `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` servent à Compose.
 3. `MIGRATIONS_AU_DEMARRAGE` contrôle l'entrypoint.
@@ -940,5 +940,5 @@ elle ne doit jamais contenir de secret ni d'identifiant interne.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
-- [ ] Les décisions validées de B5, B8, B9, B10 et B11 sont conservées sans
+- [ ] Les décisions validées de B05, B08, B09, B10 et B11 sont conservées sans
       changement.

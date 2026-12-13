@@ -33,25 +33,25 @@ sont des exemples locaux, pas des workflows GitHub.
 ## État
 
 Le socle est en place (index, modèle de chapitre, modèle
-de dépôt, versions figées, ADR sur l'ORM, CI). Les chapitres **A1** à **A5** sont
+de dépôt, versions figées, ADR sur l'ORM, CI). Les chapitres **A01** à **A05** sont
 disponibles : le projet A « Carnet » est complet et vérifié depuis des dossiers
 propres. Chaque chapitre se lance et se teste seul depuis son dossier.
-Les chapitres **B1**, **B2**, **B3**, **B4**, **B5**, **B6**, **B7**, **B8**,
-**B9**, **B10**, **B11** et **B12** ouvrent le projet B : B1 applique la méthode de
-conception de `conception/C-10` et fournit un squelette NestJS vérifié ; B2
-branche PostgreSQL, TypeORM, les migrations, un dépôt et un seed ; B3 ajoute la
+Les chapitres **B01**, **B02**, **B03**, **B04**, **B05**, **B06**, **B07**, **B08**,
+**B09**, **B10**, **B11** et **B12** ouvrent le projet B : B01 applique la méthode de
+conception de `conception/10` et fournit un squelette NestJS vérifié ; B02
+branche PostgreSQL, TypeORM, les migrations, un dépôt et un seed ; B03 ajoute la
 création de compte, la validation des DTO, l'unicité de l'email et le hachage
-Argon2id ; B4 installe l'enveloppe de réponse, la sérialisation qui retire le
-hash, le format d'erreur RFC 9457 et la pagination ; B5 ajoute
+Argon2id ; B04 installe l'enveloppe de réponse, la sérialisation qui retire le
+hash, le format d'erreur RFC 9457 et la pagination ; B05 ajoute
 l'authentification de zéro avec une session serveur, un cookie `HttpOnly`, une
-garde NestJS, la déconnexion et la limitation des essais ; B6 approfondit les
+garde NestJS, la déconnexion et la limitation des essais ; B06 approfondit les
 tests unitaires avec des doublures, des cas limites et une couverture mesurée
-par un seuil ; B7 ajoute les tests d'intégration avec une vraie base, des
+par un seuil ; B07 ajoute les tests d'intégration avec une vraie base, des
 migrations appliquées au démarrage, des données isolées par test, des fabriques
-et des parcours complets ; B8 sort la configuration du code avec
+et des parcours complets ; B08 sort la configuration du code avec
 `@nestjs/config`, des fichiers `.env` par environnement, un schéma de validation
 qui empêche le démarrage si une variable manque et des secrets absents de Git ;
-B9 ajoute les relations TypeORM un-à-plusieurs et plusieurs-à-plusieurs, une
+B09 ajoute les relations TypeORM un-à-plusieurs et plusieurs-à-plusieurs, une
 migration pour la table de liaison, le chargement explicite sans `eager` et la
 correction d'un problème N+1 mesuré ; B10 ajoute deux rôles (`utilisateur`,
 `admin`), un décorateur `@Roles`, une garde de rôles, la vérification de
@@ -61,11 +61,11 @@ combinables, le tri, la pagination après filtres, les statistiques agrégées e
 SQL et des index justifiés par `EXPLAIN` ; B12 ajoute une image Docker
 multi-étapes, un `docker compose` avec PostgreSQL, les migrations appliquées au
 déploiement, une sonde de disponibilité `GET /sante/pret` et des logs sur la
-sortie standard. Le bonus **C1** isole le TypeScript utile pour lire et écrire
+sortie standard. Le bonus **C01** isole le TypeScript utile pour lire et écrire
 ces chapitres : types et interfaces, génériques, décorateurs et métadonnées,
 classes et injection, unions et narrowing, types utilitaires, mode strict, DTO
 et `class-validator`. Tous ont des tests e2e ou d'intégration contre une vraie
-base, sauf C1 qui se vérifie avec `tsc` strict et Vitest. Le bonus **C2** est
+base, sauf C01 qui se vérifie avec `tsc` strict et Vitest. Le bonus **C02** est
 disponible : c'est l'exercice de révision complet à partir de `projet-01`, le
 raccourcisseur d'URL, réécrit avec TypeORM, l'authentification, les droits, les
 requêtes avancées, Docker et trois niveaux de tests.
@@ -74,7 +74,7 @@ requêtes avancées, Docker et trois niveaux de tests.
 
 - Tu sais ouvrir un terminal, créer un dossier et lancer une commande.
 - Tu as déjà vu un peu de JavaScript ou de TypeScript. Si ce n'est pas le cas,
-  le bonus **C1** reprend le TypeScript utile pour NestJS.
+  le bonus **C01** reprend le TypeScript utile pour NestJS.
 - Tu veux apprendre le backend, pas le front-end. Tous les exercices se testent
   avec `curl`, Bruno, Postman, des tests unitaires ou des tests e2e.
 - Tu disposes de 12 à 15 heures par semaine. La formation seule demande environ
@@ -124,7 +124,7 @@ c'est un dépôt complet qui se lance seul.
 Pour chaque chapitre :
 
 ```bash
-cd A1-premier-controleur
+cd A01-premier-controleur
 npm ci
 npm run start:dev
 ```
@@ -163,9 +163,9 @@ c'est de pouvoir le réécrire demain.
 
 ```mermaid
 flowchart LR
-    A["Projet A<br/>Carnet<br/>A1 → A5"] --> C["Concevoir<br/>C-1 → C-10"]
-    C --> B["Projet B<br/>Prêt de matériel<br/>B1 → B12"]
-    B --> D["Bonus<br/>C1 TypeScript<br/>C2 révision"]
+    A["Projet A<br/>Carnet<br/>A01 → A05"] --> C["Concevoir<br/>01 → 10"]
+    C --> B["Projet B<br/>Prêt de matériel<br/>B01 → B12"]
+    B --> D["Bonus<br/>C01 TypeScript<br/>C02 révision"]
 ```
 
 ### Projet A — Carnet (les bases)
@@ -175,33 +175,33 @@ données.
 
 | Chapitre | Notion | Dossier prévu | État |
 |---|---|---|---|
-| A1 | Installer, CLI, premier contrôleur, cycle d'une requête | `A1-premier-controleur` | disponible |
-| A2 | Routes, paramètres, corps de requête | `A2-routes-parametres-corps` | disponible |
-| A3 | Validation avec DTO et pipes | `A3-validation-dto-pipes` | disponible |
-| A4 | Services et dépôts, injection de dépendances | `A4-services-depot-injection` | disponible |
-| A5 | Modules : découper le code | `A5-modules-decoupage` | disponible |
+| A01 | Installer, CLI, premier contrôleur, cycle d'une requête | `A01-premier-controleur` | disponible |
+| A02 | Routes, paramètres, corps de requête | `A02-routes-parametres-corps` | disponible |
+| A03 | Validation avec DTO et pipes | `A03-validation-dto-pipes` | disponible |
+| A04 | Services et dépôts, injection de dépendances | `A04-services-depot-injection` | disponible |
+| A05 | Modules : découper le code | `A05-modules-decoupage` | disponible |
 
 ### Phase 1 bis — Concevoir avant de coder
 
 Cette phase se place entre le projet A et le projet B. Elle apprend à écrire un
 besoin, un cahier des charges, un modèle de données, des diagrammes, un modèle
-de menaces et une stratégie de tests. Le chapitre B1 l'applique aussitôt.
+de menaces et une stratégie de tests. Le chapitre B01 l'applique aussitôt.
 
 | Module | Contenu |
 |---|---|
-| C-1 | Étude préalable : besoin, existant, faisabilité, risques |
-| C-2 | Cahier des charges : fonctionnel, contraintes, critères d'acceptation |
-| C-3 | Merise : MCD, MLD, MPD, règles de gestion |
-| C-4 | UML et C4 : cas d'utilisation, classes, séquence, architecture |
-| C-5 | Modélisation métier : DDD, event storming, contextes |
-| C-6 | Choisir sa base de données avec une grille de décision |
-| C-7 | Sécurité dès la conception : STRIDE, OWASP, données personnelles |
-| C-8 | Choisir son architecture et son hébergement |
-| C-9 | Organisation, découpage, estimation, stratégie de tests |
-| C-10 | Dossier de conception complet, appliqué au projet B |
+| 01 | Étude préalable : besoin, existant, faisabilité, risques |
+| 02 | Cahier des charges : fonctionnel, contraintes, critères d'acceptation |
+| 03 | Merise : MCD, MLD, MPD, règles de gestion |
+| 04 | UML et C4 : cas d'utilisation, classes, séquence, architecture |
+| 05 | Modélisation métier : DDD, event storming, contextes |
+| 06 | Choisir sa base de données avec une grille de décision |
+| 07 | Sécurité dès la conception : STRIDE, OWASP, données personnelles |
+| 08 | Choisir son architecture et son hébergement |
+| 09 | Organisation, découpage, estimation, stratégie de tests |
+| 10 | Dossier de conception complet, appliqué au projet B |
 
 Le livrable de cette phase est le dossier `conception/`, écrit dans le dépôt de
-travail à côté de `nestjs-de-zero`. Le chapitre B1 applique ce dossier au projet
+travail à côté de `niveau-0/nestjs`. Le chapitre B01 applique ce dossier au projet
 B : il reprend les besoins, les règles de gestion, le modèle de données et les
 routes, puis génère un squelette NestJS.
 
@@ -212,15 +212,15 @@ tests avec une vraie base et un déploiement.
 
 | Chapitre | Notion | Dossier prévu | État |
 |---|---|---|---|
-| B1 | Conception : besoins, modèle, routes | `B1-conception` | disponible |
-| B2 | Base de données, ORM, migrations | `B2-base-de-donnees-orm` | disponible |
-| B3 | Utilisateurs : création, validation, hachage | `B3-utilisateurs` | disponible |
-| B4 | Réponses : sérialisation, intercepteurs, erreurs | `B4-reponses-serialisation` | disponible |
-| B5 | Authentification : mot de passe, session, garde | `B5-authentification` | disponible |
-| B6 | Tests unitaires approfondis : doublures, cas limites, couverture | `B6-tests-unitaires` | disponible |
-| B7 | Tests d'intégration avec une vraie base | `B7-tests-integration` | disponible |
-| B8 | Configuration par environnement | `B8-configuration` | disponible |
-| B9 | Relations entre entités | `B9-relations` | disponible |
+| B01 | Conception : besoins, modèle, routes | `B01-conception` | disponible |
+| B02 | Base de données, ORM, migrations | `B02-base-de-donnees-orm` | disponible |
+| B03 | Utilisateurs : création, validation, hachage | `B03-utilisateurs` | disponible |
+| B04 | Réponses : sérialisation, intercepteurs, erreurs | `B04-reponses-serialisation` | disponible |
+| B05 | Authentification : mot de passe, session, garde | `B05-authentification` | disponible |
+| B06 | Tests unitaires approfondis : doublures, cas limites, couverture | `B06-tests-unitaires` | disponible |
+| B07 | Tests d'intégration avec une vraie base | `B07-tests-integration` | disponible |
+| B08 | Configuration par environnement | `B08-configuration` | disponible |
+| B09 | Relations entre entités | `B09-relations` | disponible |
 | B10 | Droits : admin et utilisateur | `B10-droits` | disponible |
 | B11 | Requêtes avancées : recherche, statistiques | `B11-requetes-avancees` | disponible |
 | B12 | Mise en production : Docker, déploiement | `B12-mise-en-production` | disponible |
@@ -229,13 +229,13 @@ tests avec une vraie base et un déploiement.
 
 | Chapitre | Notion | Dossier prévu | État |
 |---|---|---|---|
-| C1 | TypeScript utile pour NestJS | `C1-typescript-pour-nestjs` | disponible |
-| C2 | Révision finale : le raccourcisseur d'URL | `C2-revision-raccourcisseur` | disponible |
+| C01 | TypeScript utile pour NestJS | `C01-typescript-pour-nestjs` | disponible |
+| C02 | Révision finale : le raccourcisseur d'URL | `C02-revision-raccourcisseur` | disponible |
 
 ## Organisation du dépôt
 
 ```text
-nestjs-de-zero/
+niveau-0/nestjs/
   README.md                 ce fichier : l'index et le parcours
   GUIDE-CHAPITRE.md         le modèle que chaque chapitre doit suivre
   LICENSE                   licence MIT
@@ -256,7 +256,7 @@ nestjs-de-zero/
 Chaque chapitre suivra cette forme :
 
 ```text
-A1-premier-controleur/
+A01-premier-controleur/
   README.md                 objectif et démarrage rapide
   GUIDE.md                  le guide complet du chapitre
   package.json              versions exactes
@@ -300,7 +300,7 @@ projet B, avec des migrations versionnées et `synchronize: false`.
 
 Le parcours est relu à des moments précis avant de continuer :
 
-1. après le chapitre A1, pour valider le format ;
+1. après le chapitre A01, pour valider le format ;
 2. après le projet A complet ;
 3. avant la publication publique de la formation ;
 4. après l'étape 0 du parcours atlas ;

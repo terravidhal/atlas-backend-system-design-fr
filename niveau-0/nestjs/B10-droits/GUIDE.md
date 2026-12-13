@@ -1,6 +1,6 @@
 # B10 — Droits : admin et utilisateur
 
-> **Durée** : 5 à 7 h · **Prérequis** : B9 terminé ·
+> **Durée** : 5 à 7 h · **Prérequis** : B09 terminé ·
 > **Livrable** : une API avec deux rôles, une garde de rôles, des matériels
 > modifiables par leur propriétaire ou un administrateur, et des refus `403`
 > au format RFC 9457.
@@ -21,7 +21,7 @@
 - [ ] tester les refus en unitaire et en intégration, pas seulement les succès ;
 - [ ] conserver les décisions du 06/12 sans changement.
 
-**Pourquoi ce chapitre existe.** B5 sait qui parle : une session valide, un
+**Pourquoi ce chapitre existe.** B05 sait qui parle : une session valide, un
 cookie `HttpOnly`, un utilisateur courant. Mais toute session valide peut
 encore modifier n'importe quel matériel. Une API réelle ne peut pas se contenter
 de « connecté ». Elle doit répondre à deux questions :
@@ -34,8 +34,8 @@ une réponse stable, lisible par un client, sans fuite d'information.
 
 ```mermaid
 flowchart LR
-    B8["B8<br/>configuration"] --> B9["B9<br/>relations<br/>N+1 corrigé"]
-    B9 --> B10["B10<br/>droits<br/>rôles, propriété, 403"]
+    B08["B08<br/>configuration"] --> B09["B09<br/>relations<br/>N+1 corrigé"]
+    B09 --> B10["B10<br/>droits<br/>rôles, propriété, 403"]
     B10 --> B11["B11<br/>requêtes<br/>avancées"]
 ```
 
@@ -43,13 +43,13 @@ flowchart LR
 permission fine par action. On n'implémente pas les routes d'emprunt. On ne
 révoque pas les sessions à la suspension d'un compte. On ne met pas de
 row-level security PostgreSQL : la règle de propriété est dans le service, et
-elle est testée. On ne change pas les décisions de sécurité de B5.
+elle est testée. On ne change pas les décisions de sécurité de B05.
 
 **Décisions validées le 6 décembre 2026, conservées sans changement.**
 
 | Sujet | Décision |
 |---|---|
-| Hachage | Argon2id, paramètres OWASP déjà écrits dans B3 |
+| Hachage | Argon2id, paramètres OWASP déjà écrits dans B03 |
 | Session | session serveur de 8 heures |
 | Cookie | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
 | Limitation | 5 essais par fenêtre de 15 minutes |
@@ -175,7 +175,7 @@ B10-droits/
   LICENSE                               licence MIT
 ```
 
-Les fichiers marqués `NOUVEAU` sont les seuls ajouts par rapport à B9. Les
+Les fichiers marqués `NOUVEAU` sont les seuls ajouts par rapport à B09. Les
 autres fichiers ont été modifiés pour brancher les rôles et la propriété.
 
 ## 3. Les étapes — 1 commit = 1 étape
@@ -190,8 +190,8 @@ node --version
 npm --version
 ```
 
-On part du **code final de B9**. Si tu ne l'as pas, copie le dossier
-`B9-relations` sous le nom `B10-droits`, sans `node_modules`, `dist`,
+On part du **code final de B09**. Si tu ne l'as pas, copie le dossier
+`B09-relations` sous le nom `B10-droits`, sans `node_modules`, `dist`,
 `coverage`, `.pgdata` ni `.env`.
 
 Le dossier livré est déjà complet. Les étapes ci-dessous montrent comment le
@@ -202,7 +202,7 @@ dossier tel quel, passe directement à la lecture des fichiers et à l'exercice.
 
 | # | Étape | Fichiers | Commande de vérification | Commit (anglais) |
 |---|---|---|---|---|
-| 1 | Repartir de B9 | tout le dossier | `npm ci` | `chore(b10): initialize chapter from b9` |
+| 1 | Repartir de B09 | tout le dossier | `npm ci` | `chore(b10): initialize chapter from b9` |
 | 2 | Ajouter les deux rôles et la migration | `role.ts`, entité, migration `0006`, dépôt, seed, tests de rôle | `npm run test:integration` | `feat(b10): add admin and user roles` |
 | 3 | Ajouter le décorateur et la garde de rôles | décorateur, `garde-roles.ts`, `session.ts`, `auth.module.ts` | `npm run test:unit` | `feat(b10): add role guard` |
 | 4 | Protéger les écritures du catalogue | DTO, domaine, dépôt, service, contrôleur | `npm run test:unit` | `feat(b10): enforce material ownership` |
@@ -220,9 +220,9 @@ Règles pour le tableau :
 
 ### Détail de chaque étape
 
-#### Étape 1 — Repartir de B9
+#### Étape 1 — Repartir de B09
 
-**But.** Obtenir un projet identique à la fin de B9, qui s'installe seul.
+**But.** Obtenir un projet identique à la fin de B09, qui s'installe seul.
 
 **Commande.**
 
@@ -231,7 +231,7 @@ npm ci
 ```
 
 **Ce qui change.** Aucune dépendance nouvelle. B10 réutilise NestJS 12,
-TypeORM 1.1.4, `@nestjs/config`, `class-validator` et les outils de test de B9.
+TypeORM 1.1.4, `@nestjs/config`, `class-validator` et les outils de test de B09.
 
 **Vérification.**
 
@@ -239,7 +239,7 @@ TypeORM 1.1.4, `@nestjs/config`, `class-validator` et les outils de test de B9.
 npm test
 ```
 
-Les tests de B9 passent encore. C'est le point de départ.
+Les tests de B09 passent encore. C'est le point de départ.
 
 **Commit.**
 
@@ -1090,4 +1090,4 @@ route paramétrée pour éviter un `400` trompeur.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
-- [ ] Les décisions validées de B5, B8 et B9 sont conservées sans changement.
+- [ ] Les décisions validées de B05, B08 et B09 sont conservées sans changement.

@@ -32,8 +32,8 @@ aux sources.
 
 ```mermaid
 flowchart LR
-    A["Projet A<br/>Carnet<br/>(bases NestJS)"] --> C["Phase 1 bis<br/>Concevoir avant de coder<br/>C-1 à C-10"]
-    C --> B["Projet B<br/>Prêt de matériel<br/>B1 conception, puis B2 à B12"]
+    A["Projet A<br/>Carnet<br/>(bases NestJS)"] --> C["Phase 1 bis<br/>Concevoir avant de coder<br/>01 à 10"]
+    C --> B["Projet B<br/>Prêt de matériel<br/>B01 conception, puis B02 à B12"]
     B --> N0["Atlas N0<br/>mesurer une API"]
     N0 --> N1["Atlas N1 et suivants<br/>architecture, charge, fiabilité"]
 
@@ -44,45 +44,45 @@ La méthode complète du projet est dans `../../programme/METHODE.md`. Ce dossie
 **phase amont** : les étapes 1 (exigences) et 4 (modèle de données), plus les décisions
 qui les précèdent.
 
-Le chapitre **B1** du projet B applique immédiatement ce dossier. Les modules C-1 à C-10
-sont donc écrits avant B1, pour que B1 ait une méthode et un exemple à suivre.
+Le chapitre **B01** du projet B applique immédiatement ce dossier. Les modules 01 à 10
+sont donc écrits avant B01, pour que B01 ait une méthode et un exemple à suivre.
 
 ---
 
 ## 3. Le parcours complet
 
-Le parcours est proposé, à valider par toi. Les modules C-1 à C-10 sont écrits,
+Le parcours est proposé, à valider par toi. Les modules 01 à 10 sont écrits,
 dans l'ordre, sans sauter d'étape.
 
 | Module | Sujet | Livrable | État |
 |---|---|---|---|
-| **C-1** | Étude préalable : besoin, existant, concurrents, faisabilité, risques | `C-1-etude-prealable.md` + modèle | écrit |
-| **C-2** | Cahier des charges : fonctionnel, technique, contraintes, critères d'acceptation, user stories | `C-2-cahier-des-charges.md` + modèle | écrit |
-| **C-3** | Merise : MCD, MLD, MPD, règles de gestion, dictionnaire de données | `C-3-merise.md` + modèle | écrit |
-| **C-4** | UML : cas d'utilisation, classes, séquence, activité, états, déploiement ; et C4 pour l'architecture | `C-4-uml-c4.md` + modèle | écrit |
-| **C-5** | Modélisation métier : DDD, event storming, contextes | `C-5-ddd-event-storming.md` + modèle | écrit |
-| **C-6** | Choisir sa base : relationnelle, document, clé-valeur, colonnes, graphe, séries temporelles, vecteurs ; grille de décision | `C-6-choisir-sa-base.md` + modèle | écrit |
-| **C-7** | Sécurité dès la conception : modèle de menaces (STRIDE), OWASP Top 10 et ASVS, données personnelles, secrets | `C-7-securite-des-la-conception.md` + modèle | écrit |
-| **C-8** | Choisir son architecture et son hébergement : monolithe, modules, services ; coûts | `C-8-architecture-hebergement.md` + modèle | écrit |
-| **C-9** | Organisation : agile, découpage, estimation, stratégie de tests, définition de « terminé » | `C-9-organisation-tests.md` + modèle | écrit |
-| **C-10** | Le dossier de conception complet, appliqué de bout en bout à « Prêt de matériel » | `C-10-dossier-de-conception-complet.md` + modèle | écrit |
+| **01** | Étude préalable : besoin, existant, concurrents, faisabilité, risques | `01-etude-prealable.md` + modèle | écrit |
+| **02** | Cahier des charges : fonctionnel, technique, contraintes, critères d'acceptation, user stories | `02-cahier-des-charges.md` + modèle | écrit |
+| **03** | Merise : MCD, MLD, MPD, règles de gestion, dictionnaire de données | `03-merise.md` + modèle | écrit |
+| **04** | UML : cas d'utilisation, classes, séquence, activité, états, déploiement ; et C4 pour l'architecture | `04-uml-c4.md` + modèle | écrit |
+| **05** | Modélisation métier : DDD, event storming, contextes | `05-ddd-event-storming.md` + modèle | écrit |
+| **06** | Choisir sa base : relationnelle, document, clé-valeur, colonnes, graphe, séries temporelles, vecteurs ; grille de décision | `06-choisir-sa-base.md` + modèle | écrit |
+| **07** | Sécurité dès la conception : modèle de menaces (STRIDE), OWASP Top 10 et ASVS, données personnelles, secrets | `07-securite-des-la-conception.md` + modèle | écrit |
+| **08** | Choisir son architecture et son hébergement : monolithe, modules, services ; coûts | `08-architecture-hebergement.md` + modèle | écrit |
+| **09** | Organisation : agile, découpage, estimation, stratégie de tests, définition de « terminé » | `09-organisation-tests.md` + modèle | écrit |
+| **10** | Le dossier de conception complet, appliqué de bout en bout à « Prêt de matériel » | `10-dossier-de-conception-complet.md` + modèle | écrit |
 
 ```mermaid
 flowchart TD
-    C1["C-1 Étude préalable"] --> C2["C-2 Cahier des charges"]
-    C2 --> C3["C-3 Merise"]
-    C3 --> C4["C-4 UML et C4"]
-    C4 --> C5["C-5 DDD et event storming"]
-    C5 --> C6["C-6 Choix de la base"]
-    C6 --> C7["C-7 Sécurité dès la conception"]
-    C7 --> C8["C-8 Architecture et hébergement"]
-    C8 --> C9["C-9 Organisation et tests"]
-    C9 --> C10["C-10 Dossier complet"]
+    C01["01 Étude préalable"] --> C02["02 Cahier des charges"]
+    C02 --> C3["03 Merise"]
+    C3 --> C4["04 UML et C4"]
+    C4 --> C5["05 DDD et event storming"]
+    C5 --> C6["06 Choix de la base"]
+    C6 --> C7["07 Sécurité dès la conception"]
+    C7 --> C8["08 Architecture et hébergement"]
+    C8 --> C9["09 Organisation et tests"]
+    C9 --> C10["10 Dossier complet"]
 ```
 
 L'ordre n'est pas une obligation absolue, mais il a une raison : on ne choisit pas une
-base (C-6) avant d'avoir compris les données (C-3), et on ne choisit pas une architecture
-(C-8) avant d'avoir compris le besoin et les risques (C-1, C-2, C-7).
+base (06) avant d'avoir compris les données (03), et on ne choisit pas une architecture
+(08) avant d'avoir compris le besoin et les risques (01, 02, 07).
 
 ---
 
@@ -94,7 +94,7 @@ Chaque module fonctionne de la même façon. Compte deux à quatre heures par mo
    comprends pas.
 2. **Relis la section « vocabulaire »** et reformule chaque mot avec tes propres mots.
 3. **Copie le modèle** dans le dossier du projet, par exemple
-   `docs/conception/C-1-etude-prealable.md`.
+   `docs/conception/01-etude-prealable.md`.
 4. **Remplis le modèle** avec le projet en cours. Ne garde pas les crochets `[...]`.
 5. **Fais relire** par une personne qui ne connaît pas le projet. Elle doit comprendre
    sans que tu expliques.
@@ -107,27 +107,27 @@ Chaque module fonctionne de la même façon. Compte deux à quatre heures par mo
 conception/
   README.md                       ce fichier : parcours et mode d'emploi
   SOURCES.md                      sources vérifiées, avec liens et dates
-  C-1-etude-prealable.md          guide du module C-1
-  C-2-cahier-des-charges.md       guide du module C-2
-  C-3-merise.md                   guide du module C-3
-  C-4-uml-c4.md                   guide du module C-4
-  C-5-ddd-event-storming.md       guide du module C-5
-  C-6-choisir-sa-base.md          guide du module C-6
-  C-7-securite-des-la-conception.md  guide du module C-7
-  C-8-architecture-hebergement.md    guide du module C-8
-  C-9-organisation-tests.md          guide du module C-9
-  C-10-dossier-de-conception-complet.md  guide du module C-10 et exemple rempli
+  01-etude-prealable.md          guide du module 01
+  02-cahier-des-charges.md       guide du module 02
+  03-merise.md                   guide du module 03
+  04-uml-c4.md                   guide du module 04
+  05-ddd-event-storming.md       guide du module 05
+  06-choisir-sa-base.md          guide du module 06
+  07-securite-des-la-conception.md  guide du module 07
+  08-architecture-hebergement.md    guide du module 08
+  09-organisation-tests.md          guide du module 09
+  10-dossier-de-conception-complet.md  guide du module 10 et exemple rempli
   modeles/
-    C-1-etude-prealable.md        modèle vide à copier
-    C-2-cahier-des-charges.md     modèle vide à copier
-    C-3-merise.md                 modèle vide à copier
-    C-4-uml-c4.md                 modèle vide à copier
-    C-5-ddd-event-storming.md     modèle vide à copier
-    C-6-choisir-sa-base.md        modèle vide à copier
-    C-7-securite-des-la-conception.md  modèle vide à copier
-    C-8-architecture-hebergement.md    modèle vide à copier
-    C-9-organisation-tests.md          modèle vide à copier
-    C-10-dossier-de-conception-complet.md  modèle vide du dossier complet
+    01-etude-prealable.md        modèle vide à copier
+    02-cahier-des-charges.md     modèle vide à copier
+    03-merise.md                 modèle vide à copier
+    04-uml-c4.md                 modèle vide à copier
+    05-ddd-event-storming.md     modèle vide à copier
+    06-choisir-sa-base.md        modèle vide à copier
+    07-securite-des-la-conception.md  modèle vide à copier
+    08-architecture-hebergement.md    modèle vide à copier
+    09-organisation-tests.md          modèle vide à copier
+    10-dossier-de-conception-complet.md  modèle vide du dossier complet
 ```
 
 Le guide explique. Le modèle se remplit. Ne confonds pas les deux : un modèle rempli
@@ -158,7 +158,7 @@ Ces règles sont proposées, à valider par toi. Elles s'appliquent à tous les 
 
 ## 6. Le fil rouge « Prêt de matériel entre voisins »
 
-Les exemples des modules C-1 à C-3 utilisent un même projet fil rouge : une petite
+Les exemples des modules 01 à 03 utilisent un même projet fil rouge : une petite
 application où des voisins prêtent et empruntent du matériel (outils, matériel de
 bricolage, matériel de cuisine, etc.). Ce projet est volontairement simple :
 
@@ -168,8 +168,8 @@ bricolage, matériel de cuisine, etc.). Ce projet est volontairement simple :
 - il a des contraintes réalistes (données personnelles, responsabilité, disponibilité) ;
 - il ne demande pas de nom de ville ni de pays.
 
-Le projet B « Prêt de matériel entre voisins » reprendra ce fil rouge. Le module C-10
-donne un dossier de conception complet et rempli, qui sert de base au chapitre B1.
+Le projet B « Prêt de matériel entre voisins » reprendra ce fil rouge. Le module 10
+donne un dossier de conception complet et rempli, qui sert de base au chapitre B01.
 
 ---
 
@@ -189,10 +189,10 @@ donne un dossier de conception complet et rempli, qui sert de base au chapitre B
 Chaque module se termine par une relecture. Le parcours propose ces portes, à valider
 par toi :
 
-1. après C-1 : le besoin et le périmètre sont-ils clairs ?
-2. après C-2 : chaque exigence a-t-elle une cible et un critère d'acceptation ?
-3. après C-3 : chaque règle métier est-elle protégée par une contrainte ou un test ?
-4. après C-10 : le dossier complet tient-il debout sans le code ?
+1. après 01 : le besoin et le périmètre sont-ils clairs ?
+2. après 02 : chaque exigence a-t-elle une cible et un critère d'acceptation ?
+3. après 03 : chaque règle métier est-elle protégée par une contrainte ou un test ?
+4. après 10 : le dossier complet tient-il debout sans le code ?
 
 Une porte n'est pas une formalité. Si un point ne convient pas, on corrige le module
 avant de passer au suivant, parce que les modules suivants réutilisent les mêmes
@@ -238,12 +238,12 @@ attribuées et liées à leur source.
 
 ## 10. Prochaine étape
 
-Lis [`C-1-etude-prealable.md`](C-1-etude-prealable.md), puis copie
-[`modeles/C-1-etude-prealable.md`](modeles/C-1-etude-prealable.md) dans le dossier de ton
-projet. Quand ta fiche est remplie et relue, passe à C-2.
+Lis [`01-etude-prealable.md`](01-etude-prealable.md), puis copie
+[`modeles/01-etude-prealable.md`](modeles/01-etude-prealable.md) dans le dossier de ton
+projet. Quand ta fiche est remplie et relue, passe à 02.
 
-Les modules C-1 à C-10 sont écrits. Le module C-10 montre le dossier complet assemblé et
+Les modules 01 à 10 sont écrits. Le module 10 montre le dossier complet assemblé et
 rempli pour « Prêt de matériel entre voisins ». Lis d'abord
-[`C-10-dossier-de-conception-complet.md`](C-10-dossier-de-conception-complet.md), puis
-copie [`modeles/C-10-dossier-de-conception-complet.md`](modeles/C-10-dossier-de-conception-complet.md)
+[`10-dossier-de-conception-complet.md`](10-dossier-de-conception-complet.md), puis
+copie [`modeles/10-dossier-de-conception-complet.md`](modeles/10-dossier-de-conception-complet.md)
 pour ton propre projet. Ce parcours reste une proposition, à valider par toi.

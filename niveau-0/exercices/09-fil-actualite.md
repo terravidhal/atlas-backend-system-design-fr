@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -29,9 +29,9 @@ messagerie privée, diffusion vidéo en direct, monétisation.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -44,7 +44,7 @@ messagerie privée, diffusion vidéo en direct, monétisation.
 | Compte-t-on les vues ? | Chaque vue peut devenir une écriture |
 | Quelles données personnelles ? | Abonnements, lectures, blocages, contenu |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Réponse attendue |
 |---|---|
@@ -541,7 +541,7 @@ et journal de reconstruction.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -603,11 +603,11 @@ et journal de reconstruction.
 Il n'existe pas encore de fil d'actualité dans nos dépôts. Deux briques déjà
 écrites montrent le point de départ et la limite.
 
-**Pagination par décalage dans B4** :
+**Pagination par décalage dans B04** :
 
-- `../nestjs-de-zero/B4-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` : `findAndCount` avec `skip` et `take`.
-- `../nestjs-de-zero/B2-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts`
+- `../niveau-0/nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts`
   crée l'index `materiel_cree_le_idx`, qui sert un tri chronologique.
 
 Un fil d'actualité qui change en permanence ne peut pas utiliser `OFFSET` sans
@@ -624,9 +624,9 @@ coûterait plus cher à chaque page profonde, et le contenu bougerait entre deux
 pages.
 
 **Identité et droits** : on réutilise l'authentification et la session de
-[`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/).
+[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/).
 Le contrôle du propriétaire d'un message suit le même principe que le contrôle
-d'une ressource dans B5.
+d'une ressource dans B05.
 
 Ce qui manque et qu'il faudrait écrire : la table d'abonnements, l'outbox de
 diffusion, les workers, le fil Redis borné, la fusion des comptes très suivis,

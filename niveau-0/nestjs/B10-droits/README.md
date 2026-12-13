@@ -1,7 +1,7 @@
 # Chapitre B10 — Droits : admin et utilisateur
 
 Ce dossier est un projet NestJS complet et autonome. Il part du code final du
-chapitre B9 : authentification, session serveur, configuration validée,
+chapitre B09 : authentification, session serveur, configuration validée,
 migrations, relations TypeORM, tests unitaires, tests d'intégration et tests
 e2e. B10 ajoute deux rôles (`utilisateur`, `admin`), une garde de rôles, la
 propriété d'une ressource, des refus `403` au format RFC 9457 et les tests des
@@ -33,7 +33,7 @@ vérification dans le service est consigné dans
 
 - Node.js **22.22.3 ou plus récent** (Node 26.14.0 est recommandé).
 - npm, fourni avec Node.js.
-- Avoir suivi le chapitre **B9**.
+- Avoir suivi le chapitre **B09**.
 - Aucune base n'est nécessaire pour `npm run test:unit`. Les commandes
   `npm run test:integration` et `npm test` démarrent un PostgreSQL jetable avec
   `embedded-postgres` ; Docker reste optionnel.
@@ -54,7 +54,7 @@ npm ci
 ```
 
 B10 n'ajoute aucune dépendance : il réutilise NestJS 12, TypeORM 1.1.4,
-`@nestjs/config` et les outils de test déjà présents depuis B8.
+`@nestjs/config` et les outils de test déjà présents depuis B08.
 
 ### 2. Préparer la configuration locale
 
@@ -108,7 +108,7 @@ curl -s -b cookies.txt -X POST http://localhost:3000/materiels \
   -d '{"nom":"Scie circulaire","etat":"bon","description":"Avec sa lame."}'
 ```
 
-La réponse est enveloppée dans `donnees` et `meta`, comme depuis B4. Le champ
+La réponse est enveloppée dans `donnees` et `meta`, comme depuis B04. Le champ
 `proprietaire_id` vaut l'identifiant de Camille, même si le corps ne le
 contient pas.
 
@@ -364,7 +364,7 @@ Les tests de B10 couvrent :
 - Aucun journal d'audit des actions d'administration.
 - Aucune vérification de propriété au niveau SQL (row-level security) : la
   règle est dans le service, testée.
-- Aucun changement aux seuils de sécurité de B5.
+- Aucun changement aux seuils de sécurité de B05.
 
 ## Sources
 

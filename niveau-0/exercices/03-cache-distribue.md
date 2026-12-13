@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -25,9 +25,9 @@ CDN d'images.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -40,7 +40,7 @@ CDN d'images.
 | Que devient une donnée supprimée ? | Le cache doit l'oublier |
 | Quel est le coût d'un cache manqué ? | Mesure l'intérêt du cache |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -505,7 +505,7 @@ immédiatement.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -567,11 +567,11 @@ Voir la fiche OWASP sur l'empoisonnement de cache.
 ## 9. Lien avec notre code
 
 Il n'y a pas de cache distribué dans nos dépôts. Le lien le plus direct est la
-validation de session de B5 :
+validation de session de B05 :
 
-- `../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:117` —
+- `../niveau-0/nestjs/B05-authentification/src/auth/auth.service.ts:117` —
   `validerSession` lit la base à chaque requête ;
-- `../nestjs-de-zero/B5-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
+- `../niveau-0/nestjs/B05-authentification/src/auth/infrastructure/depot-session.typeorm.ts:30`
   — la lecture se fait par empreinte de jeton.
 
 On pourrait mettre la session en cache pour éviter cette lecture. Mais il

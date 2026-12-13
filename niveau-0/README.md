@@ -33,11 +33,11 @@ Le niveau 0 est franchi quand tu peux montrer :
 Deux dossiers accompagnent ces chapitres :
 
 - [conception/](conception/README.md) — la méthode de conception en dix fiches
-  (C-1 à C-10) et leurs modèles à remplir : étude préalable, cahier des charges,
+  (01 à 10) et leurs modèles à remplir : étude préalable, cahier des charges,
   modèle relationnel, UML/C4, DDD, choix de base, sécurité, hébergement, tests
   et dossier complet ;
-- [fondations-nestjs/](nestjs/README.md) — le cours NestJS progressif
-  (`nestjs-de-zero`), les dix exercices de system design et le projet de
+- [niveau-0/](nestjs/README.md) — le cours NestJS progressif
+  (`niveau-0/nestjs`), les dix exercices de system design et le projet de
   synthèse `projet-01`.
 
 ## Les résultats en bref
@@ -66,7 +66,7 @@ chapitre 06 raconte ce complément et ce que la suite a confirmé à 150, 300 et
 Tu peux lire les chapitres dans l'ordre, puis choisir ta porte d'entrée :
 
 - tu débutes avec NestJS : commence par
-  [fondations-nestjs/nestjs-de-zero/](nestjs/README.md) ;
+  [niveau-0/nestjs/](nestjs/README.md) ;
 - tu veux d'abord apprendre à concevoir avant de coder : commence par
   [conception/](conception/README.md) ;
 - tu veux mesurer tout de suite : lis les chapitres 01 à 06 et lance

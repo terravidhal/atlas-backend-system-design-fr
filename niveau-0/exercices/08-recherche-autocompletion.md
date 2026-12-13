@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -28,9 +28,9 @@ traduction automatique, correction grammaticale de la requête.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -44,7 +44,7 @@ traduction automatique, correction grammaticale de la requête.
 | Quel est le risque d'abus ? | Robots, requêtes coûteuses, extraction du catalogue |
 | Quelles données personnelles ? | Requêtes tapées, adresse IP, historique |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Réponse attendue |
 |---|---|
@@ -513,7 +513,7 @@ Ces coefficients sont des **hypothèses de réglage**, pas une vérité. On les
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -587,9 +587,9 @@ par `%` ne peut pas utiliser un index B-tree classique. PostgreSQL doit lire les
 lignes. Avec des millions d'objets, il faut soit un index GIN de trigrammes
 (`pg_trgm`), soit un index de texte intégral, soit un moteur dédié.
 
-Dans `nestjs-de-zero`, la pagination de B4 utilise aussi un décalage :
+Dans `niveau-0/nestjs`, la pagination de B04 utilise aussi un décalage :
 
-- `../nestjs-de-zero/B4-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
+- `../niveau-0/nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` : `findAndCount` avec `skip` et `take`.
 
 C'est simple et lisible pour un catalogue de petite taille. Une recherche à
@@ -597,10 +597,10 @@ grande échelle préfère une pagination par curseur, car `OFFSET` oblige la bas
 parcourir les lignes précédentes.
 
 À réutiliser : les erreurs RFC 9457 de
-[`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs/B4-reponses-serialisation/),
+[`../niveau-0/nestjs/B04-reponses-serialisation/`](../nestjs/B04-reponses-serialisation/),
 l'authentification et le propriétaire de
-[`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/),
-et la contrainte d'unicité de B2 comme modèle de garantie côté base.
+[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/),
+et la contrainte d'unicité de B02 comme modèle de garantie côté base.
 
 Ce qui manque et qu'il faudrait écrire : un index de recherche, une outbox
 d'indexation, un relais idempotent, un cache de suggestions, un journal de

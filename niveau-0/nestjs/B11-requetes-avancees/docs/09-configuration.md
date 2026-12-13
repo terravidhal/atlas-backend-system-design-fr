@@ -1,4 +1,4 @@
-# Configuration par environnement — notes du chapitre B8
+# Configuration par environnement — notes du chapitre B08
 
 > Ce document complète `GUIDE.md`. Il explique pourquoi la configuration sort du
 > code, comment choisir un fichier `.env`, comment valider les variables au
@@ -24,7 +24,7 @@ soit exposé.
 
 ## 2. Trois environnements, pas trente
 
-B8 accepte exactement trois valeurs pour `NODE_ENV` :
+B08 accepte exactement trois valeurs pour `NODE_ENV` :
 
 | Valeur | Usage |
 |---|---|
@@ -91,7 +91,7 @@ la fonction lève une erreur, Nest ne démarre pas.
 
 Pourquoi ne pas utiliser Joi ? Joi est une excellente bibliothèque, mais elle
 ajouterait une dépendance de plus. `class-validator` est déjà utilisé pour les
-DTO depuis B3. Le chapitre montre donc un schéma avec un outil déjà connu, sans
+DTO depuis B03. Le chapitre montre donc un schéma avec un outil déjà connu, sans
 cacher la notion derrière un nouveau paquet. Un projet qui préfère Joi peut
 remplacer la fonction `validate` sans toucher au reste du code.
 
@@ -129,7 +129,7 @@ moins dangereusement :
 | `DATABASE_URL` | aucune | une URL contient des credentials : pas de défaut |
 | `DATABASE_LOGGING` | `false` | ne pas écrire de SQL sensible dans les logs par défaut |
 
-Les seuils de sécurité de B5 (8 heures de session, 5 essais par 15 minutes) ne
+Les seuils de sécurité de B05 (8 heures de session, 5 essais par 15 minutes) ne
 sont **pas** des variables d'environnement. Une variable mal réglée ne doit pas
 pouvoir affaiblir l'authentification. Un changement de seuil reste une décision
 de code, relue et testée.
@@ -152,8 +152,8 @@ Ne sont jamais versionnés :
 - un certificat privé.
 
 En production, les valeurs viennent de l'environnement du serveur ou d'un
-gestionnaire de secrets. B8 ne met pas encore en place ce gestionnaire : ce sera
-le rôle du déploiement en B12. La règle de B8 est plus modeste mais déjà utile :
+gestionnaire de secrets. B08 ne met pas encore en place ce gestionnaire : ce sera
+le rôle du déploiement en B12. La règle de B08 est plus modeste mais déjà utile :
 **le dépôt peut être lu sans qu'un secret ne soit exposé**.
 
 ## 8. Tester la validation

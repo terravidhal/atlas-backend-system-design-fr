@@ -254,7 +254,7 @@ B11-requetes-avancees/
     auth.e2e-spec.ts                    authentification
     integration/
       recherche-statistiques.integration-spec.ts   NOUVEAU : q, filtres, stats, EXPLAIN
-      ...                               autres fichiers de B7 à B10
+      ...                               autres fichiers de B07 à B10
   docs/
     12-requetes-avancees.md             NOUVEAU : query builder, index, EXPLAIN
     adr/0006-requetes-et-index.md       NOUVEAU : décision de B11
@@ -355,9 +355,9 @@ Les tests de B11 couvrent :
 - Aucun cache de statistiques : les agrégats sont recalculés à chaque appel.
 - Aucun tri par pertinence : `tri` vaut seulement `recent` ou `nom`.
 - Aucun filtre par propriétaire ni par plage de dates.
-- Aucune pagination par curseur : on garde `page` et `taille` de B4.
+- Aucune pagination par curseur : on garde `page` et `taille` de B04.
 - Aucune route d'emprunt : elle reste à venir.
-- Aucun changement aux seuils de sécurité de B5.
+- Aucun changement aux seuils de sécurité de B05.
 
 ## Sources
 

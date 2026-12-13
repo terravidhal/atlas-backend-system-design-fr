@@ -2,7 +2,7 @@
 
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -28,9 +28,9 @@ blocage de pays, pare-feu réseau.
 
 ---
 
-## 2. Questions à se poser (C-1 et C-2)
+## 2. Questions à se poser (01 et 02)
 
-### C-1 — Étude préalable
+### 01 — Étude préalable
 
 | Question | Pourquoi elle compte |
 |---|---|
@@ -43,7 +43,7 @@ blocage de pays, pare-feu réseau.
 | Qui change les politiques ? | Administrateur, pas développeur |
 | Quelles données personnelles sont stockées ? | Une clé d'API ou une IP sont sensibles |
 
-### C-2 — Cahier des charges minimal
+### 02 — Cahier des charges minimal
 
 | Question | Exemple de réponse attendue |
 |---|---|
@@ -371,7 +371,7 @@ et débit.
 
 ---
 
-## 8. Sécurité (C-7)
+## 8. Sécurité (07)
 
 ### 8.1 Menaces STRIDE
 
@@ -415,8 +415,8 @@ et débit.
 
 ## 9. Lien avec notre code
 
-Le projet B5 contient déjà un limiteur simple, dans
-[`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/) :
+Le projet B05 contient déjà un limiteur simple, dans
+[`../niveau-0/nestjs/B05-authentification/`](../nestjs/B05-authentification/) :
 
 - `src/auth/auth.service.ts:36` définit une fenêtre de 15 minutes ;
 - `src/auth/auth.service.ts:37` définit un maximum de 5 essais ;
@@ -439,7 +439,7 @@ avec les échecs.
 
 L'exercice généralise ce limiteur :
 
-| Point | B5 aujourd'hui | Exercice 02 |
+| Point | B05 aujourd'hui | Exercice 02 |
 |---|---|---|
 | Sujet | e-mail haché | clé d'API, compte ou IP |
 | Stockage | PostgreSQL | Redis + PostgreSQL pour les politiques |
@@ -512,7 +512,7 @@ juste avant la fin, puis 100 juste après. Le journal glissant est précis mais
 coûteux en mémoire. Le compteur glissant est un bon compromis. Le seau à jetons
 autorise un pic borné et remplit en douceur ; il demande deux paramètres, la
 limite moyenne et le pic. Pour une API publique, je choisis le seau à jetons.
-Pour une connexion, une fenêtre fixe simple comme dans B5 suffit.
+Pour une connexion, une fenêtre fixe simple comme dans B05 suffit.
 
 ### Question 2 — Comment rends-tu le comptage atomique sur plusieurs instances ?
 
