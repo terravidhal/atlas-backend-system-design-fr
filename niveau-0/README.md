@@ -4,8 +4,9 @@
 > déployer et **mesurer**. À la fin, tu sais dire « à X requêtes par seconde, le
 > goulot est Y, avec p95 = Z » — avec des chiffres, pas une impression.
 
-Le niveau 0 n'est pas un cours exhaustif de NestJS. C'est le socle minimum pour
-que les niveaux suivants ne soient pas des exercices de framework.
+Le niveau 0 contient cinq blocs. Les six chapitres du fil rouge sont la partie
+visible ; le cours NestJS, la conception, les exercices et le projet 01 sont les
+autres blocs, et ils représentent l'essentiel du texte.
 
 ## La porte de sortie
 
@@ -19,7 +20,30 @@ Le niveau 0 est franchi quand tu peux montrer :
 - une image Docker multi-étapes et un déploiement compose avec retour arrière ;
 - un test de charge reproductible et un **goulot nommé avec des chiffres**.
 
-## Ce que tu vas apprendre
+## Les cinq blocs du niveau 0
+
+| Bloc | Chemin | Volume `.md` | Rôle |
+|---|---|---:|---|
+| Fil rouge | [fil-rouge/](fil-rouge/) | 10 499 mots | six chapitres qui construisent `atlas-core` |
+| Cours NestJS | [nestjs/](nestjs/README.md) | 274 307 mots | cours progressif A01 à C02 |
+| Conception | [conception/](conception/README.md) | 81 271 mots | dix fiches et dix modèles |
+| Exercices | [exercices/](exercices/README.md) | 47 281 mots | dix exercices de conception |
+| Projet 01 | [projet-01/](projet-01/README.md) | 10 296 mots | premier projet complet |
+
+Ces volumes sont des nombres de mots des fichiers Markdown, `node_modules`
+exclu. Ils montrent la vraie taille du niveau : le fil rouge n'est pas le niveau
+entier.
+
+## Prérequis par bloc
+
+| Partie | Node | Autres prérequis |
+|---|---|---|
+| `niveau-0/nestjs/` (A01 à C02) | 26.14.0 recommandé ; minimum 22.22.3 | npm |
+| `niveau-0/conception/` et `niveau-0/exercices/` | aucun | lecture seule |
+| `niveau-0/projet-01/` | 24.22.1, aligné sur `atlas-core` | npm ; PGlite pour les tests |
+| `niveau-0/fil-rouge/` et `atlas-core/` | 24.22.1 ; minimum 24.7 | PostgreSQL 18, Docker optionnel, k6 optionnel |
+
+## Le fil rouge, chapitre par chapitre
 
 | Chapitre | Contenu |
 |---|---|
@@ -30,15 +54,18 @@ Le niveau 0 est franchi quand tu peux montrer :
 | [05 — Contrat, CI et déploiement](fil-rouge/05-contrat-ci-deploiement.md) | OpenAPI 3.1, tests de contrat, CI, déploiement compose, rollback, mesure finale |
 | [06 — Mesure conteneurisée](fil-rouge/06-mesure-conteneurisee.md) | La mesure dans les limites réelles (`cpus: 2`, `mem_limit: 2g`) et ce qu'elle a confirmé |
 
-Deux dossiers accompagnent ces chapitres :
+## Les autres blocs
 
 - [conception/](conception/README.md) — la méthode de conception en dix fiches
   (01 à 10) et leurs modèles à remplir : étude préalable, cahier des charges,
   modèle relationnel, UML/C4, DDD, choix de base, sécurité, hébergement, tests
-  et dossier complet ;
-- [niveau-0/](nestjs/README.md) — le cours NestJS progressif
-  (`niveau-0/nestjs`), les dix exercices de system design et le projet de
-  synthèse `projet-01`.
+  et dossier complet.
+- [nestjs/](nestjs/README.md) — le cours NestJS progressif, en trois séries :
+  A01 à A05, B01 à B12, C01 et C02.
+- [exercices/](exercices/README.md) — dix exercices de conception
+  chronométrés, à faire après la méthode.
+- [projet-01/](projet-01/README.md) — le premier projet complet : conception et
+  API d'un raccourcisseur d'URL.
 
 ## Les résultats en bref
 
@@ -57,29 +84,26 @@ les chapitres donnent les commandes pour refaire chaque campagne.
 | Genou conteneurisé | 40 / 80 / 160 req/s, 500 tâches | 200 partout, 0 erreur ; p50 8,1 / 10,7 / 11,5 ms ; CPU API 0,24 / 0,44 / 0,54 cœur |
 
 La première publication du N0 ne contenait pas la mesure conteneurisée ; elle a
-été refaite ensuite, pendant l'étape 0 du niveau 1, avec les limites réelles. Le
-chapitre 06 raconte ce complément et ce que la suite a confirmé à 150, 300 et
-500 utilisateurs virtuels.
+été refaite ensuite, pendant l'étape 0 du niveau 1, avec les limites réelles. Les
+résultats à 150, 300 et 500 utilisateurs virtuels appartiennent au niveau 1 et
+sont racontés dans `niveau-1/00-etape-0-une-seule-machine.md`. Le chapitre 06
+garde un résumé et renvoie à cet extrait.
 
 ## Comment lire ce niveau
 
-Tu peux lire les chapitres dans l'ordre, puis choisir ta porte d'entrée :
+L'ordre officiel est dans [PARCOURS.md](../PARCOURS.md). Ce README ne propose
+pas d'autre porte d'entrée : il dit seulement à quelle étape se trouve chaque
+bloc.
 
-- tu débutes avec NestJS : commence par
-  [niveau-0/nestjs/](nestjs/README.md) ;
-- tu veux d'abord apprendre à concevoir avant de coder : commence par
-  [conception/](conception/README.md) ;
-- tu veux mesurer tout de suite : lis les chapitres 01 à 06 et lance
-  [atlas-core](../atlas-core/README.md).
-
-Chaque chapitre suit la même boucle :
+Chaque chapitre du fil rouge suit la même boucle :
 
 1. le **problème** observé ou anticipé ;
 2. la **plus petite brique** qui le règle ;
 3. la **preuve** : un test, une mesure, une commande exacte ;
 4. ce qu'on ne fait **pas encore**, et pourquoi.
 
-Les exercices sont dans le chapitre, à la fin. Réponds avec des chiffres.
+Les exercices de conception sont dans [exercices/](exercices/README.md) ;
+chaque chapitre du fil rouge garde ses propres questions de mesure à la fin.
 
 ## Lancer le code
 

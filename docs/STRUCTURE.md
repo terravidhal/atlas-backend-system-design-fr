@@ -1,7 +1,7 @@
 # Structure du dépôt et ajout des niveaux
 
 Ce dépôt grandit **niveau par niveau**. Le niveau 0 est publié ; le niveau 1 est
-en cours. Les niveaux suivants s'ajouteront sans réécrire l'histoire : un
+en préparation. Les niveaux suivants s'ajouteront sans réécrire l'histoire : un
 dossier `niveau-N/` et un tag annoté `vN` apparaissent au moment de la
 publication, pas avant.
 
@@ -10,15 +10,20 @@ publication, pas avant.
 ```text
 .
 ├── README.md
+├── PARCOURS.md                    # le seul ordre de lecture
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── LICENSE              # code : MIT
-├── LICENSE-docs         # textes : CC BY 4.0
-├── .github/workflows/   # CI : lint, typecheck, tests, build, image, compose, liens
-├── scripts/             # outils de vérification (liens Markdown)
+├── LICENSE                        # code : MIT
+├── LICENSE-docs                   # textes : CC BY 4.0
+├── .github/workflows/
+│   ├── ci.yml                     # atlas-core
+│   └── chapitres.yml              # les chapitres NestJS
+├── scripts/
+│   ├── check-links.mjs            # vérification des liens Markdown
+│   └── lister-chapitres.mjs       # découverte des chapitres
 ├── docs/
-│   └── STRUCTURE.md     # ce fichier
-├── programme/           # le programme complet, stable entre les niveaux
+│   └── STRUCTURE.md               # ce fichier
+├── programme/                     # le programme complet, stable entre les niveaux
 │   ├── PROGRAMME.md
 │   ├── CATALOGUE.md
 │   ├── CAS-REELS.md
@@ -27,19 +32,36 @@ publication, pas avant.
 │   └── METHODE.md
 ├── niveau-0/
 │   ├── README.md
-│   ├── 01-...md ... 06-...md   # les six chapitres du niveau 0
-│   ├── conception/            # la méthode de conception 01 à 10 et ses modèles
-│   └── niveau-0/     # le cours NestJS, les exercices, le projet de synthèse
-│       ├── niveau-0/nestjs/    # chapitres A01–A05, B01–B12, C01–C02
-│       ├── exercices/         # dix exercices de system design
-│       └── projet-01/         # capstone : raccourcisseur d'URL
-└── atlas-core/          # le fil rouge NestJS + PostgreSQL
-    ├── src/             # le code de l'API (auth, users, workspaces, tasks, …)
-    ├── test/            # unitaires, intégration, bout en bout, contrat
-    ├── migrations/      # migrations réversibles
-    ├── load/            # scénarios de charge (k6 et lanceurs Node)
-    └── docs/            # architecture, modèle de données, sécurité, runbook
+│   ├── fil-rouge/                 # six chapitres 01 à 06
+│   ├── nestjs/                    # cours A01 à C02
+│   │   ├── A01-… à A05-…
+│   │   ├── B01-… à B12-…
+│   │   ├── C01-… et C02-…
+│   │   └── modele-depot/
+│   ├── conception/                # dix fiches 01 à 10 et leurs modèles
+│   ├── exercices/                 # dix exercices 01 à 10
+│   └── projet-01/                 # premier projet complet
+├── niveau-1/                      # en préparation
+└── atlas-core/                    # le fil rouge NestJS + PostgreSQL
+    ├── src/
+    ├── test/
+    ├── migrations/
+    ├── load/
+    ├── docs/
+    └── mesures/
 ```
+
+## Trois règles de structure
+
+1. **Numérotation unique et triable.** Les chapitres utilisent `A01`…`A05`,
+   `B01`…`B12`, `C01`/`C02`. Les fiches de conception utilisent `01`…`10`.
+   Un tri alphabétique donne donc le bon ordre.
+2. **Un seul ordre de lecture.** [PARCOURS.md](../PARCOURS.md) est la seule
+   source d'ordre. Les README des blocs y renvoient et ne racontent pas un autre
+   parcours.
+3. **Une seule CI réellement exécutée.** Seuls les workflows de
+   `.github/workflows/` à la racine tournent sur GitHub. Les fichiers
+   `ci-locale.yml` présents dans les chapitres sont des exemples locaux.
 
 ## Le principe : un dossier par niveau
 
@@ -47,7 +69,7 @@ Chaque niveau publié reçoit son propre dossier :
 
 ```text
 niveau-0/   N0 — fondations et mesure
-niveau-1/   N1 — le fil rouge, dix étapes mesurées
+niveau-1/   N1 — le fil rouge, onze étapes mesurées (0 à 10)
 niveau-2/   N2 — les capstones
 niveau-3/   N3 — synthèse à très grande échelle
 niveau-4/   N4 — transmission
@@ -76,9 +98,22 @@ Quand un niveau est en cours, le code peut déjà contenir des briques du niveau
 suivant. Les chapitres publiés ne racontent que ce qui est **prouvé** à leur
 niveau ; le reste est annoncé comme « en cours ».
 
+## CI
+
+- `.github/workflows/ci.yml` teste `atlas-core` : lint, typecheck, contrat
+  OpenAPI, tests unitaires, d'intégration, de bout en bout et de contrat, build,
+  image et compose.
+- `.github/workflows/chapitres.yml` découvre les chapitres avec
+  `node scripts/lister-chapitres.mjs niveau-0/nestjs`, puis lance `npm ci`,
+  `npm run lint`, `npm test` et `npm run build` dans chaque dossier. Un job
+  séparé teste `niveau-0/projet-01/api`.
+- Les fichiers `ci-locale.yml` d'un chapitre ne sont pas exécutés par GitHub :
+  ils servent de modèle quand on publie un chapitre seul.
+
 ## Tags Git
 
-Chaque niveau publié reçoit un tag de version :
+Le seul tag existant est `v0`. Les tags `v1` à `v4` sont prévus ; ils ne sont
+pas créés par cette restructuration.
 
 | Tag | Signification |
 |---|---|
@@ -94,13 +129,16 @@ par un chapitre.
 
 ## Ajouter un niveau, pas à pas
 
-1. Vérifier la **porte de sortie** du niveau dans `programme/PROGRAMME.md`.
+1. Vérifier la **porte de sortie** du niveau dans
+   [programme/PROGRAMME.md](../programme/PROGRAMME.md).
 2. Ajouter les chapitres dans `niveau-N/`.
-3. Mettre à jour le tableau des niveaux dans `README.md`.
-4. Résumer les mesures dans `niveau-N/mesures.md` (machine, charge, date,
+3. Mettre à jour le tableau des niveaux dans [README.md](../README.md).
+4. Mettre à jour [PARCOURS.md](../PARCOURS.md) et le tableau des prérequis du
+   README racine.
+5. Résumer les mesures dans `niveau-N/mesures.md` (machine, charge, date,
    résultats, décision). Ne pas publier les journaux bruts.
-5. Vérifier que le code compile et que les tests passent.
-6. Créer le tag annoté `vN` sur le commit de publication.
+6. Vérifier que le code compile et que les tests passent.
+7. Créer le tag annoté `vN` sur le commit de publication.
 
 ## Règles de publication
 

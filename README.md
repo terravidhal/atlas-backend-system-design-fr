@@ -30,7 +30,7 @@ programmer et qui veulent devenir seniors en architecture backend.
 | Niveau | Contenu | Statut |
 |---|---|---|
 | **N0** | Fondations NestJS, PostgreSQL, auth, tests, observabilité, déploiement, première mesure | **publié** |
-| **N1** | Le fil rouge `atlas-core` : la même application, dix étapes mesurées | **en cours** |
+| **N1** | Le fil rouge `atlas-core` : la même application, onze étapes mesurées (0 à 10) | **en cours** |
 | **N2** | Capstones inspirés de systèmes réels (e-commerce, VTC, streaming, chat, paiements, recherche…) | **à venir** |
 | **N3** | Synthèse à très grande échelle : SLO, coût, sécurité, game day | **à venir** |
 | **N4** | Transmission : un site d'apprentissage construit sur les dépôts | **à venir** |
@@ -38,13 +38,23 @@ programmer et qui veulent devenir seniors en architecture backend.
 Chaque niveau est publié quand ses preuves tiennent : le code compile, les
 tests passent, et chaque affirmation chiffrée est datée et reproductible.
 
-## Comment lire
+## Par où commencer
 
-1. Commence par [niveau-0/README.md](niveau-0/README.md).
-2. Lis le programme complet dans [programme/PROGRAMME.md](programme/PROGRAMME.md).
-3. Pour le code et sa prise en main, va dans [atlas-core/README.md](atlas-core/README.md).
-4. Pour comprendre comment les futurs niveaux s'ajouteront, lis
-   [docs/STRUCTURE.md](docs/STRUCTURE.md).
+Le parcours officiel est dans [PARCOURS.md](PARCOURS.md). Il donne un seul ordre
+de lecture, du premier contrôleur NestJS à la mesure d'`atlas-core`.
+
+- **Tu débutes avec NestJS** : commence par
+  [le cours NestJS du niveau 0](niveau-0/nestjs/README.md), puis suis
+  [PARCOURS.md](PARCOURS.md).
+- **Tu connais déjà NestJS** : va directement à
+  [la conception](niveau-0/conception/README.md), puis au projet B.
+- **Tu veux mesurer tout de suite** : lis
+  [le fil rouge](niveau-0/fil-rouge/01-fondations-nestjs.md) et lance
+  [atlas-core](atlas-core/README.md).
+
+Le programme complet décrit la carte des niveaux et des capstones :
+[programme/PROGRAMME.md](programme/PROGRAMME.md). Il ne remplace pas l'ordre de
+lecture.
 
 Le programme s'appuie aussi sur :
 
@@ -54,16 +64,23 @@ Le programme s'appuie aussi sur :
 - [programme/SOURCES.md](programme/SOURCES.md) — les sources vérifiées ;
 - [programme/METHODE.md](programme/METHODE.md) — la méthode d'apprentissage.
 
+Pour comprendre comment les niveaux suivants s'ajouteront, lis
+[docs/STRUCTURE.md](docs/STRUCTURE.md).
+
 ## Prérequis
 
-- **Node.js 24.7 ou plus récent** (le projet utilise `node:crypto` pour Argon2id).
-- **npm** (le dépôt fournit un `package-lock.json`).
-- **PostgreSQL 18** : soit via le paquet local, soit via le serveur jetable
-  embarqué (`npm run db:start`), soit via Docker.
-- **Docker** : optionnel, pour la démo conteneurisée et le déploiement local.
-- **k6** : optionnel. Les scripts `load/*.mjs` fournissent un lanceur Node qui
-  suit le même scénario quand `k6` n'est pas installé.
-- **Git** et un terminal.
+Deux versions de Node coexistent, une par partie. Ne les mélange pas.
+
+| Partie | Node | Autres prérequis |
+|---|---|---|
+| `niveau-0/nestjs/` (A01 à C02) | 26.14.0 recommandé ; minimum 22.22.3 | npm |
+| `niveau-0/conception/` et `niveau-0/exercices/` | aucun | lecture seule |
+| `niveau-0/projet-01/` | 24.22.1, aligné sur `atlas-core` | npm ; PGlite pour les tests |
+| `niveau-0/fil-rouge/` et `atlas-core/` | 24.22.1 ; minimum 24.7 | PostgreSQL 18, Docker optionnel, k6 optionnel |
+
+Le cours NestJS et le fil rouge n'ont pas le même socle : les chapitres A/B/C
+sont testés avec Node 26, tandis qu'`atlas-core` et `projet-01` utilisent
+Node 24. Le tableau complet est aussi dans [PARCOURS.md](PARCOURS.md).
 
 ## Lancer le projet
 
@@ -108,20 +125,29 @@ versionné. Aucun secret réel ne doit entrer dans le dépôt.
 ## Ce que contient le dépôt
 
 ```text
-README.md            cette page
-CHANGELOG.md         l'historique des versions publiées
-CONTRIBUTING.md      comment proposer une correction
-LICENSE              licence MIT du code
-LICENSE-docs         licence CC BY 4.0 des textes
-docs/STRUCTURE.md    comment les niveaux suivants s'ajouteront
-programme/           le programme, les patterns, les cas réels, le labo, les sources
-niveau-0/            le cours du niveau 0, chapitre par chapitre
-  conception/        la méthode de conception (01 à 10) et ses modèles
-  niveau-0/ le cours NestJS, les exercices et le projet de synthèse
-atlas-core/          le code du fil rouge (NestJS + PostgreSQL)
-scripts/             outils de vérification (liens Markdown)
-.github/workflows/   la CI (lint, typecheck, tests, build, image, compose, liens)
+README.md              cette page
+PARCOURS.md            le seul ordre de lecture, débutant et profils avancés
+CHANGELOG.md           l'historique des versions publiées
+CONTRIBUTING.md        comment proposer une correction
+LICENSE                licence MIT du code
+LICENSE-docs           licence CC BY 4.0 des textes
+docs/STRUCTURE.md      comment les niveaux suivants s'ajouteront
+programme/             le programme, les patterns, les cas réels, le labo, les sources
+niveau-0/              le niveau 0, en cinq blocs
+  fil-rouge/           six chapitres qui construisent et mesurent atlas-core
+  nestjs/              le cours NestJS progressif A01 à C02
+  conception/          dix fiches de conception (01 à 10) et leurs modèles
+  exercices/           dix exercices de conception chronométrés
+  projet-01/           le premier projet complet, un raccourcisseur d'URL
+niveau-1/              le niveau 1, en préparation
+atlas-core/            le code du fil rouge (NestJS + PostgreSQL)
+scripts/               outils de vérification (liens Markdown, découverte des chapitres)
+.github/workflows/     la CI (atlas-core et chapitres)
 ```
+
+Le niveau 0 est le plus gros bloc de texte du dépôt : environ 425 000 mots. Les
+six chapitres visibles du fil rouge ne sont que 2,5 % de ces mots ; le cours
+NestJS, la conception, les exercices et le projet complètent le niveau.
 
 ## Soutenir Atlas
 

@@ -11,6 +11,8 @@
 > **Sources** : ce document ne crée **aucun lien externe nouveau**. Il renvoie aux codes de `SOURCES.md`, dont les liens, dates, éditions, étoiles et derniers commits ont été vérifiés le **1er décembre 2026**. Les noms de dépôts `atlas-*` sont des **dépôts à créer** : aucun chiffre d'étoiles ni de dernier commit ne s'y applique.
 >
 > **Machine de labo** : 8 cœurs, 23 Go de RAM, environ 120 Go de disque libres, **partagée avec d'autres usages**. Ce document ne fait qu'écrire : rien n'est installé, aucun conteneur n'est lancé, aucune charge n'est générée. Toute exécution future passe par le contrat de sécurité de `LABO.md`.
+>
+> **Ordre de lecture** : le parcours officiel est [`PARCOURS.md`](../PARCOURS.md). Ce programme décrit la carte complète des niveaux, pas l'ordre de lecture.
 
 ---
 
@@ -46,10 +48,12 @@ Le programme est conçu pour un apprentissage **par projet**, pas par cours thé
 
 Ce programme **ne reprend pas** l'ancienne approche :
 
-- dix exercices isolés style entretien ;
+- une collection d'exercices isolés, sans lien avec un projet ni avec une méthode ;
 - des briques qui tombent du ciel (« on met Kafka », « on shard », « on passe en microservices ») ;
 - des architectures dessinées avant d'avoir mesuré ;
 - des chiffres inventés ou copiés sans contexte.
+
+Le programme n'ajoute pas une collection d'exercices isolés. Les dix exercices de conception du niveau 0 sont rangés dans `niveau-0/exercices/` et reliés à la méthode de `niveau-0/conception/` et au projet B.
 
 Il reprend l'approche « System design 101 » :
 
@@ -76,19 +80,19 @@ Une décision d'architecture doit citer au moins une mesure ou une source docume
 
 | Code | Dépôt | Rôle |
 |---|---|---|
-| **F** | `atlas-core` | Fil rouge : la même application qui grandit |
-| **C** | `atlas-commerce` | Mini e-commerce |
-| **R** | `atlas-ride` | VTC et géolocalisation temps réel |
-| **S** | `atlas-stream` | Streaming vidéo |
-| **V** | `atlas-visio` | Visioconférence |
-| **H** | `atlas-chat` | Chat |
-| **A** | `atlas-assistant` | Assistant conversationnel temps réel |
-| **P** | `atlas-pay` | Paiements et grand livre |
-| **Q** | `atlas-search` | Recherche |
-| **T** | `atlas-tickets` | Billetterie à forte demande |
-| **D** | `atlas-feed` | Réseau social et fil d'actualité |
-| **O** | `atlas-platform` | Socle d'exploitation, d'observabilité et de chaos |
-| **M** | `atlas-mega` | Synthèse finale à très grande échelle |
+| **FIL** | `atlas-core` | Fil rouge : la même application qui grandit |
+| **CAP-C** | `atlas-commerce` | Mini e-commerce |
+| **CAP-R** | `atlas-ride` | VTC et géolocalisation temps réel |
+| **CAP-S** | `atlas-stream` | Streaming vidéo |
+| **CAP-V** | `atlas-visio` | Visioconférence |
+| **CAP-H** | `atlas-chat` | Chat |
+| **CAP-A** | `atlas-assistant` | Assistant conversationnel temps réel |
+| **CAP-P** | `atlas-pay` | Paiements et grand livre |
+| **CAP-Q** | `atlas-search` | Recherche |
+| **CAP-T** | `atlas-tickets` | Billetterie à forte demande |
+| **CAP-D** | `atlas-feed` | Réseau social et fil d'actualité |
+| **CAP-O** | `atlas-platform` | Socle d'exploitation, d'observabilité et de chaos |
+| **CAP-M** | `atlas-mega` | Synthèse finale à très grande échelle |
 
 **Identifiants de patterns** : `§x.y` renvoie à `CATALOGUE.md`. Exemple : `§2.14` = géospatial.
 
@@ -101,7 +105,7 @@ Une décision d'architecture doit citer au moins une mesure ou une source docume
 | Niveau | Tu peux passer au niveau suivant quand… |
 |---|---|
 | **N0** | Tu construis, testes, conteneurises et déploies une API NestJS avec PostgreSQL, auth, migrations, observabilité et un premier test de charge reproductible. |
-| **N1** | Ton fil rouge a passé les dix étapes, chaque brique est justifiée par une mesure avant/après, et une game day a vérifié les pannes principales. |
+| **N1** | Ton fil rouge a passé les onze étapes (0 à 10), chaque brique est justifiée par une mesure avant/après, et une game day a vérifié les pannes principales. |
 | **N2** | Tu as terminé au moins trois capstones, dont un avec temps réel et un avec cohérence forte ; les autres sont documentés ou planifiés. |
 | **N3** | Tu as assemblé `atlas-mega`, tenu un SLO, répondu à un incident simulé et produit une analyse de coût et de sécurité. |
 | **N4** | Tes dépôts sont assez clairs pour servir de modèles à un jeune développeur sans explication orale. |
@@ -131,7 +135,7 @@ flowchart TD
 | Niveau | Objectif | Durée plein temps | Projets | Preuve de sortie |
 |---|---|---:|---|---|
 | **N0** | Savoir construire et mesurer une API propre | 6 semaines | `atlas-core` v0 | Baseline k6 + tests + déploiement |
-| **N1** | Faire grandir la même appli jusqu’au multi-région simulé | 12 semaines | `atlas-core` | 10 étapes mesurées + game day |
+| **N1** | Faire grandir la même appli jusqu’au multi-région simulé | 12 semaines | `atlas-core` | 11 étapes mesurées (0 à 10) + game day |
 | **N2** | Pratiquer les domaines réels | 36–48 semaines | 10 capstones + `atlas-platform` | 3 capstones minimum, 10 pour la couverture complète |
 | **N3** | Assembler, exploiter, prouver | 6–8 semaines | `atlas-mega` | SLO, incident, coût, sécurité |
 | **N4** | Transmettre | 4 semaines | `atlas-academy` (à créer) | Site ou documentation navigable |
@@ -178,11 +182,29 @@ Ce calendrier est un **ordre de grandeur**. Une panne, un capstone plus long ou 
 - conteneuriser et déployer ;
 - mesurer une ligne de base avec `k6`.
 
-Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minimum pour que les niveaux suivants ne soient pas des exercices de framework.
+Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle pratique qui évite que les niveaux suivants ne deviennent des exercices de framework.
 
-### 2.2 Modules du niveau 0
+Le niveau 0 ne se termine pas après les six chapitres visibles : le cours NestJS, la conception, les exercices et le projet 01 font partie du niveau.
+
+### 2.2 Les cinq blocs réels du niveau 0
+
+| Bloc | Chemin | Volume `.md` | Rôle |
+|---|---|---:|---|
+| Fil rouge | `niveau-0/fil-rouge/` | 10 499 mots | six chapitres qui construisent `atlas-core` |
+| Cours NestJS | `niveau-0/nestjs/` | 274 307 mots | cours progressif A01 à C02 |
+| Conception | `niveau-0/conception/` | 81 271 mots | dix fiches et dix modèles |
+| Exercices | `niveau-0/exercices/` | 47 281 mots | dix exercices de conception |
+| Projet 01 | `niveau-0/projet-01/` | 10 296 mots | premier projet complet |
+
+Ces volumes sont des nombres de mots des fichiers Markdown, `node_modules` exclu. Le fil rouge n’est que 2,5 % du niveau.
+
+### 2.3 Objectifs du niveau 0 et où ils sont traités
+
+Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers. Chaque objectif est couvert par un ou plusieurs blocs réels.
 
 #### M0.1 — Runtime, TypeScript et réseau
+
+**Où c’est traité** : `niveau-0/nestjs/A01` à `A05`, `niveau-0/fil-rouge/01`, `atlas-core/docs/architecture.md`.
 
 **Contenu** : boucle d’événements Node.js, promesses et annulation, streams et backpressure, HTTP/1.1 et HTTP/2, TLS, DNS, timeouts, erreurs typées, TypeScript strict.
 
@@ -196,6 +218,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 #### M0.2 — Architecture NestJS
 
+**Où c’est traité** : `niveau-0/nestjs/A05`, `niveau-0/nestjs/B01`, `niveau-0/fil-rouge/01`.
+
 **Contenu** : modules, providers, injection de dépendances, contrôleurs, pipes, guards, interceptors, filtres d’exception, hooks de cycle de vie, modules dynamiques, configuration.
 
 **Pourquoi** : sans frontières internes, un projet NestJS devient un ensemble de contrôleurs qui appellent la base. On apprend dès le début le **monolithe modulaire** (`§8.1`) et l’architecture hexagonale (`§8.2`).
@@ -207,6 +231,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 **Livrable** : diagramme de modules et première ADR « monolithe modulaire plutôt que microservices ».
 
 #### M0.3 — Validation, contrat et erreurs
+
+**Où c’est traité** : `niveau-0/nestjs/A03`, `B01`, `B04`, `niveau-0/fil-rouge/01` et `05`.
 
 **Contenu** : DTO, `class-validator` ou équivalent, `whitelist`, `forbidNonWhitelisted`, transformation, OpenAPI 3.1, RFC 9457 (Problem Details), pagination par curseur, versionnement, en-tête d’idempotence.
 
@@ -220,6 +246,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 #### M0.4 — Persistance PostgreSQL et ORM
 
+**Où c’est traité** : `niveau-0/nestjs/B02`, `B09`, `B11`, `niveau-0/fil-rouge/01`.
+
 **Contenu** : PostgreSQL, ORM (TypeORM en référence, Prisma en variante à trancher par ADR), entités, migrations, transactions, contraintes, index, `EXPLAIN (ANALYZE, BUFFERS)`, N+1, pool de connexions, pagination, verrouillage optimiste.
 
 **Pourquoi** : la majorité des goulots réels sont dans les données. On apprend à lire un plan de requête avant d’ajouter un cache.
@@ -231,6 +259,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 **Livrable** : schéma, migrations, `docs/donnees.md`, première fiche de mesure index.
 
 #### M0.5 — Authentification et autorisation
+
+**Où c’est traité** : `niveau-0/nestjs/B03`, `B05`, `B10`, `niveau-0/fil-rouge/04`.
 
 **Contenu** : hachage de mot de passe (argon2 ou bcrypt), JWT d’accès court, refresh token avec rotation, guards, rôles et permissions, contrôle par ressource, isolation par tenant, rate limiting sur le login, OWASP ASVS.
 
@@ -244,6 +274,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 #### M0.6 — Tests
 
+**Où c’est traité** : `niveau-0/nestjs/B06`, `B07`, `niveau-0/fil-rouge/01` et `05`.
+
 **Contenu** : tests unitaires du domaine sans base, tests d’intégration avec PostgreSQL réel (Testcontainers ou instance dédiée), tests e2e HTTP, tests de contrat OpenAPI, tests de charge `k6`, tests de panne simples avec `Toxiproxy` ou `WireMock`.
 
 **Pourquoi** : un test qui mocke tout ne prouve rien sur la base, les migrations ou les transactions. Un test de charge qui n’est pas versionné ne se reproduit pas.
@@ -255,6 +287,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 **Livrable** : `npm test`, `npm run test:e2e`, `load/baseline.js`, rapport de couverture raisonnable (pas un concours de pourcentage).
 
 #### M0.7 — Configuration, secrets et douze facteurs
+
+**Où c’est traité** : `niveau-0/nestjs/B08`, `niveau-0/fil-rouge/01`.
 
 **Contenu** : `@nestjs/config` ou équivalent, validation du schéma d’environnement, fichiers `.env.example`, secrets hors dépôt, rotation, configuration par environnement, principes des douze facteurs.
 
@@ -268,6 +302,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 #### M0.8 — Observabilité de base
 
+**Où c’est traité** : `niveau-0/fil-rouge/02` et `03`, `atlas-core/docs/observabilite.md`.
+
 **Contenu** : logs JSON avec identifiant de corrélation, métriques Prometheus (latence, débit, erreurs, saturation), traces OpenTelemetry, SLI/SLO simple, alertes actionnables.
 
 **Pourquoi** : sans observabilité, on ne sait pas si une brique a amélioré ou dégradé le système. Les logs ne remplacent pas les métriques, et les métriques ne remplacent pas les traces.
@@ -279,6 +315,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 **Livrable** : `docs/observabilite.md`, dashboard JSON, première définition de SLI/SLO.
 
 #### M0.9 — Conteneurs, CI/CD et déploiement
+
+**Où c’est traité** : `niveau-0/nestjs/B12`, `niveau-0/fil-rouge/05` et `06`.
 
 **Contenu** : Docker multi-étapes, image non privilégié, healthcheck, arrêt propre, `docker compose`, job de migration, CI (lint, tests, build, scan d’image), versionnement d’image, déploiement local bleu/vert.
 
@@ -292,6 +330,8 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 #### M0.10 — Mesure et performance
 
+**Où c’est traité** : `niveau-0/fil-rouge/03` et `06`, `atlas-core/load/`, `atlas-core/mesures/`.
+
 **Contenu** : scénarios `k6`, montée en charge, paliers, p50/p95/p99, débit, taux d’erreur, saturation CPU/RAM/disque/réseau, lecture de `docker stats`, fiche de mesure.
 
 **Pourquoi** : c’est la compétence qui distingue un senior : savoir dire **où** est le goulot et **comment** le prouver. Une optimisation sans mesure est une croyance.
@@ -302,7 +342,12 @@ Le niveau 0 n’est **pas** un cours exhaustif de NestJS. C’est le socle minim
 
 **Livrable** : `load/` versionné, `mesures/baseline.md`, graphique ou tableau avant/après.
 
-### 2.3 Projet de sortie du niveau 0 : `atlas-core` v0
+### 2.4 Projet de sortie du niveau 0 : `atlas-core` v0
+
+Le niveau 0 contient deux projets distincts :
+
+- `niveau-0/projet-01/` : premier projet complet, un raccourcisseur d’URL avec conception et API en SQL direct. Il sert à vivre tout le cycle une première fois.
+- `atlas-core/` : fil rouge du niveau 0 et du niveau 1, une API de gestion de tâches mesurée. C’est le projet de sortie décrit ci-dessous.
 
 **Produit** : un SaaS de gestion de tâches multi-tenant. Workspaces, projets, tâches, commentaires, pièces jointes, notifications, activité, recherche simple.
 
@@ -725,18 +770,18 @@ Chaque dépôt `atlas-*` doit contenir :
 
 | Code | Dépôt | Cas de référence | Durée plein temps | Patterns dominants |
 |---|---|---|---:|---|
-| C | `atlas-commerce` | E-commerce type Amazon / Shopify | 6 semaines | Index, cache, stock, outbox, saga, recherche |
-| R | `atlas-ride` | VTC type Uber / Yango | 6 semaines | Géospatial, matching, sharding, WebSocket |
-| S | `atlas-stream` | Streaming type Netflix / YouTube | 5 semaines | Encodage, HLS/DASH, CDN, stockage objet |
-| V | `atlas-visio` | Visioconférence type Zoom | 5 semaines | WebRTC, SFU, TURN, signalisation |
-| H | `atlas-chat` | Chat type Discord / WhatsApp | 6 semaines | WebSocket à grande échelle, partitions, coalescing |
-| A | `atlas-assistant` | Assistant conversationnel temps réel | 5 semaines | Files GPU, batching, streaming, RAG |
-| P | `atlas-pay` | Paiements | 5 semaines | Idempotence, grand livre, outbox, saga, webhooks |
-| Q | `atlas-search` | Recherche | 4 semaines | Index inversé, CDC, pertinence, cache |
-| T | `atlas-tickets` | Billetterie à forte demande | 4 semaines | Verrou, hold, file d’attente, fair queuing |
-| D | `atlas-feed` | Réseau social et fil | 5 semaines | Fan-out, cache de fil, CQRS, CRDT |
-| O | `atlas-platform` | Socle d’exploitation | 3 semaines | Kubernetes, GitOps, observabilité, chaos |
-| M | `atlas-mega` | Synthèse à très grande échelle | 6–8 semaines | Composition, SLO, multi-région, coût |
+| CAP-C | `atlas-commerce` | E-commerce type Amazon / Shopify | 6 semaines | Index, cache, stock, outbox, saga, recherche |
+| CAP-R | `atlas-ride` | VTC type Uber / Yango | 6 semaines | Géospatial, matching, sharding, WebSocket |
+| CAP-S | `atlas-stream` | Streaming type Netflix / YouTube | 5 semaines | Encodage, HLS/DASH, CDN, stockage objet |
+| CAP-V | `atlas-visio` | Visioconférence type Zoom | 5 semaines | WebRTC, SFU, TURN, signalisation |
+| CAP-H | `atlas-chat` | Chat type Discord / WhatsApp | 6 semaines | WebSocket à grande échelle, partitions, coalescing |
+| CAP-A | `atlas-assistant` | Assistant conversationnel temps réel | 5 semaines | Files GPU, batching, streaming, RAG |
+| CAP-P | `atlas-pay` | Paiements | 5 semaines | Idempotence, grand livre, outbox, saga, webhooks |
+| CAP-Q | `atlas-search` | Recherche | 4 semaines | Index inversé, CDC, pertinence, cache |
+| CAP-T | `atlas-tickets` | Billetterie à forte demande | 4 semaines | Verrou, hold, file d’attente, fair queuing |
+| CAP-D | `atlas-feed` | Réseau social et fil | 5 semaines | Fan-out, cache de fil, CQRS, CRDT |
+| CAP-O | `atlas-platform` | Socle d’exploitation | 3 semaines | Kubernetes, GitOps, observabilité, chaos |
+| CAP-M | `atlas-mega` | Synthèse à très grande échelle | 6–8 semaines | Composition, SLO, multi-région, coût |
 
 **Parcours minimum** : C + R + H (ou C + P + T selon l’objectif). **Parcours complet** : tous les dépôts, dans l’ordre qui convient.
 
@@ -1440,19 +1485,23 @@ Un pattern est considéré comme **couvert** dès qu’il a au moins un **●** 
 
 | Code | Projet |
 |---|---|
-| **F** | `atlas-core` |
-| **C** | `atlas-commerce` |
-| **R** | `atlas-ride` |
-| **S** | `atlas-stream` |
-| **V** | `atlas-visio` |
-| **H** | `atlas-chat` |
-| **A** | `atlas-assistant` |
-| **P** | `atlas-pay` |
-| **Q** | `atlas-search` |
-| **T** | `atlas-tickets` |
-| **D** | `atlas-feed` |
-| **O** | `atlas-platform` |
-| **M** | `atlas-mega` |
+| **FIL** | `atlas-core` |
+| **CAP-C** | `atlas-commerce` |
+| **CAP-R** | `atlas-ride` |
+| **CAP-S** | `atlas-stream` |
+| **CAP-V** | `atlas-visio` |
+| **CAP-H** | `atlas-chat` |
+| **CAP-A** | `atlas-assistant` |
+| **CAP-P** | `atlas-pay` |
+| **CAP-Q** | `atlas-search` |
+| **CAP-T** | `atlas-tickets` |
+| **CAP-D** | `atlas-feed` |
+| **CAP-O** | `atlas-platform` |
+| **CAP-M** | `atlas-mega` |
+
+Pour rester lisible, les tableaux de la matrice utilisent l'abréviation courte
+`F`, `C`, `R`, etc. Ces lettres désignent les projets ci-dessus, jamais les
+chapitres NestJS ni les fiches de conception.
 
 **Répartition par famille** (nombre de fiches de `CATALOGUE.md` ; projets concernés, principal ou secondaire) :
 
