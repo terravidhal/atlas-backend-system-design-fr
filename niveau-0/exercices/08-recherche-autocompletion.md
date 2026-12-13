@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception).
+> **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
 > **Statut** : exercice et corrigé écrits.
 
 ---

@@ -40,8 +40,9 @@ installé avec npm 11.19.1 sur Node 24.22.1, puis ces commandes ont réussi :
 - `npm test` (deux tests e2e)
 - `npm run build`
 
-Les trois lignes Node de la CI (22.23.5, 24.23.0, 26.14.0) seront confirmées par
-le premier passage GitHub Actions. La version recommandée reste Node 26.14.0.
+Les trois lignes Node du fichier `ci-locale.yml` (22.23.5, 24.23.0, 26.14.0)
+seront confirmées lors de la publication d'un chapitre seul. La version
+recommandée reste Node 26.14.0.
 
 Le 4 décembre 2026, les chapitres **A01** à **A05** ont été copiés dans un dossier
 propre (sans `node_modules` ni `dist`), installés avec `npm ci` sur Node 24.22.1,

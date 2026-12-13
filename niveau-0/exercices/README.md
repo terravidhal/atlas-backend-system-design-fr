@@ -11,7 +11,7 @@
 
 ## 1. Ce que tu vas apprendre
 
-Chaque exercice reprend la méthode du dossier [`../../conception/`](../conception) :
+Chaque exercice reprend la méthode du dossier [`../conception/`](../conception) :
 
 1. comprendre le besoin (01) ;
 2. écrire un petit cahier des charges (02) ;
@@ -60,15 +60,12 @@ pas trois copies du même travail.
 
 ### Pourquoi ces trois exercices difficiles
 
-La liste source contient plus de trois cas difficiles. On a gardé les trois plus
-utiles pour toi, en couvrant **trois problèmes différents** plutôt que trois
-variantes du même :
+Les trois exercices difficiles couvrent **trois problèmes différents** plutôt
+que trois variantes du même :
 
 - **08, recherche et autocomplétion** : c'est le sujet le plus réutilisé d'un
   produit à l'autre, il relie le capstone « recherche » et l'e-commerce de
-  l'atlas, et il montre le passage de PostgreSQL à un moteur dédié. C'est aussi
-  l'exercice où un faux lien de la liste source (« Autocomplete » vers un autre
-  sujet) aurait piégé une reprise naïve : on vérifie donc les sources.
+  l'atlas, et il montre le passage de PostgreSQL à un moteur dédié.
 - **09, fil d'actualité** : il relie le capstone « fil », il enseigne le fan-out,
   le compromis écriture/lecture et le cache borné, et il fait réfléchir aux
   comptes très suivis.

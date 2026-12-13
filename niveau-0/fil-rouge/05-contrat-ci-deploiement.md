@@ -1,12 +1,12 @@
 # 05 — Contrat, CI et déploiement vérifié
 
-> **Semaine 6.** Les semaines précédentes ont construit une API qui fonctionne,
+> **Chapitre 05.** Les chapitres précédents ont construit une API qui fonctionne,
 > se teste et se mesure. Il manquait trois choses pour franchir la porte du
 > niveau 0 : un **contrat explicite** pour les clients, une **chaîne
 > d'intégration** qui vérifie tout automatiquement, et un **déploiement rejoué
 > de bout en bout** (migration, healthcheck, retour arrière).
 
-## 1. Ce que la semaine devait répondre
+## 1. Ce que ce chapitre devait répondre
 
 | Question | Réponse |
 |---|---|

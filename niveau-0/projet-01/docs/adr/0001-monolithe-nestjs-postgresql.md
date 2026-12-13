@@ -19,7 +19,7 @@ Construire **une seule application NestJS** et **une seule base PostgreSQL**. L'
 
 1. **Microservices dès le départ** — refusé : plusieurs services ajouteraient des appels réseau, des traces distribuées et des transactions distribuées pour un volume que deux conteneurs suffisent à porter.
 2. **Serverless et base clé-valeur** — refusé pour ce projet : le modèle relationnel aide à garantir l'unicité du code, les contraintes d'URL et les statistiques avec des requêtes simples. Le coût d'apprentissage serait déplacé vers l'infrastructure.
-3. **Cache Redis immédiat** — refusé : aucune mesure ne montre que PostgreSQL est trop lent. Le cache sera étudié au projet 2 (limiteur de débit) puis au projet 7 (fil d'actualité).
+3. **Cache Redis immédiat** — refusé : aucune mesure ne montre que PostgreSQL est trop lent. Le cache sera étudié au niveau 1, étape 2, après une mesure.
 
 ## Conséquences
 

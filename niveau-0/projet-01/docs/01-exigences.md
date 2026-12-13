@@ -94,8 +94,8 @@ Toutes les erreurs utilisent `application/problem+json` (RFC 9457).
 
 ## 7. Questions ouvertes
 
-- Faut-il une authentification dès le projet 1 ou attendre le palier 1 ? Décision v1 : attendre, mais ne pas déployer publiquement.
+- Faut-il une authentification dès le projet 1 ou attendre B05 ? Décision v1 : attendre, mais ne pas déployer publiquement.
 - Combien de temps garder les clics ? Proposition : 24 mois, puis agrégat quotidien dans un projet ultérieur.
 - Faut-il normaliser l'URL (minuscule sur l'hôte, suppression du port par défaut) ? Proposition : valider sans réécrire, pour ne pas changer la destination.
 - Faut-il rendre la liste `/liens` publique ? En v1 oui, en local uniquement. Une authentification changera cette réponse.
-- Quand ajouter un cache ? Après le test de charge du projet 1, et seulement si le `p95` dépasse la cible.
+- Quand ajouter un cache ? Après le test de charge de `projet-01`, et seulement si le `p95` dépasse la cible ; le cache est étudié au niveau 1, étape 2.

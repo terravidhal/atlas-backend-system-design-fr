@@ -163,5 +163,5 @@ sequenceDiagram
 - Le `COUNT(*)` des statistiques peut devenir lent sur un lien viral. L'index aide, mais il faudra mesurer.
 - Une redirection `301` casserait le comptage. Le contrat impose `302`.
 - Le code court doit rester non devinable pour les codes générés. Les alias personnalisés peuvent être devinables : c'est accepté en v1.
-- Sans authentification, l'API ne doit pas être exposée publiquement. Le rate limiting est le projet 2.
+- Sans authentification, l'API ne doit pas être exposée publiquement. La limitation de débit est traitée dans l'exercice 02 et dans B05.
 - Le domaine public et la construction de `url_courte` viendront d'une variable de configuration, pas d'une valeur codée en dur.

@@ -144,11 +144,13 @@ flowchart TD
 
 Le programme complet couvre **tous** les patterns de `CATALOGUE.md`. Tout le monde n'a pas besoin de tout construire la même année.
 
-| Parcours | Contenu | Durée indicative |
+| Parcours | Contenu | Durée indicative (plein temps) |
 |---|---|---|
-| **Découverte** | N0 + fil rouge jusqu’à l’étape 5 (cache, réplicas, stockage objet) | 3–4 mois à 12–15 h/semaine |
-| **Confirmé** | N0 + fil rouge complet + 3 capstones choisis | 8–12 mois à 12–15 h/semaine |
-| **Senior complet** | Tout le programme + `atlas-mega` + site | 18–24 mois à 12–15 h/semaine |
+| **Découverte** | N0 + fil rouge jusqu’à l’étape 5 (cache, réplicas, stockage objet) | 3–4 mois |
+| **Confirmé** | N0 + fil rouge complet + 3 capstones choisis | 8–12 mois |
+| **Senior complet** | Tout le programme + `atlas-mega` + site | 18–24 mois |
+
+Ces durées supposent une personne à **plein temps**. À **12–15 h/semaine**, multiplie-les par environ 2,5 à 3 (voir §0.4).
 
 La matrice de la section 6 décrit le **parcours complet**. Elle sert de contrat de couverture : chaque pattern doit être pratiqué au moins une fois dans au moins un dépôt.
 

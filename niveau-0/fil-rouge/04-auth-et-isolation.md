@@ -1,12 +1,12 @@
 # 04 — Authentification, sessions et isolation multi-tenant
 
-> **Semaine 5.** Les chapitres précédents ont construit et mesuré une API sans
+> **Chapitre 04.** Les chapitres précédents ont construit et mesuré une API sans
 > comptes. Elle répond vite, mais **n'importe qui** peut lire les tâches de tout
 > le monde. Ce chapitre ajoute des **comptes**, des **sessions** et des
 > **workspaces** avec un contrôle d'accès par ressource, puis mesure le coût.
 > Pas de cache, pas de file, pas de microservice.
 
-## 1. Ce que la semaine devait répondre
+## 1. Ce que ce chapitre devait répondre
 
 | Question | Réponse |
 |---|---|
@@ -32,7 +32,7 @@
 
 Ce qui **n'est pas** ajouté : cache, file, MFA, vérification d'e-mail, TLS,
 limitation de débit. Chacun viendra seulement avec une mesure ou un besoin
-clair (voir `../atlas-core/docs/securite.md`).
+clair (voir `../../atlas-core/docs/securite.md`).
 
 ## 3. Modèle de données
 
@@ -92,8 +92,8 @@ erDiagram
 Deux points à noter :
 
 - `tasks.workspace_id` est **nullable** dans la migration : la table existe
-  depuis la semaine 1 et pouvait déjà contenir des lignes. Toute tâche créée
-  depuis la semaine 5 passe par une route de workspace et **remplit** la
+  depuis le chapitre 01 et pouvait déjà contenir des lignes. Toute tâche créée
+  depuis ce chapitre passe par une route de workspace et **remplit** la
   colonne. Une ligne legacy sans workspace n'est jamais renvoyée, puisque toutes
   les lectures filtrent par `workspace_id`.
 - `refresh_tokens` ne stocke **jamais** le jeton en clair, seulement son

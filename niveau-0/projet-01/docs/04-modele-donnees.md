@@ -86,7 +86,7 @@ FROM clics
 WHERE lien_id = $1;
 ```
 
-À 36,5 millions de clics par an, cette requête reste bornée par l'index `(lien_id, clique_le)`. Pour un lien viral à plusieurs millions de lignes, une agrégation quotidienne ou un compteur dénormalisé sera étudié au projet 7, avec une mesure avant/après.
+À 36,5 millions de clics par an, cette requête reste bornée par l'index `(lien_id, clique_le)`. Pour un lien viral à plusieurs millions de lignes, une agrégation quotidienne ou un compteur dénormalisé sera étudié au niveau 1, étape 2, avec une mesure avant/après.
 
 ### Liste paginée
 
@@ -98,7 +98,7 @@ ORDER BY cree_le DESC, id DESC
 LIMIT $1 OFFSET $2;
 ```
 
-La pagination par `OFFSET` est acceptable pour de petits volumes. Une pagination par curseur sera introduite au projet 7, quand le fil grandira.
+La pagination par `OFFSET` est acceptable pour de petits volumes. Une pagination par curseur sera introduite quand le volume le justifiera, par exemple dans l'exercice 09 sur le fil d'actualité.
 
 ## 6. Migrations
 

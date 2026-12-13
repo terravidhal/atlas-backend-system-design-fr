@@ -170,7 +170,7 @@ bricolage, matériel de cuisine, etc.). Ce projet est volontairement simple :
 - il a des contraintes réalistes (données personnelles, responsabilité, disponibilité) ;
 - il ne demande pas de nom de ville ni de pays.
 
-Le projet B « Prêt de matériel entre voisins » reprendra ce fil rouge. Le module 10
+Le projet B « Prêt de matériel entre voisins » reprend ce fil rouge. Le module 10
 donne un dossier de conception complet et rempli, qui sert de base au chapitre B01.
 
 ---

@@ -14,9 +14,9 @@
   - désactiver un lien sans effacer son historique ;
   - écrire le contrat OpenAPI, le modèle de données, les diagrammes et les ADR.
 - **Hors périmètre** :
-  - authentification et rôles (palier 1) ;
-  - limite de débit (projet 2) ;
-  - cache, file de messages et broker (projets 3 et suivants) ;
+  - authentification et rôles (chapitres B05 et B10) ;
+  - limite de débit (exercice 02, puis B05 pour les essais de connexion) ;
+  - cache, file de messages et broker (niveau 1, étapes 2 et 5) ;
   - tableau de bord, graphiques et front-end ;
   - nom de domaine personnalisé, QR code, lien bio ;
   - détection de phishing et modération des URL.
@@ -43,7 +43,7 @@ Le projet couvre les étapes 1 à 8 ; les étapes 9 et 10 restent à faire. L'AP
 
 ## Lectures minimales
 
-Les numéros renvoient à [`../../../../programme/SOURCES.md`](../../../programme/SOURCES.md) :
+Les numéros renvoient à [`../../../programme/SOURCES.md`](../../../programme/SOURCES.md) :
 
 - n° 1 — NestJS, First steps ;
 - n° 2 — The NestJS Handbook ;

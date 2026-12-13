@@ -73,7 +73,7 @@ Total : **moins de 2 connexions simultanées**. Un pool de 10 connexions suffit 
 
 ### Point chaud
 
-Un lien viral peut recevoir beaucoup de clics. En v1, chaque clic est une insertion, sans verrou sur la ligne du lien : il n'y a donc pas de contention sur `liens`. En revanche, le `COUNT(*)` des statistiques peut devenir lent pour un lien à plusieurs millions de lignes. L'index `(lien_id, clique_le)` permet un parcours d'index, mais la réponse reste à surveiller. Une agrégation ou un cache viendra au projet 7 si la mesure le justifie.
+Un lien viral peut recevoir beaucoup de clics. En v1, chaque clic est une insertion, sans verrou sur la ligne du lien : il n'y a donc pas de contention sur `liens`. En revanche, le `COUNT(*)` des statistiques peut devenir lent pour un lien à plusieurs millions de lignes. L'index `(lien_id, clique_le)` permet un parcours d'index, mais la réponse reste à surveiller. Une agrégation ou un cache viendra au niveau 1, étape 2, si la mesure le justifie.
 
 ## 5. Conclusion
 

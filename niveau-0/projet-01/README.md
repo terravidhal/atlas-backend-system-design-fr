@@ -107,7 +107,7 @@ Toutes les erreurs sont en `application/problem+json`. La redirection renvoie `C
 
 ## Ressources vérifiées
 
-Liens ouverts le **29 novembre 2026**. Les numéros renvoient à [`../../../programme/SOURCES.md`](../../programme/SOURCES.md).
+Liens ouverts le **29 novembre 2026**. Les numéros renvoient à [`../../programme/SOURCES.md`](../../programme/SOURCES.md).
 
 | N° | Ressource | Vérification |
 |---|---|---|
@@ -126,4 +126,4 @@ Liens ouverts le **29 novembre 2026**. Les numéros renvoient à [`../../../prog
 
 ## Avertissement
 
-Cette v1 n'a ni authentification ni quota. Elle ne doit pas être exposée sur Internet. L'authentification arrive au palier 1 et la limitation de débit au projet 2. Voir l'[ADR-0006](docs/adr/0006-pas-authentification-v1.md).
+Cette v1 n'a ni authentification ni quota. Elle ne doit pas être exposée sur Internet. L'authentification arrive avec B05 et B10 ; la limitation de débit est travaillée dans B05 et l'exercice 02. Voir l'[ADR-0006](docs/adr/0006-pas-authentification-v1.md).

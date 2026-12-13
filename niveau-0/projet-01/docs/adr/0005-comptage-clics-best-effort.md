@@ -24,8 +24,8 @@ Le projet 1 n'a ni file de messages ni cache. Ces briques arriveront plus tard, 
 ## Alternatives considérées
 
 1. **Compteur `total_clics` dans `liens`** — refusé : chaque clic ferait un `UPDATE` sur la même ligne. Un lien viral créerait un point chaud et des verrous, et le compteur pourrait diverger des lignes de clics.
-2. **File de messages pour compter en asynchrone** — refusé en v1 : c'est une brique supplémentaire, prévue au projet 3. Le volume actuel ne la justifie pas encore.
-3. **Compteur Redis** — refusé en v1 : Redis arrive au projet 2. Le compteur devrait aussi être réconcilié avec la base.
+2. **File de messages pour compter en asynchrone** — refusé en v1 : c'est une brique supplémentaire, prévue au niveau 1, étape 5 (files, outbox, DLQ). Le volume actuel ne la justifie pas encore.
+3. **Compteur Redis** — refusé en v1 : Redis arrive au niveau 1, étape 2 (cache), et la limitation de débit dans l'exercice 02. Le compteur devrait aussi être réconcilié avec la base.
 4. **Compter uniquement dans les logs** — refusé : les statistiques ne seraient pas interrogeables avec l'API et dépendraient de l'outil de logs.
 
 ## Conséquences
@@ -41,5 +41,5 @@ Le projet 1 n'a ni file de messages ni cache. Ces briques arriveront plus tard, 
 - **Actions** :
   - indexer `clics (lien_id, clique_le)` et surveiller le plan de la requête de statistiques ;
   - ajouter une métrique `click_insert_failed` à l'étape 9 ;
-  - prévoir une agrégation quotidienne ou un cache au projet 7, après mesure ;
+  - prévoir une agrégation quotidienne ou un cache au niveau 1, étape 2, après mesure ;
   - conserver 24 mois de clics, puis agréger.

@@ -1,11 +1,11 @@
 # 02 — Observabilité et première baseline
 
-> **Semaine 3.** Cette semaine n'ajoute aucune règle métier. Elle répond à une
+> **Chapitre 02.** Ce chapitre n'ajoute aucune règle métier. Il répond à une
 > seule question : *que vaut l'API, et comment le prouver sans deviner ?* On
 > conteneurise, on expose des métriques et des traces, on écrit un scénario de
 > charge reproductible, puis on mesure une première fois.
 
-## 1. Les briques de la semaine
+## 1. Les briques du chapitre
 
 | Brique | Problème qui la force | Plus petite solution |
 |---|---|---|

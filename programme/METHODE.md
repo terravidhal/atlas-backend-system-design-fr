@@ -61,14 +61,14 @@ La même méthode s'applique partout. Seule l'ampleur change.
 
 ```mermaid
 flowchart LR
-    P1["Projet 1<br/>API CRUD<br/>1 module, 1 base"]
-    P2["Projet 2<br/>Monolithe modulaire<br/>3 à 5 modules, auth, outbox"]
-    P3["Projet 3<br/>Services + événements<br/>broker, sagas, traces"]
+    P1["Petit projet<br/>API CRUD<br/>1 module, 1 base"]
+    P2["Projet moyen<br/>Monolithe modulaire<br/>3 à 5 modules, auth, outbox"]
+    P3["Grand projet<br/>Services + événements<br/>broker, sagas, traces"]
 
     P1 --> P2 --> P3
 ```
 
-**Règle** : on ne saute pas du projet 1 au projet 3. Le découpage en services se justifie par une mesure, une équipe ou un cycle de déploiement, pas par la mode.
+**Règle** : on ne saute pas du petit projet au grand projet. Le découpage en services se justifie par une mesure, une équipe ou un cycle de déploiement, pas par la mode.
 
 ---
 
@@ -723,7 +723,7 @@ Garder la trace des choix et de leurs raisons. Un ADR (Architecture Decision Rec
 
 ### Exemple de décision
 
-« Nous restons en **monolithe modulaire** pour le palier 1 : l'équipe est petite, les modules n'ont pas besoin d'être déployés séparément, et un découpage en services ajouterait des appels réseau et des transactions distribuées sans bénéfice mesuré. »
+« Nous restons en **monolithe modulaire** pour le premier palier de charge : l'équipe est petite, les modules n'ont pas besoin d'être déployés séparément, et un découpage en services ajouterait des appels réseau et des transactions distribuées sans bénéfice mesuré. »
 
 ### Critère de passage
 

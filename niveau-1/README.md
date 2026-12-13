@@ -24,9 +24,9 @@ nouveau.
 
 ## Ce qui est déjà prouvé
 
-Seule l'étape 0 est mesurée. Le niveau 0 en gardait un résumé ; le détail est
-dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md). On peut
-déjà affirmer, avec les chiffres publiés :
+Seule l'étape 0 est mesurée. Le niveau 0 n'en garde pas les résultats ; le
+détail est dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md).
+On peut déjà affirmer, avec les chiffres publiés :
 
 - la campagne a chargé **100 000 tâches** et **10 000 utilisateurs** et a poussé
   la charge jusqu'à **500 utilisateurs virtuels** ;

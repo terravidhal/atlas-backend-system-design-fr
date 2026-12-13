@@ -1,12 +1,12 @@
 # 03 — Mesurer par paliers et chercher le genou
 
-> **Semaine 4.** La baseline donnait un chiffre de départ honnête à 20 req/s.
+> **Chapitre 03.** La baseline donnait un chiffre de départ honnête à 20 req/s.
 > Trois questions restaient ouvertes : *à quel débit le p95 casse-t-il ?*, *quel
 > est le goulot ?* et *pourquoi un p99 vingt fois plus grand que le p50 ?* Ce
 > chapitre rejoue la même lecture sous trois paliers et répond avec des
 > mesures. Aucune optimisation n'est ajoutée ici.
 
-## 1. Ce que la semaine devait répondre
+## 1. Ce que ce chapitre devait répondre
 
 | Question | Réponse |
 |---|---|

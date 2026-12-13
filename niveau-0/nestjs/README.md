@@ -160,14 +160,21 @@ fréquentes, l'exercice corrigé et les liens pour aller plus loin.
 Ne copie pas le code sans le lire. Le but n'est pas d'avoir un dépôt qui marche,
 c'est de pouvoir le réécrire demain.
 
-## Parcours
+## Où se situent les chapitres
 
-```mermaid
-flowchart LR
-    A["Projet A<br/>Carnet<br/>A01 → A05"] --> C["Concevoir<br/>01 → 10"]
-    C --> B["Projet B<br/>Prêt de matériel<br/>B01 → B12"]
-    B --> D["Bonus<br/>C01 TypeScript<br/>C02 révision"]
-```
+Ce bloc n'est pas un parcours parallèle : l'ordre officiel est dans
+[PARCOURS.md](../../PARCOURS.md). Les chapitres du cours interviennent à trois
+moments :
+
+| Étape du parcours | Contenu de ce bloc |
+|---|---|
+| 1 | A01 à A05, projet A « Carnet » |
+| 4 | B01 à B12, projet B « Prêt de matériel » |
+| 5 | C01, puis C02 |
+
+Entre l'étape 1 et l'étape 4, le parcours passe par la conception (étape 2) et
+les exercices (étape 3). Après C02 viennent `projet-01` (étape 6) et le fil
+rouge avec `atlas-core` (étape 7).
 
 ### Projet A — Carnet (les bases)
 

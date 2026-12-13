@@ -36,6 +36,6 @@ Les codes doivent éviter les ambiguïtés de casse : `Promo` et `promo` ne doiv
   - 41 bits d'entropie environ pour un code généré : suffisant contre l'énumération naïve, pas contre un attaquant déterminé sans limite de débit ;
   - les codes réservés doivent être mis à jour à chaque nouvelle route racine.
 - **Actions** :
-  - ajouter la limite de débit au projet 2 ;
+  - ajouter la limite de débit dans l'exercice 02 et B05 ;
   - documenter les codes réservés dans le contrat OpenAPI et dans la migration ;
   - mesurer le taux de collisions en production, même s'il doit rester proche de zéro.

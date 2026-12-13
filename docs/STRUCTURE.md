@@ -99,7 +99,7 @@ Chaque niveau publié reçoit son propre dossier :
 
 ```text
 niveau-0/   N0 — fondations et mesure
-niveau-1/   N1 — le fil rouge, onze étapes mesurées (0 à 10)
+niveau-1/   N1 — la suite du fil rouge, onze étapes mesurées (0 à 10)
 niveau-2/   N2 — les capstones
 niveau-3/   N3 — synthèse à très grande échelle
 niveau-4/   N4 — transmission

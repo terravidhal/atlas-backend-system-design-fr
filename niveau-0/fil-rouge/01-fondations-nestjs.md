@@ -1,6 +1,6 @@
 # 01 — Fondations : le squelette d'`atlas-core`
 
-> **Semaines 1 et 2.** Ce chapitre construit le socle : une application NestJS
+> **Chapitre 01.** Ce chapitre construit le socle : une application NestJS
 > découpée en modules, une configuration validée, des erreurs uniques, des logs
 > corrélés, PostgreSQL et un premier domaine métier. Aucune mesure de charge
 > ici : la baseline arrive au chapitre suivant.
@@ -8,7 +8,7 @@
 ## 1. L'objectif
 
 Le niveau 0 vise une seule compétence : **construire et mesurer une API
-propre**. Les semaines 1 et 2 posent les fondations :
+propre**. Ce chapitre pose les fondations :
 
 - une application NestJS modulaire ;
 - une configuration validée au démarrage ;
@@ -219,7 +219,7 @@ Toutes les erreurs ont la forme :
 
 ## 6. Les tests
 
-Au terme des semaines 1 et 2, la pyramide compte **77 tests verts** :
+Au terme de ce chapitre, la pyramide compte **77 tests verts** :
 
 | Suite | Fichiers | Tests | Preuve |
 |---|---:|---:|---|
