@@ -1,7 +1,7 @@
 {
   "name": "a2-routes-parametres-corps",
   "version": "0.1.0",
-  "description": "Chapitre A02 : routes, paramètres et corps de requête avec un CRUD de notes en mémoire",
+  "description": "Chapitre A2 : routes, paramètres et corps de requête avec un CRUD de notes en mémoire",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

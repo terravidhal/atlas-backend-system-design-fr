@@ -1,5 +1,5 @@
 # PostgreSQL local pour le projet B.
-# Ce fichier n'est pas utilisé par le squelette B01 : il prépare le chapitre B02.
+# Ce fichier n'est pas utilisé par le squelette B1 : il prépare le chapitre B2.
 # La version de l'image est la même que celle de la CI (PostgreSQL 18.7).
 services:
   postgres:

@@ -1,7 +1,7 @@
 {
   "name": "b7-tests-integration",
   "version": "0.1.0",
-  "description": "Chapitre B07 : tests d'intégration avec une vraie base, migrations, fabriques de données, isolation par test et parcours complets",
+  "description": "Chapitre B7 : tests d'intégration avec une vraie base, migrations, fabriques de données, isolation par test et parcours complets",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

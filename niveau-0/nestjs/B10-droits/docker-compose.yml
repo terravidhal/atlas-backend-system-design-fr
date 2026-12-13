@@ -1,4 +1,4 @@
-# PostgreSQL local pour le chapitre B02.
+# PostgreSQL local pour le chapitre B2.
 # Option A : Docker est accessible.
 # Option B : voir scripts/postgres-embedded.mjs si Docker ne l'est pas.
 services:

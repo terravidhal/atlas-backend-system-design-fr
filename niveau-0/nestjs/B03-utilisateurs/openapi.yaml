@@ -7,11 +7,11 @@ info:
     name: "MIT"
     identifier: "MIT"
   description: |
-    Contrat d'API du projet B, écrit avant le code au chapitre B01.
-    Le chapitre B02 implémente GET /sante, GET /materiels et GET /materiels/{id}
+    Contrat d'API du projet B, écrit avant le code au chapitre B1.
+    Le chapitre B2 implémente GET /sante, GET /materiels et GET /materiels/{id}
     en lecture seule, sur une vraie base PostgreSQL.
-    Les autres routes seront ajoutées au fil des chapitres B03 à B10.
-    Toutes les décisions de ce contrat sont proposées, à valider par le décideur.
+    Les autres routes seront ajoutées au fil des chapitres B3 à B10.
+    Toutes les décisions de ce contrat sont proposées, à valider par toi.
 
 servers:
   - url: "http://localhost:3000"

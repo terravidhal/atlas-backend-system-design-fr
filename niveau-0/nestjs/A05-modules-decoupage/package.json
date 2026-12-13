@@ -1,7 +1,7 @@
 {
   "name": "a5-modules-decoupage",
   "version": "0.1.0",
-  "description": "Chapitre A05 : modules, exports/imports et module partagé",
+  "description": "Chapitre A5 : modules, exports/imports et module partagé",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

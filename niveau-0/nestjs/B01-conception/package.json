@@ -1,7 +1,7 @@
 {
   "name": "b1-conception",
   "version": "0.1.0",
-  "description": "Chapitre B01 : concevoir le projet Prêt de matériel et générer un squelette NestJS",
+  "description": "Chapitre B1 : concevoir le projet Prêt de matériel et générer un squelette NestJS",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

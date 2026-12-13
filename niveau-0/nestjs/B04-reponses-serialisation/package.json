@@ -1,7 +1,7 @@
 {
   "name": "b4-reponses-serialisation",
   "version": "0.1.0",
-  "description": "Chapitre B04 : enveloppe de réponse, sérialisation, filtre d'erreurs et pagination",
+  "description": "Chapitre B4 : enveloppe de réponse, sérialisation, filtre d'erreurs et pagination",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

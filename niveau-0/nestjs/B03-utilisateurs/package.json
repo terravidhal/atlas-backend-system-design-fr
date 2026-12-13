@@ -1,7 +1,7 @@
 {
   "name": "b3-utilisateurs",
   "version": "0.1.0",
-  "description": "Chapitre B03 : comptes utilisateurs, validation, email unique et hachage Argon2id",
+  "description": "Chapitre B3 : comptes utilisateurs, validation, email unique et hachage Argon2id",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

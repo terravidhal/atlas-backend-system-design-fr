@@ -1,16 +1,16 @@
 openapi: 3.1.0
 
 info:
-  title: "Prêt de matériel entre voisins — contrat minimal B01"
+  title: "Prêt de matériel entre voisins — contrat minimal B1"
   version: "0.1.0"
   license:
     name: "MIT"
     identifier: "MIT"
   description: |
-    Contrat d'API du projet B, écrit avant le code au chapitre B01.
+    Contrat d'API du projet B, écrit avant le code au chapitre B1.
     Seule la route GET /sante est implémentée dans le squelette.
-    Les autres routes seront ajoutées au fil des chapitres B03 à B10.
-    Toutes les décisions de ce contrat sont proposées, à valider par le décideur.
+    Les autres routes seront ajoutées au fil des chapitres B3 à B10.
+    Toutes les décisions de ce contrat sont proposées, à valider par toi.
 
 servers:
   - url: "http://localhost:3000"

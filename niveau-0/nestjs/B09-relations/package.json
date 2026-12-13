@@ -1,7 +1,7 @@
 {
   "name": "b9-relations",
   "version": "0.1.0",
-  "description": "Chapitre B09 : relations TypeORM un-à-plusieurs et plusieurs-à-plusieurs, migration de la table de liaison, chargement explicite et correction du problème N+1",
+  "description": "Chapitre B9 : relations TypeORM un-à-plusieurs et plusieurs-à-plusieurs, migration de la table de liaison, chargement explicite et correction du problème N+1",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

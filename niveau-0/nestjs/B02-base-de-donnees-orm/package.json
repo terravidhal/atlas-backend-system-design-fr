@@ -1,7 +1,7 @@
 {
   "name": "b2-base-de-donnees-orm",
   "version": "0.1.0",
-  "description": "Chapitre B02 : PostgreSQL, ORM, entités, migrations, dépôt et seed",
+  "description": "Chapitre B2 : PostgreSQL, ORM, entités, migrations, dépôt et seed",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

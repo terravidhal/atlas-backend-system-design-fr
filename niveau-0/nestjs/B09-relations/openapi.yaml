@@ -7,15 +7,15 @@ info:
     name: "MIT"
     identifier: "MIT"
   description: |
-    Contrat d'API du projet B, écrit avant le code au chapitre B01.
-    Le chapitre B02 implémente GET /sante, GET /materiels et GET /materiels/{id}
+    Contrat d'API du projet B, écrit avant le code au chapitre B1.
+    Le chapitre B2 implémente GET /sante, GET /materiels et GET /materiels/{id}
     en lecture seule, sur une vraie base PostgreSQL.
-    Le chapitre B03 ajoute POST /utilisateurs.
-    Le chapitre B04 ajoute GET /utilisateurs/{id}, l'enveloppe de réponse,
+    Le chapitre B3 ajoute POST /utilisateurs.
+    Le chapitre B4 ajoute GET /utilisateurs/{id}, l'enveloppe de réponse,
     la pagination par page et taille, et le format d'erreur RFC 9457 unique.
-    Le chapitre B05 ajoute l'authentification : POST /sessions, DELETE /sessions,
+    Le chapitre B5 ajoute l'authentification : POST /sessions, DELETE /sessions,
     la session serveur dans un cookie HttpOnly et la route protégée
-    GET /sessions/moi. Le chapitre B09 ajoute les relations TypeORM : le
+    GET /sessions/moi. Le chapitre B9 ajoute les relations TypeORM : le
     propriétaire et les catégories d'un matériel, ainsi qu'un filtre facultatif
     par catégorie. Les autres routes seront ajoutées au fil des chapitres
     B10 à B12. Toutes les décisions de ce contrat sont proposées, à valider par

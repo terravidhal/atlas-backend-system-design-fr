@@ -1,7 +1,7 @@
 {
   "name": "a4-services-depot-injection",
   "version": "0.1.0",
-  "description": "Chapitre A04 : services, dépôt et injection de dépendances",
+  "description": "Chapitre A4 : services, dépôt et injection de dépendances",
   "author": "Atlas",
   "private": true,
   "license": "MIT",
