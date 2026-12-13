@@ -1,4 +1,4 @@
-# Baseline v0 — première mesure d'`atlas-core`
+# Ligne de base v0 — première mesure d'`atlas-core`
 
 > **Pour toi.** Ce document ne dit pas « l'API tient X requêtes ». Il dit :
 > *voici ce qu'on a observé, sur cette machine, à cette date, avec cette

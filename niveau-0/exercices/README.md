@@ -10,7 +10,7 @@
 
 ## 1. Ce que tu vas apprendre
 
-Chaque exercice reprend la méthode du dossier [`../../conception/`](../conception/) :
+Chaque exercice reprend la méthode du dossier [`../../conception/`](../conception) :
 
 1. comprendre le besoin (01) ;
 2. écrire un petit cahier des charges (02) ;

@@ -115,7 +115,7 @@ node load/auth-measure.mjs
 ```
 
 Quand `k6` est installé, `load/baseline.js` et `load/knee.js` décrivent le même
-scénario. Les résultats utiles sont résumés dans `docs/BASELINE-V0.md` et dans
+scénario. Les résultats utiles sont résumés dans `docs/ligne-de-base-v0.md` et dans
 `../niveau-0/`. Les journaux bruts restent locaux : ils ne sont pas publiés.
 
 ## Structure
@@ -142,12 +142,12 @@ docs/             architecture, données, observabilité, runbook, sécurité, A
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) — contexte et conteneurs (C4) ;
-- [docs/data-model.md](docs/data-model.md) — entités, contraintes, index ;
-- [docs/observability.md](docs/observability.md) — logs, métriques, traces ;
-- [docs/runbook.md](docs/runbook.md) — démarrer, arrêter, incident, retour arrière ;
+- [docs/modele-de-donnees.md](docs/modele-de-donnees.md) — entités, contraintes, index ;
+- [docs/observabilite.md](docs/observabilite.md) — logs, métriques, traces ;
+- [docs/procedure-exploitation.md](docs/procedure-exploitation.md) — démarrer, arrêter, incident, retour arrière ;
 - [docs/securite.md](docs/securite.md) — secrets, isolation, modèle de menace ;
-- [docs/BASELINE-V0.md](docs/BASELINE-V0.md) — chiffres de départ et reproduction ;
-- [docs/adr/](docs/adr/) — décisions d'architecture.
+- [docs/ligne-de-base-v0.md](docs/ligne-de-base-v0.md) — chiffres de départ et reproduction ;
+- [docs/adr/](docs/adr) — décisions d'architecture.
 
 Le cours correspondant est dans [../niveau-0/](../niveau-0/README.md).
 

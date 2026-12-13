@@ -98,7 +98,7 @@ B03 à B10.
 | [`docs/03-routes-api.md`](docs/03-routes-api.md) | tableau des routes et cas importants |
 | [`docs/04-choix-techniques.md`](docs/04-choix-techniques.md) | architecture, base, ORM, sécurité, refus |
 | [`docs/05-postgresql-local.md`](docs/05-postgresql-local.md) | Docker Compose ou `embedded-postgres` |
-| [`docs/adr/`](docs/adr/) | décisions d'architecture proposées |
+| [`docs/adr/`](docs/adr) | décisions d'architecture proposées |
 | [`openapi.yaml`](openapi.yaml) | contrat d'API minimal (OpenAPI 3.1) |
 
 Toutes les décisions sont **proposées, à valider par le décideur**. Les cibles de

@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception).
 > **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
@@ -624,7 +624,7 @@ coûterait plus cher à chaque page profonde, et le contenu bougerait entre deux
 pages.
 
 **Identité et droits** : on réutilise l'authentification et la session de
-[`../nestjs/B05-authentification/`](../nestjs/B05-authentification/).
+[`../nestjs/B05-authentification/`](../nestjs/B05-authentification).
 Le contrôle du propriétaire d'un message suit le même principe que le contrôle
 d'une ressource dans B05.
 

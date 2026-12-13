@@ -2,7 +2,7 @@
 
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
+> **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception).
 > **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
@@ -416,7 +416,7 @@ et débit.
 ## 9. Lien avec notre code
 
 Le projet B05 contient déjà un limiteur simple, dans
-[`../nestjs/B05-authentification/`](../nestjs/B05-authentification/) :
+[`../nestjs/B05-authentification/`](../nestjs/B05-authentification) :
 
 - `src/auth/auth.service.ts:36` définit une fenêtre de 15 minutes ;
 - `src/auth/auth.service.ts:37` définit un maximum de 5 essais ;

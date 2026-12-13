@@ -121,7 +121,7 @@ la charge, puis calcule le CPU et la mémoire de la mesure.
 - métriques métier (tâches créées, par statut).
 
 Ces éléments viendront seulement quand une mesure montrera qu'ils manquent. La
-première baseline (`docs/BASELINE-V0.md`) donne déjà une piste : le CPU est
+première baseline (`docs/ligne-de-base-v0.md`) donne déjà une piste : le CPU est
 loin d'être saturé, mais la queue de latence (p99) est vingt fois le p50. La
 prochaine question est donc le **pool de connexions PostgreSQL** et la
 **latence de la requête de liste**, pas d'ajouter un collecteur.

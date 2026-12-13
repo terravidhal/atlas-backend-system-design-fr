@@ -1,0 +1,64 @@
+# Niveau 1 — Le fil rouge `atlas-core`
+
+> **Statut** : en préparation. Ce niveau n'est pas encore publié. Seule l'étape
+> 0 possède un document prouvé ; les étapes suivantes seront ajoutées une par
+> une, quand elles seront mesurées.
+
+Le niveau 1 reprend la même application qu'au niveau 0, mais la fait grandir.
+On ne change pas de projet : `atlas-core/` reste le fil rouge. On ajoute
+seulement la plus petite brique qui règle un goulot mesuré, puis on mesure de
+nouveau.
+
+## Objectif
+
+À la fin du niveau 1, tu sais :
+
+- instrumenter une API pour savoir où passe le temps ;
+- réduire un coût d'autorisation mesuré, sans casser la sécurité ;
+- placer un load balancer et rendre le service sans état ;
+- ajouter un cache, des réplicas, du stockage objet, une file durable ;
+- partitionner, puis sharder quand la mesure le justifie ;
+- découper en services seulement quand le monolithe modulaire ne suffit plus ;
+- déployer sur Kubernetes et simuler un multi-région ;
+- stabiliser le système avec des SLO et un game day.
+
+## Les onze étapes (0 à 10)
+
+Le programme complet décrit chaque étape dans sa section 3 :
+[programme/PROGRAMME.md](../programme/PROGRAMME.md).
+
+| Étape | Sujet | État |
+|---:|---|---|
+| 0 | Une seule machine | documenté dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md) |
+| 1 | Load balancer et service sans état | à venir |
+| 2 | Cache | à venir |
+| 3 | Réplicas de lecture | à venir |
+| 4 | Stockage objet et CDN | à venir |
+| 5 | Files, outbox et DLQ | à venir |
+| 6 | Partitionnement puis sharding | à venir |
+| 7 | Microservices | à venir |
+| 8 | Kubernetes | à venir |
+| 9 | Multi-région simulée | à venir |
+| 10 | Stabilisation | à venir |
+
+## Porte de sortie
+
+Le niveau 1 est franchi quand :
+
+- chaque brique est justifiée par une mesure avant/après ;
+- le code compile et les tests passent ;
+- les SLO sont définis et tenus sur un scénario reproductible ;
+- une game day a vérifié les pannes principales ;
+- les documents sont assez clairs pour être rejoués sans explication orale.
+
+## Où est le code
+
+Le code du fil rouge est dans [atlas-core/](../atlas-core/README.md). Les
+chapitres du niveau 0 restent la référence pour les fondations ; le niveau 1
+documente ce qui change à partir de l'étape 0.
+
+## Ce que ce niveau n'est pas
+
+Ce n'est pas un catalogue de technologies à installer. Aucune brique n'entre
+sans une mesure qui montre le goulot qu'elle règle. Un niveau « en préparation »
+ne promet pas de date de publication.

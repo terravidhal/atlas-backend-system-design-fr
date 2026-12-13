@@ -24,7 +24,7 @@ Le niveau 0 est franchi quand tu peux montrer :
 
 | Bloc | Chemin | Volume `.md` | Rôle |
 |---|---|---:|---|
-| Fil rouge | [fil-rouge/](fil-rouge/) | 10 499 mots | six chapitres qui construisent `atlas-core` |
+| Fil rouge | [fil-rouge/](fil-rouge) | 10 499 mots | six chapitres qui construisent `atlas-core` |
 | Cours NestJS | [nestjs/](nestjs/README.md) | 274 307 mots | cours progressif A01 à C02 |
 | Conception | [conception/](conception/README.md) | 81 271 mots | dix fiches et dix modèles |
 | Exercices | [exercices/](exercices/README.md) | 47 281 mots | dix exercices de conception |
@@ -86,8 +86,9 @@ les chapitres donnent les commandes pour refaire chaque campagne.
 La première publication du N0 ne contenait pas la mesure conteneurisée ; elle a
 été refaite ensuite, pendant l'étape 0 du niveau 1, avec les limites réelles. Les
 résultats à 150, 300 et 500 utilisateurs virtuels appartiennent au niveau 1 et
-sont racontés dans `niveau-1/00-etape-0-une-seule-machine.md`. Le chapitre 06
-garde un résumé et renvoie à cet extrait.
+sont racontés dans
+[`niveau-1/00-etape-0-une-seule-machine.md`](../niveau-1/00-etape-0-une-seule-machine.md).
+Le chapitre 06 garde un résumé et renvoie à cet extrait.
 
 ## Comment lire ce niveau
 

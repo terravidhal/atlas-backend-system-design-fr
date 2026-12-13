@@ -1928,7 +1928,7 @@ atlas-<projet>/
     adr/
     patterns.md
     securite.md
-    runbook.md
+    procedure-exploitation.md
     observabilite.md
   openapi/
     openapi.yaml
