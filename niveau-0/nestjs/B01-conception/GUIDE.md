@@ -198,7 +198,7 @@ module n'est pas branché. C'est normal.
 **Commit.**
 
 ```bash
-git add B01-conception/package.json B01-conception/package-lock.json B01-conception/tsconfig.json B01-conception/tsconfig.build.json B01-conception/nest-cli.json B01-conception/vitest.config.ts B01-conception/vitest.config.e2e.ts B01-conception/.oxlintrc.json B01-conception/.prettierrc B01-conception/.gitignore B01-conception/.editorconfig B01-conception/.gitattributes B01-conception/.node-version B01-conception/LICENSE B01-conception/.github
+git add B01-conception/package.json B01-conception/package-lock.json B01-conception/tsconfig.json B01-conception/tsconfig.build.json B01-conception/nest-cli.json B01-conception/vitest.config.ts B01-conception/vitest.config.e2e.ts B01-conception/.oxlintrc.json B01-conception/.prettierrc B01-conception/.gitignore B01-conception/.editorconfig B01-conception/.gitattributes B01-conception/.node-version B01-conception/LICENSE B01-conception/ci-locale.yml
 git commit -m "chore(b1): initialize chapter project"
 ```
 

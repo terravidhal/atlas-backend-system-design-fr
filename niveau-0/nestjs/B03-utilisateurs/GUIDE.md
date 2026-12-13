@@ -183,7 +183,7 @@ installé ; lance `npm rebuild argon2`, puis recommence.
 **Commit.**
 
 ```bash
-git add B03-utilisateurs/package.json B03-utilisateurs/package-lock.json B03-utilisateurs/tsconfig.json B03-utilisateurs/tsconfig.build.json B03-utilisateurs/nest-cli.json B03-utilisateurs/vitest.config.ts B03-utilisateurs/.oxlintrc.json B03-utilisateurs/.prettierrc B03-utilisateurs/.gitignore B03-utilisateurs/.editorconfig B03-utilisateurs/.gitattributes B03-utilisateurs/.node-version B03-utilisateurs/LICENSE B03-utilisateurs/.github B03-utilisateurs/src/config/database.config.ts B03-utilisateurs/src/config/data-source.ts B03-utilisateurs/src/base-de-donnees B03-utilisateurs/src/catalogue B03-utilisateurs/src/sante B03-utilisateurs/scripts B03-utilisateurs/docker-compose.yml B03-utilisateurs/.env.example
+git add B03-utilisateurs/package.json B03-utilisateurs/package-lock.json B03-utilisateurs/tsconfig.json B03-utilisateurs/tsconfig.build.json B03-utilisateurs/nest-cli.json B03-utilisateurs/vitest.config.ts B03-utilisateurs/.oxlintrc.json B03-utilisateurs/.prettierrc B03-utilisateurs/.gitignore B03-utilisateurs/.editorconfig B03-utilisateurs/.gitattributes B03-utilisateurs/.node-version B03-utilisateurs/LICENSE B03-utilisateurs/ci-locale.yml B03-utilisateurs/src/config/database.config.ts B03-utilisateurs/src/config/data-source.ts B03-utilisateurs/src/base-de-donnees B03-utilisateurs/src/catalogue B03-utilisateurs/src/sante B03-utilisateurs/scripts B03-utilisateurs/docker-compose.yml B03-utilisateurs/.env.example
 git commit -m "chore(b3): initialize chapter from b2"
 ```
 

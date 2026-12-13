@@ -123,7 +123,11 @@ Le contrat d'API vit dans `openapi.yaml`. Les décisions vivent dans `docs/adr/`
 
 ---
 
-## 6. Les 10 étapes en un tableau
+## 6. Les 10 étapes de conception en un tableau
+
+Ces dix étapes sont celles de la **méthode de conception**. Le fil rouge du
+niveau 1 a, lui, **onze étapes d'architecture (0 à 10)**. Ne confonds pas les
+deux familles.
 
 | # | Étape | Question principale | Livrable | Critère de sortie |
 |---|---|---|---|---|

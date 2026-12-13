@@ -175,7 +175,7 @@ commit les deux fichiers.
 **Commit.**
 
 ```bash
-git add B02-base-de-donnees-orm/package.json B02-base-de-donnees-orm/package-lock.json B02-base-de-donnees-orm/tsconfig.json B02-base-de-donnees-orm/tsconfig.build.json B02-base-de-donnees-orm/nest-cli.json B02-base-de-donnees-orm/vitest.config.ts B02-base-de-donnees-orm/vitest.config.e2e.ts B02-base-de-donnees-orm/.oxlintrc.json B02-base-de-donnees-orm/.prettierrc B02-base-de-donnees-orm/.gitignore B02-base-de-donnees-orm/.editorconfig B02-base-de-donnees-orm/.gitattributes B02-base-de-donnees-orm/.node-version B02-base-de-donnees-orm/LICENSE B02-base-de-donnees-orm/.github
+git add B02-base-de-donnees-orm/package.json B02-base-de-donnees-orm/package-lock.json B02-base-de-donnees-orm/tsconfig.json B02-base-de-donnees-orm/tsconfig.build.json B02-base-de-donnees-orm/nest-cli.json B02-base-de-donnees-orm/vitest.config.ts B02-base-de-donnees-orm/vitest.config.e2e.ts B02-base-de-donnees-orm/.oxlintrc.json B02-base-de-donnees-orm/.prettierrc B02-base-de-donnees-orm/.gitignore B02-base-de-donnees-orm/.editorconfig B02-base-de-donnees-orm/.gitattributes B02-base-de-donnees-orm/.node-version B02-base-de-donnees-orm/LICENSE B02-base-de-donnees-orm/ci-locale.yml
 git commit -m "chore(b2): initialize chapter project"
 ```
 
