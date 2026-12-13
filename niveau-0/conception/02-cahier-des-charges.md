@@ -3,7 +3,7 @@
 > **Durée** : 3 h · **Prérequis** : 01 (étude préalable) · **Livrable** : un cahier des
 > charges rempli, copié depuis `modeles/02-cahier-des-charges.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -194,7 +194,7 @@ caractéristiques. Pour ce cours, on retient cinq familles utiles :
 
 **Piège.** Ne remplis pas `[valeur]` avec un chiffre inventé. La cible se fixe avec toi,
 à partir du besoin et de la première mesure. Écris « à définir » tant que la mesure n'a pas
-été faite. Une cible proposée doit être marquée « proposé, à valider par toi ».
+été faite. Une cible proposée doit être marquée « proposé, à valider par le décideur ».
 
 ---
 
@@ -237,7 +237,7 @@ Les deux se complètent, mais ne se mélangent pas.
 - Ce ne sont pas des chiffres inventés. Une exigence de performance appartient aux
   exigences non fonctionnelles, avec une cible et une mesure.
 
-**Ces exigences techniques sont proposées, à valider par toi.** Le contrat d'API
+**Ces exigences techniques sont proposées, à valider par le décideur.** Le contrat d'API
 détaillé est écrit à l'étape 3 de `METHODE.md`.
 
 ---
@@ -400,7 +400,7 @@ la story n'est pas prête.
 
 **Piège.** Tout mettre en « Must » revient à ne pas prioriser. Une version qui contient
 tout est souvent une version qui ne sort jamais. La priorisation est une proposition, à
-valider par toi.
+valider par le décideur.
 
 ---
 
@@ -488,7 +488,7 @@ Reprends l'étude préalable de l'exercice 01 (le club de lecture qui prête des
 - [ ] Aucun chiffre inventé : les cibles non mesurées restent `[à définir]`.
 - [ ] Chaque exigence a un identifiant stable.
 - [ ] Chaque story est testable.
-- [ ] Les décisions de priorité sont marquées « proposé, à valider par toi ».
+- [ ] Les décisions de priorité sont marquées « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -569,7 +569,7 @@ identifiant, chaque story a un test, et chaque règle a une protection prévue.
 - [ ] Chaque story a au moins un critère d'acceptation observable.
 - [ ] La priorisation MoSCoW est remplie et justifiée.
 - [ ] La matrice de traçabilité relie besoin, exigence, story, critère et test.
-- [ ] Les décisions sont marquées « proposé, à valider par toi ».
+- [ ] Les décisions sont marquées « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

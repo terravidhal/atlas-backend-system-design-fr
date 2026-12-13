@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [02, 07]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -13,7 +13,7 @@
 - Supprime les crochets `[...]`.
 - Aucun nom de ville ni de pays dans les exemples.
 - Les estimations sont des fourchettes, pas des promesses.
-- Les choix sont marqués « proposé, à valider par toi ».
+- Les choix sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -338,5 +338,5 @@ vérifié. Voir `SOURCES.md`.
 - [ ] Les rituels produisent une décision ou un artefact.
 - [ ] Les indicateurs ont un usage défini.
 - [ ] Les actions de rétrospective ont un responsable et une échéance.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.

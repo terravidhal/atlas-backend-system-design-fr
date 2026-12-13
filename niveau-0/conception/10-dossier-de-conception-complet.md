@@ -4,7 +4,7 @@
 > de conception complet, copié depuis
 > `modeles/10-dossier-de-conception-complet.md`, puis rempli.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 >
 > **But de ce module** : assembler tout ce que tu as appris dans 01 à 09 en
 > **un seul dossier cohérent**, du besoin jusqu'au plan de tests et
@@ -241,7 +241,7 @@ Pour chaque ligne, on doit pouvoir remplir :
 ## 6. Exemple rempli de bout en bout — « Prêt de matériel entre voisins »
 
 Cette section est le **dossier complet**. Elle sert de modèle pour B01. Toutes
-les décisions sont **proposées, à valider par toi**. Les chiffres de charge
+les décisions sont **proposées, à valider par le décideur**. Les chiffres de charge
 sont des **hypothèses** et seront remplacés par des mesures.
 
 ### 6.0 Fiche projet
@@ -287,7 +287,7 @@ sont des **hypothèses** et seront remplacés par des mesures.
 **Alternative écartée** : la plateforme existante ne couvre pas les règles
 locales de prêt et sort les données du groupe. **Ne rien faire** est gratuit
 mais conserve le problème. **Construire** n'est retenu que si le POC prouve
-l'usage. *Proposé, à valider par toi.*
+l'usage. *Proposé, à valider par le décideur.*
 
 ### 6.2 Cahier des charges (02)
 
@@ -343,7 +343,7 @@ l'usage. *Proposé, à valider par toi.*
 | NF-08 | coût | `[à chiffrer]` | facture mensuelle | Could |
 
 **Aucune cible numérique n'est inventée.** Les valeurs seront fixées après la
-première mesure (baseline) et validées par toi.
+première mesure (baseline) et validées par le décideur.
 
 #### Exigences techniques et contraintes
 
@@ -411,7 +411,7 @@ Feature: Demande de prêt
 | Could | recherche avancée, photos multiples, export |
 | Won't cette fois | paiement, assurance, livraison, messagerie temps réel |
 
-**La priorisation est une proposition, à valider par toi.**
+**La priorisation est une proposition, à valider par le décideur.**
 
 #### Hypothèses et questions ouvertes
 
@@ -526,13 +526,13 @@ On les protège par un contrôle applicatif et un test.
 Le modèle est en 3NF : le nom du matériel et l'email du membre ne sont pas
 répétés dans `emprunt`. On garde des clés de substitution `id`, avec des
 contraintes d'unicité sur les données naturelles (`email`). *Proposé, à valider
-par toi.*
+par le décideur.*
 
 #### MPD PostgreSQL (extrait)
 
 Le MPD simplifié de 03 ne connaissait que trois statuts. Le dossier complet
 ajoute le cycle « en attente → accepté/refusé ». C'est une évolution proposée,
-à valider par toi. Une demande en attente **bloque les dates** ; elle doit
+à valider par le décideur. Une demande en attente **bloque les dates** ; elle doit
 donc expirer au bout d'un délai à décider (Q-05), sinon elle gêne les autres
 voisins.
 
@@ -595,7 +595,7 @@ L'extrait se concentre sur les tables qui portent les règles de prêt.
 Une demande en attente compte comme active : elle réserve les dates le temps
 que le prêteur réponde. Elle est plus juste pour un calendrier de prêt que le
 simple index partiel de 03. Elle nécessite l'extension `btree_gist`. *Proposé,
-à valider par toi.* Voir la documentation PostgreSQL sur les contraintes et
+à valider par le décideur.* Voir la documentation PostgreSQL sur les contraintes et
 les contraintes d'exclusion.
 
 #### Ce que la base protège (et ce qu'elle ne protège pas)
@@ -866,7 +866,7 @@ flowchart LR
 ```
 
 **Règle.** Un contexte ne lit pas les tables d'un autre contexte. Il appelle
-son interface ou réagit à un événement. *Proposé, à valider par toi.*
+son interface ou réagit à un événement. *Proposé, à valider par le décideur.*
 
 ### 6.6 Choix de la base (06)
 
@@ -883,11 +883,11 @@ son interface ou réagit à un événement. *Proposé, à valider par toi.*
 
 | Donnée | Famille | Justification | Statut |
 |---|---|---|---|
-| Membre, Matériel, Emprunt | relationnelle (PostgreSQL) | contraintes fortes, transactions, jointures | proposé, à valider par toi |
-| Photos | stockage objet | fichiers, pas de requête relationnelle | proposé, à valider par toi |
-| Sessions / cache | clé-valeur (Redis) plus tard | seulement après mesure | proposé, à valider par toi |
-| Audit | relationnelle d'abord | volume faible au début | proposé, à valider par toi |
-| Recherche sémantique | aucune au démarrage | le besoin n'est pas prouvé | proposé, à valider par toi |
+| Membre, Matériel, Emprunt | relationnelle (PostgreSQL) | contraintes fortes, transactions, jointures | proposé, à valider par le décideur |
+| Photos | stockage objet | fichiers, pas de requête relationnelle | proposé, à valider par le décideur |
+| Sessions / cache | clé-valeur (Redis) plus tard | seulement après mesure | proposé, à valider par le décideur |
+| Audit | relationnelle d'abord | volume faible au début | proposé, à valider par le décideur |
+| Recherche sémantique | aucune au démarrage | le besoin n'est pas prouvé | proposé, à valider par le décideur |
 
 **Ce qu'on refuse au démarrage** : base document (données reliées et
 transactionnelles), base graphe (pas de parcours profond), base colonnes (volume
@@ -936,7 +936,7 @@ après mesure.
 - en-têtes de sécurité et TLS ;
 - secrets hors du dépôt, dans des variables d'environnement ou un coffre.
 
-*Proposé, à valider par toi.*
+*Proposé, à valider par le décideur.*
 
 #### Correspondance OWASP
 
@@ -979,7 +979,7 @@ après mesure.
 
 **Règles.** Minimiser, limiter la durée, permettre l'export et la suppression,
 ne pas logger de donnée sensible. Les durées exactes seront décidées avec le
-porteur du projet et le conseil compétent. *Proposé, à valider par toi.*
+porteur du projet et le conseil compétent. *Proposé, à valider par le décideur.*
 
 ### 6.8 Architecture et hébergement (08)
 
@@ -1038,7 +1038,7 @@ année. On ajoute le coût humain d'exploitation.
 ```markdown
 # ADR-0001 — Monolithe modulaire sur une machine, sauvegarde externe
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 
 ## Contexte
@@ -1062,7 +1062,7 @@ photos en stockage objet, sauvegarde quotidienne hors machine.
 ```markdown
 # ADR-0002 — PostgreSQL pour les données métier
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 
 ## Contexte
@@ -1087,7 +1087,7 @@ chevauchement des emprunts.
 ```markdown
 # ADR-0003 — Session serveur et cookie sûr
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 
 ## Contexte
@@ -1112,7 +1112,7 @@ Session côté serveur, identifiant aléatoire, cookie `HttpOnly`, `Secure`,
 ```markdown
 # ADR-0004 — Photos dans un stockage objet
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 
 ## Contexte
@@ -1138,10 +1138,10 @@ validés, suppression à la suppression de l'annonce.
 
 | ADR | Décision | Statut |
 |---|---|---|
-| ADR-0001 | monolithe modulaire sur une machine, sauvegarde externe | proposé, à valider par toi |
-| ADR-0002 | PostgreSQL pour les données métier | proposé, à valider par toi |
-| ADR-0003 | session serveur et cookie sûr | proposé, à valider par toi |
-| ADR-0004 | photos dans un stockage objet | proposé, à valider par toi |
+| ADR-0001 | monolithe modulaire sur une machine, sauvegarde externe | proposé, à valider par le décideur |
+| ADR-0002 | PostgreSQL pour les données métier | proposé, à valider par le décideur |
+| ADR-0003 | session serveur et cookie sûr | proposé, à valider par le décideur |
+| ADR-0004 | photos dans un stockage objet | proposé, à valider par le décideur |
 
 **Règle.** Un ADR remplacé n'est jamais supprimé : on écrit un nouvel ADR qui
 référence l'ancien.
@@ -1644,7 +1644,7 @@ nouvel ADR qui explique pourquoi. Il ne modifie pas silencieusement le dossier.
 | Le dossier est une liste de documents sans lien | pas d'identifiants communs | utiliser `F`, `RG`, `US`, `AC` partout |
 | Deux documents se contredisent | pas de contrôle de cohérence | passer la matrice de traçabilité |
 | Des chiffres apparaissent sans source | on a voulu rassurer | marquer « hypothèse » ou « à mesurer » |
-| Une décision est présentée comme acquise | on a oublié le statut | écrire « proposé, à valider par toi » |
+| Une décision est présentée comme acquise | on a oublié le statut | écrire « proposé, à valider par le décideur » |
 | Le modèle de données ignore une règle | on a codé la règle seulement dans la tête | ajouter une contrainte ou un test |
 | L'API n'a pas de cas d'erreur | on a décrit le chemin heureux | ajouter `400`, `401`, `403`, `404`, `409` |
 | La sécurité arrive à la fin | on l'a traitée comme une annexe | appliquer STRIDE et ASVS dès 07 |
@@ -1682,7 +1682,7 @@ produis un dossier complet qui reste cohérent :
 
 - [ ] Aucun nom de ville ni de pays.
 - [ ] Aucun chiffre inventé : « hypothèse » ou « à mesurer ».
-- [ ] Chaque décision est « proposée, à valider par toi ».
+- [ ] Chaque décision est « proposée, à valider par le décideur ».
 - [ ] Chaque règle a une protection (contrainte ou test).
 - [ ] Chaque route a un cas heureux et un cas d'erreur.
 - [ ] Chaque besoin a une story et un test.

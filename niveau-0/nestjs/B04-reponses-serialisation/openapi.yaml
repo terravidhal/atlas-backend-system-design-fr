@@ -14,7 +14,7 @@ info:
     Le chapitre B04 ajoute GET /utilisateurs/{id}, l'enveloppe de réponse,
     la pagination par page et taille, et le format d'erreur RFC 9457 unique.
     Les autres routes seront ajoutées au fil des chapitres B05 à B10.
-    Toutes les décisions de ce contrat sont proposées, à valider par toi.
+    Toutes les décisions de ce contrat sont proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

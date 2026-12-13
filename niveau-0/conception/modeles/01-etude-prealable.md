@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -12,7 +12,7 @@
 - Remplis chaque section. Supprime les crochets `[...]` et les lignes d'aide.
 - Si une information manque, écris « à vérifier » ou « hypothèse ». N'invente rien.
 - Ne mets aucun nom de ville ni de pays dans les exemples.
-- Ne présente jamais une décision comme déjà prise : écris « proposé, à valider par toi ».
+- Ne présente jamais une décision comme déjà prise : écris « proposé, à valider par le décideur ».
 
 ---
 
@@ -149,7 +149,7 @@
 | Justification | [trois à cinq phrases, liées aux sections précédentes] |
 | Conditions | [ce qui doit être vrai pour continuer] |
 | Prochaine étape | [cahier des charges / arrêt / POC] |
-| Statut | proposé, à valider par toi |
+| Statut | proposé, à valider par le décideur |
 
 ### Ce qui pourrait faire changer la recommandation
 
@@ -181,6 +181,6 @@ Rappel : les sources doivent être officielles ou reconnues, avec un lien vérif
 - [ ] Chaque « oui » a une preuve ou est marqué « hypothèse ».
 - [ ] Le registre contient au moins trois risques avec un traitement.
 - [ ] La recommandation est GO, NO GO ou POC, avec des conditions.
-- [ ] La mention « proposé, à valider par toi » est présente.
+- [ ] La mention « proposé, à valider par le décideur » est présente.
 - [ ] Aucun chiffre n'est présenté comme un fait sans source ou mesure.
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.

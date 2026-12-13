@@ -3,7 +3,7 @@
 > **Durée** : 2 h 30 · **Prérequis** : avoir lu `README.md` · **Livrable** : une étude
 > préalable remplie, copiée depuis `modeles/01-etude-prealable.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -338,7 +338,7 @@ des risques se relit à chaque étape du projet.
 ### But
 
 Écrire une recommandation claire : **GO**, **NO GO** ou **POC**. Une recommandation
-n'est pas une décision déjà prise : c'est une proposition, à valider par toi.
+n'est pas une décision déjà prise : c'est une proposition, à valider par le décideur.
 
 ### Fiche de décision
 
@@ -350,7 +350,7 @@ n'est pas une décision déjà prise : c'est une proposition, à valider par toi
 | Justification | trois à cinq phrases, liées aux étapes précédentes |
 | Conditions | ce qui doit être vrai pour continuer |
 | Prochaine étape | rédiger le cahier des charges, ou arrêter, ou faire un POC |
-| Statut | proposé, à valider par toi |
+| Statut | proposé, à valider par le décideur |
 
 ### Exemple de recommandation
 
@@ -359,7 +359,7 @@ n'est pas une décision déjà prise : c'est une proposition, à valider par toi
 > valeur. Avant d'ouvrir le service, il faut nommer un modérateur, écrire la politique de
 > données personnelles et vérifier la responsabilité en cas de matériel abîmé.
 >
-> *Proposition, à valider par toi.*
+> *Proposition, à valider par le décideur.*
 
 ### Pourquoi un POC plutôt qu'un GO complet ?
 
@@ -405,7 +405,7 @@ flowchart LR
 | Les risques sont imprécis | « ça peut échouer » n'est pas un risque | décrire cause, effet, probabilité, impact, traitement |
 | La recommandation est « GO » sans condition | on veut éviter la discussion | écrire les conditions et ce qui ferait changer d'avis |
 | Un chiffre apparaît sans source | on a voulu rassurer | remplacer par « à mesurer » ou citer la source |
-| Le document prend parti sans le dire | on a oublié le statut | écrire « proposé, à valider par toi » |
+| Le document prend parti sans le dire | on a oublié le statut | écrire « proposé, à valider par le décideur » |
 
 ---
 
@@ -429,7 +429,7 @@ des livres**. Remplis une étude préalable d'une page avec les sept étapes :
 - [ ] Aucun nom de ville ni de pays.
 - [ ] Aucun chiffre inventé : utilise « à mesurer » ou « hypothèse ».
 - [ ] Au moins une source citée dans `SOURCES.md`.
-- [ ] La recommandation est marquée « proposé, à valider par toi ».
+- [ ] La recommandation est marquée « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -489,7 +489,7 @@ demande-toi quel problème l'application résoudrait.
 POC limité au catalogue et aux prêts, puis GO conditionnel après vérification du droit
 et de la modération.
 
-*Proposition, à valider par toi.*
+*Proposition, à valider par le décideur.*
 ```
 
 ### Ce que l'exercice apprend
@@ -510,7 +510,7 @@ pourrait la faire changer.
 - [ ] Chaque « oui » de faisabilité a une preuve ou est marqué « hypothèse ».
 - [ ] Le registre des risques contient au moins trois risques avec un traitement.
 - [ ] La recommandation est GO, NO GO ou POC, avec des conditions.
-- [ ] La recommandation porte la mention « proposé, à valider par toi ».
+- [ ] La recommandation porte la mention « proposé, à valider par le décideur ».
 - [ ] Aucun chiffre n'est présenté comme un fait sans source ou mesure.
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.

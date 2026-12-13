@@ -4,7 +4,7 @@
 > menaces et une liste d'exigences de sécurité, copiés depuis
 > `modeles/07-securite-des-la-conception.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -214,7 +214,7 @@ questions à appliquer aux **composants** et aux **flux** qui comptent.
 - sessions qui expirent, rotation après connexion, cookie `HttpOnly`, `Secure`,
   `SameSite`.
 
-**Statut.** Ces réponses sont **proposées, à valider par toi**. Elles seront
+**Statut.** Ces réponses sont **proposées, à valider par le décideur**. Elles seront
 précisées dans le projet B.
 
 ---
@@ -605,7 +605,7 @@ menaces proportionné :
 - [ ] Aucun nom de ville ni de pays.
 - [ ] Aucune menace inventée sans lien avec un actif ou un flux.
 - [ ] Chaque réponse a une preuve de vérification.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Le modèle tient en deux pages maximum pour un petit projet.
 
 ### Indice
@@ -694,7 +694,7 @@ La sécurité se prouve par des tests et des revues, pas par des intentions.
 - [ ] L'authentification et l'autorisation sont testées, y compris en négatif.
 - [ ] Les erreurs ne révèlent pas de détail interne.
 - [ ] Les dépendances sont analysées.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [étude préalable]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
   `AC-xx`.
 - Si une cible n'est pas encore mesurée, écris `[à définir]`. N'invente pas de chiffre.
 - Aucun nom de ville ni de pays dans les exemples.
-- Ne présente jamais une décision comme déjà prise : écris « proposé, à valider par toi ».
+- Ne présente jamais une décision comme déjà prise : écris « proposé, à valider par le décideur ».
 
 ---
 
@@ -156,7 +156,7 @@ Feature: [nom de la fonctionnalité]
 | Could | [ ] | [ ] |
 | Won't this time | [ ] | [ ] |
 
-**La priorisation est une proposition, à valider par toi.**
+**La priorisation est une proposition, à valider par le décideur.**
 
 ---
 
@@ -217,5 +217,5 @@ Rappel : les sources doivent être officielles ou reconnues, avec un lien vérif
 - [ ] Chaque story a au moins un critère d'acceptation observable.
 - [ ] La priorisation MoSCoW est remplie et justifiée.
 - [ ] La matrice de traçabilité est complète.
-- [ ] Les décisions sont marquées « proposé, à valider par toi ».
+- [ ] Les décisions sont marquées « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.

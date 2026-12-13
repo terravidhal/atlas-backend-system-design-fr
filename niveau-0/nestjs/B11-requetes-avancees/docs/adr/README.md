@@ -8,11 +8,11 @@
 | ADR | Décision | Statut |
 |---|---|---|
 | [ADR-0001](0001-orm.md) | TypeORM pour le projet B | accepté (validé pour ce parcours) |
-| [ADR-0002](0002-sessions-serveur.md) | Session serveur plutôt que JWT pour B05 | proposé, à valider par toi |
-| [ADR-0003](0003-configuration.md) | Configuration par environnement et validation au démarrage pour B08 | proposé, à valider par toi |
-| [ADR-0004](0004-relations.md) | Relations explicites, sans `eager`, pour B09 | proposé, à valider par toi |
-| [ADR-0005](0005-droits.md) | Deux rôles et propriété vérifiée dans le service pour B10 | proposé, à valider par toi |
-| [ADR-0006](0006-requetes-et-index.md) | QueryBuilder, index mesurés et statistiques SQL pour B11 | proposé, à valider par toi |
+| [ADR-0002](0002-sessions-serveur.md) | Session serveur plutôt que JWT pour B05 | proposé, à valider par le décideur |
+| [ADR-0003](0003-configuration.md) | Configuration par environnement et validation au démarrage pour B08 | proposé, à valider par le décideur |
+| [ADR-0004](0004-relations.md) | Relations explicites, sans `eager`, pour B09 | proposé, à valider par le décideur |
+| [ADR-0005](0005-droits.md) | Deux rôles et propriété vérifiée dans le service pour B10 | proposé, à valider par le décideur |
+| [ADR-0006](0006-requetes-et-index.md) | QueryBuilder, index mesurés et statistiques SQL pour B11 | proposé, à valider par le décideur |
 
 B05 réutilise ADR-0001 : il ajoute deux tables, deux dépôts et une garde sans
 changer l'ORM ni la façon de migrer. ADR-0002 explique le choix de la session

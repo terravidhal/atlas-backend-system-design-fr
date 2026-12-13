@@ -1,6 +1,6 @@
 # Choix techniques — Prêt de matériel entre voisins
 
-> **Statut** : propositions, à valider par toi.
+> **Statut** : propositions, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Règle** : un choix technique se justifie par une contrainte du projet, pas
 > par la mode. Chaque refus a une condition de réévaluation.
@@ -9,20 +9,20 @@
 
 | Sujet | Choix proposé | Raison | Statut |
 |---|---|---|---|
-| Runtime | Node.js 26 LTS (fenêtre 22.22.3+, 24.15+) | LTS, compatible NestJS 12 | proposé, à valider par toi |
-| Framework | NestJS 12 | modules, injection de dépendances, documentation officielle | proposé, à valider par toi |
-| Style d'API | REST + OpenAPI 3.1 | contrat lisible, testable, outillage courant | proposé, à valider par toi |
-| Erreurs | RFC 9457 (`application/problem+json`) | format stable entre toutes les routes | proposé, à valider par toi |
-| Base | PostgreSQL 18.7 | contraintes fortes, transactions, jointures | proposé, à valider par toi |
+| Runtime | Node.js 26 LTS (fenêtre 22.22.3+, 24.15+) | LTS, compatible NestJS 12 | proposé, à valider par le décideur |
+| Framework | NestJS 12 | modules, injection de dépendances, documentation officielle | proposé, à valider par le décideur |
+| Style d'API | REST + OpenAPI 3.1 | contrat lisible, testable, outillage courant | proposé, à valider par le décideur |
+| Erreurs | RFC 9457 (`application/problem+json`) | format stable entre toutes les routes | proposé, à valider par le décideur |
+| Base | PostgreSQL 18.7 | contraintes fortes, transactions, jointures | proposé, à valider par le décideur |
 | ORM | TypeORM 1.1.4 + `@nestjs/typeorm` 12.0.3 | intégration Nest officielle, migrations explicites | accepté (validé pour ce parcours, ADR-0001) |
-| Migrations | CLI TypeORM, `synchronize: false` | schéma versionné et reproductible | proposé, à valider par toi |
-| Authentification | session côté serveur + cookie `HttpOnly`, `Secure`, `SameSite` | révocation simple, pas de jeton lisible côté client | proposé, à valider par toi |
-| Mots de passe | Argon2id | recommandation OWASP et NIST | proposé, à valider par toi |
-| PostgreSQL local | Docker Compose si Docker est accessible, sinon `embedded-postgres` | même version en local et en CI, ou zéro dépendance système | proposé, à valider par toi |
-| Architecture | monolithe modulaire sur une machine | petite équipe, transactions locales, coût faible | proposé, à valider par toi (ADR-0002) |
-| Hébergement | une machine + sauvegarde externe | budget limité, charge inconnue | proposé, à valider par toi |
-| Observabilité | logs JSON, métriques et traces plus tard | mesurer avant d'ajouter des briques | proposé, à valider par toi |
-| Tests | Vitest + supertest, PostgreSQL réel en intégration | prouver le contrat et les contraintes | proposé, à valider par toi |
+| Migrations | CLI TypeORM, `synchronize: false` | schéma versionné et reproductible | proposé, à valider par le décideur |
+| Authentification | session côté serveur + cookie `HttpOnly`, `Secure`, `SameSite` | révocation simple, pas de jeton lisible côté client | proposé, à valider par le décideur |
+| Mots de passe | Argon2id | recommandation OWASP et NIST | proposé, à valider par le décideur |
+| PostgreSQL local | Docker Compose si Docker est accessible, sinon `embedded-postgres` | même version en local et en CI, ou zéro dépendance système | proposé, à valider par le décideur |
+| Architecture | monolithe modulaire sur une machine | petite équipe, transactions locales, coût faible | proposé, à valider par le décideur (ADR-0002) |
+| Hébergement | une machine + sauvegarde externe | budget limité, charge inconnue | proposé, à valider par le décideur |
+| Observabilité | logs JSON, métriques et traces plus tard | mesurer avant d'ajouter des briques | proposé, à valider par le décideur |
+| Tests | Vitest + supertest, PostgreSQL réel en intégration | prouver le contrat et les contraintes | proposé, à valider par le décideur |
 
 ## 2. Architecture proposée
 
@@ -86,7 +86,7 @@ chapitre B03.
 
 ## 6. Sécurité dès la conception
 
-La cible proposée est **ASVS niveau 2**, à valider par toi. Les points déjà
+La cible proposée est **ASVS niveau 2**, à valider par le décideur. Les points déjà
 prévus :
 
 - mots de passe hachés avec Argon2id, jamais stockés en clair ;

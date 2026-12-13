@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [02 et 03]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
 - Un diagramme = une question = un public. Écris la question sous chaque titre.
 - Supprime les crochets `[...]` et les lignes d'aide.
 - Aucun nom de ville ni de pays dans les exemples.
-- Les choix d'architecture sont marqués « proposé, à valider par toi ».
+- Les choix d'architecture sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -346,7 +346,7 @@ C4Component
 
 | ID | Décision ou question | Alternatives | Statut |
 |---|---|---|---|
-| D-01 | [décision] | [alternatives] | proposé, à valider par toi |
+| D-01 | [décision] | [alternatives] | proposé, à valider par le décideur |
 | Q-01 | [question] | [ ] | ouverte |
 
 ---
@@ -376,5 +376,5 @@ vérifié. Voir `SOURCES.md`.
 - [ ] Les niveaux C4 ne sont pas mélangés.
 - [ ] Chaque diagramme est tracé vers une exigence ou un test.
 - [ ] Les diagrammes sont versionnés avec le projet.
-- [ ] Les choix d'architecture sont marqués « proposé, à valider par toi ».
+- [ ] Les choix d'architecture sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.

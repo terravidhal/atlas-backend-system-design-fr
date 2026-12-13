@@ -175,7 +175,7 @@ remplace la contrainte par `utilisateur` et `admin` ; les cinq migrations
 précédentes restent inchangées. Les tests d'intégration couvrent les refus
 `403` d'un utilisateur ordinaire, l'autorisation du propriétaire et celle d'un
 administrateur, ainsi que la liste des comptes réservée aux admins. Les
-décisions du 06/12 restent inchangées : Argon2id, session de 8 heures, cookie
+décisions de conception restent inchangées : Argon2id, session de 8 heures, cookie
 `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457, TypeORM 1.1.4,
 TypeScript 6.0.3 et `synchronize: false`.
 
@@ -192,7 +192,7 @@ n'ajoute aucune dépendance npm. La migration
 `pg_trgm`, remplace `materiel_visible_idx` par un index composite et ajoute deux
 index de recherche trigramme et un index de filtre par état. Le test
 d'intégration insère 20 000 matériels, lance `VACUUM (ANALYZE)` et vérifie les
-plans `EXPLAIN` des quatre index. Les décisions du 06/12 restent inchangées :
+plans `EXPLAIN` des quatre index. Les décisions de conception restent inchangées :
 Argon2id, session de 8 heures, cookie `HttpOnly`/`SameSite=Lax`, 5 essais par
 15 minutes, RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 
@@ -211,7 +211,7 @@ sur un PostgreSQL 18.7 jetable, et le JavaScript compilé a répondu `200` sur
 n'a pas été lancé dans cet environnement** : l'image
 `node:24.22.1-bookworm-slim` et l'image
 `postgres:18.7` sont décrites, mais `docker build` et `docker compose up`
-restent à rejouer sur une machine équipée. Les décisions du 06/12 restent
+restent à rejouer sur une machine équipée. Les décisions de conception restent
 inchangées : Argon2id, session de 8 heures, cookie `HttpOnly`/`SameSite=Lax`,
 5 essais par 15 minutes, RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et
 `synchronize: false`.
@@ -225,7 +225,7 @@ des fonctions avec 54/54, 97,50 % des lignes avec 117/120, seuils à
 compilée. C01 n'ajoute aucune dépendance npm : il réutilise NestJS 12,
 TypeScript 6.0.3, `class-validator` 0.15.1, `class-transformer` 0.5.1,
 `reflect-metadata` 0.2.2, Vitest 5.1.2 et oxlint. Il ne dépend ni de
-PostgreSQL, ni de Docker, ni d'un serveur HTTP. Les décisions du 06/12 restent
+PostgreSQL, ni de Docker, ni d'un serveur HTTP. Les décisions de conception restent
 inchangées : Argon2id, session de 8 heures, cookie `HttpOnly`/`SameSite=Lax`,
 5 essais par 15 minutes, RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et
 `synchronize: false`.
@@ -244,7 +244,7 @@ il réutilise NestJS 12, TypeORM 1.1.4, TypeScript 6.0.3, `@nestjs/config`,
 `argon2`, `class-validator` et Vitest. **Docker n'a pas été lancé dans cet
 environnement** : l'image `node:24.22.1-bookworm-slim` et l'image
 `postgres:18.7` sont décrites, mais `docker build` et `docker compose up`
-restent à rejouer sur une machine équipée. Les décisions du 06/12 restent
+restent à rejouer sur une machine équipée. Les décisions de conception restent
 inchangées : Argon2id, session de 8 heures, cookie `HttpOnly`/`SameSite=Lax`,
 5 essais par 15 minutes, RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et
 `synchronize: false`.

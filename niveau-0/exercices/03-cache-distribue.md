@@ -3,7 +3,7 @@
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
-> **Statut** : exercice et corrigé proposés, à relire par toi.
+> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
 
@@ -583,9 +583,9 @@ exactement le compromis de sécurité de cet exercice.
 Aujourd'hui, on ne l'ajoute pas : le volume est faible et la base suffit. Un
 cache se justifie par une mesure, pas par une envie.
 
-Le dépôt `certifstudio` n'utilise pas de cache distribué non plus. Il envoie des
-e-mails par lots et enregistre le statut dans la base (`lib/certs/send.ts`).
-C'est un autre sujet : une file de travail, pas un cache.
+Un service d'envoi d'e-mails par lots, décrit à titre d'exemple, n'utilise pas
+de cache distribué non plus : il enregistre le statut dans la base. C'est un
+autre sujet : une file de travail, pas un cache.
 
 ---
 

@@ -1,7 +1,7 @@
 # ADR-0007 — Déploiement : image multi-étapes, Compose et migrations au démarrage
 
 > **Date** : 6 décembre 2026.
-> **Statut** : proposé, à valider par toi.
+> **Statut** : proposé, à valider par le décideur.
 > **Contexte** : chapitre B12, à partir du code final de B11. Aucun envoi sur
 > GitHub, aucun déploiement réel dans cet environnement.
 
@@ -16,7 +16,7 @@ questions :
 3. quand appliquer les migrations ?
 4. comment savoir si une instance peut recevoir du trafic ?
 
-Les décisions du 06/12 ne changent pas : Argon2id, session serveur de 8 heures,
+Les décisions de conception ne changent pas : Argon2id, session serveur de 8 heures,
 cookie `HttpOnly`/`SameSite=Lax` (`Secure` en production), 5 essais par 15
 minutes, erreurs RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3 et
 `synchronize: false`.

@@ -27,7 +27,7 @@ vérification dans le service est consigné dans
 - les refus sortent en `application/problem+json`, avec un type dédié ;
 - les tests unitaires et d'intégration prouvent les refus, pas seulement les
   succès ;
-- les décisions du 06/12 restent inchangées.
+- les décisions de conception restent inchangées.
 
 ## Prérequis
 
@@ -351,7 +351,7 @@ Les tests de B10 couvrent :
 - `DELETE /materiels/:id` est une suppression logique (`masque_le`).
 - `GET /utilisateurs` est réservé aux admins et ne renvoie jamais le hash.
 - `UtilisateursModule` et `AuthModule` utilisent `forwardRef` pour leur cycle.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 

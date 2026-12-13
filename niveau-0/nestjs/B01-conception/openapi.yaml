@@ -10,7 +10,7 @@ info:
     Contrat d'API du projet B, écrit avant le code au chapitre B01.
     Seule la route GET /sante est implémentée dans le squelette.
     Les autres routes seront ajoutées au fil des chapitres B03 à B10.
-    Toutes les décisions de ce contrat sont proposées, à valider par toi.
+    Toutes les décisions de ce contrat sont proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

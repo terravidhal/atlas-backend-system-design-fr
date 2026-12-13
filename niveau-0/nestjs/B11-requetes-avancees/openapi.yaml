@@ -25,7 +25,7 @@ info:
     recherche `q`, le filtre `etat`, le tri `tri`, des index justifiés par
     EXPLAIN et la route `GET /statistiques/materiels`. Les autres routes seront
     ajoutées au fil des chapitres B12. Toutes les décisions de ce contrat sont
-    proposées, à valider par toi.
+    proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

@@ -1,6 +1,6 @@
 # ADR-0003 — Configuration par environnement et validation au démarrage
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : 2026-12-06
 - **Décideurs** : toi
 - **Remplacé par** : aucun
@@ -37,7 +37,7 @@ Utiliser **`@nestjs/config@12.1.1`** avec :
   `DATABASE_URL` ;
 - un fichier `.env.example` comme seul fichier d'environnement versionné.
 
-Ce choix est **proposé, à valider par toi**. Il pourra être remplacé par un
+Ce choix est **proposé, à valider par le décideur**. Il pourra être remplacé par un
 nouvel ADR si le projet change de contraintes.
 
 ## Alternatives considérées

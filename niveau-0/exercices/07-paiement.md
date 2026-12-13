@@ -3,7 +3,7 @@
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
-> **Statut** : exercice et corrigé proposés, à relire par toi.
+> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
 
@@ -695,9 +695,8 @@ Deux briques existantes sont utiles à connaître :
 - l'authentification de B05, pour protéger les routes d'administration et
   identifier l'opérateur qui rembourse :
   [`../nestjs/B05-authentification/src/auth/auth.service.ts:117`](../nestjs/B05-authentification/src/auth/auth.service.ts) ;
-- la tâche planifiée de `certifstudio`, qui montre un rappel quotidien protégé
-  par un secret :
-  `app/api/cron/rattrapage/route.ts:9` et `vercel.json:3`.
+- la tâche planifiée décrite dans l'[exercice 06](06-file-taches-planifiees.md),
+  qui montre un rappel quotidien protégé par un secret.
 
 Ces briques ne remplacent pas un système de paiement. Un webhook de ventes
 n'est pas un webhook de carte bancaire, et une tâche de rappel n'est pas un

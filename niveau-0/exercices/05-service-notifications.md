@@ -3,7 +3,7 @@
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
-> **Statut** : exercice et corrigé proposés, à relire par toi.
+> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
 
@@ -632,22 +632,23 @@ le supprime pas toujours.
 
 ## 9. Lien avec notre code
 
-Le dépôt `certifstudio` contient déjà un envoi d'e-mails par lots. Ce n'est pas
-encore une file durable, mais c'est un bon point de départ à comparer.
+Aucun code public d'Atlas n'implémente encore une file de notifications. On
+décrit donc un service d'envoi d'e-mails par lots, à titre d'exemple, pour
+comparer ce qui existe et ce qui manque.
 
-| Sujet | Fichier | Ce qu'on y trouve |
-|---|---|---|
-| Taille du lot | `lib/certs/send-limits.ts:2` | `SEND_CHUNK = 5` |
-| Envoi d'un lot | `lib/certs/send.ts:28` | `sendCertificates` |
-| Statut d'échec | `lib/certs/send.ts:40` | `emailError` enregistré |
-| Statut de succès | `lib/certs/send.ts:73` | `emailedAt` enregistré |
-| Table des certificats | `lib/db/schema.ts:82` | table `certificates` |
-| Colonne d'envoi | `lib/db/schema.ts:94` | `emailedAt` |
-| Colonne d'erreur | `lib/db/schema.ts:95` | `emailError` |
-| Action d'envoi | `app/editeur/actions.ts:68` | `sendCertificatesAction` |
-| Bouton « Renvoyer » | `app/compte/account-client.tsx:63` | renvoi manuel |
-| Envoi réel | `lib/email.ts:57` | `sendCertificateEmail` |
-| Tâche quotidienne | `app/api/cron/rattrapage/route.ts:9` | `GET` protégé par `CRON_SECRET` |
+| Sujet | Ce qu'on observe |
+|---|---|
+| Taille du lot | un lot de 5 messages |
+| Envoi d'un lot | une fonction d'envoi dédiée |
+| Statut d'échec | l'erreur est enregistrée |
+| Statut de succès | la date d'envoi est enregistrée |
+| Table des messages | les messages à envoyer sont persistés |
+| Colonne d'envoi | `emailedAt` |
+| Colonne d'erreur | `emailError` |
+| Action d'envoi | un déclenchement manuel |
+| Bouton « Renvoyer » | un renvoi manuel |
+| Envoi réel | un adaptateur d'e-mail |
+| Tâche quotidienne | un `GET` protégé par un secret |
 | Planification | `vercel.json:3` | cron quotidien à 6 h |
 
 Ce que ce code fait bien :

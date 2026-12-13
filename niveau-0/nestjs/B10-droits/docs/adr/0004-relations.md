@@ -1,6 +1,6 @@
 # ADR-0004 — Relations TypeORM explicites et catégories plusieurs-à-plusieurs
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : 2026-12-06
 - **Décideurs** : toi
 - **Remplacé par** : aucun
@@ -20,7 +20,7 @@ B09 doit :
 - ajouter un plusieurs-à-plusieurs utile au catalogue ;
 - éviter de charger les relations par surprise ;
 - montrer et corriger le problème N+1 ;
-- ne pas changer les décisions validées le 06/12 (Argon2id, session de
+- ne pas changer les décisions de conception validées (Argon2id, session de
   8 heures, cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes,
   RFC 9457, TypeORM 1.1.4, TypeScript 6.0.3, `synchronize: false`).
 
@@ -59,7 +59,7 @@ test compare un chargement naïf et le chargement corrigé :
 | 3 | 10 requêtes | 2 requêtes |
 | 6 | 19 requêtes | 2 requêtes |
 
-Ce choix est **proposé, à valider par toi**. Il pourra être remplacé par un
+Ce choix est **proposé, à valider par le décideur**. Il pourra être remplacé par un
 nouvel ADR si le projet change de contraintes.
 
 ## Alternatives considérées

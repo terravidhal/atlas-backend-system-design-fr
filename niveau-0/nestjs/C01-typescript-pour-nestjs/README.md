@@ -38,7 +38,7 @@ Ce ne sont pas des types « théoriques » : ce sont ceux du code déjà écrit.
 **Ce que l'on ne fait pas encore.** Aucun front-end, aucun serveur HTTP à
 lancer, aucune base de données. On ne traite pas les types conditionnels
 avancés, les mapped types, les template literal types ni TypeScript 7. On ne
-change aucune décision du 06/12.
+change aucune décision de conception.
 
 **Comment lire ce chapitre.** Le dossier est déjà complet et se lance seul.
 Lis l'objectif et l'arborescence, puis rejoue les étapes. Les fichiers
@@ -298,7 +298,7 @@ Les explications et le code sont originaux. Aucun cours payant n'est utilisé.
   comme en B12, parce que les DTO sont remplis à l'exécution.
 - Les tests de types utilisent `expectTypeOf` et sont aussi vérifiés par
   `tsc --noEmit`.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM `1.1.4`, TypeScript `6.0.3` et `synchronize: false`.
 

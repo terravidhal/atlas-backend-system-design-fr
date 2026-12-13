@@ -688,7 +688,7 @@ l'historique Git.
    sondes, logs et secrets.
 2. Elle rappelle que Docker n'a pas été lancé dans cet environnement.
 3. L'ADR compare les stratégies de migration et les alternatives écartées.
-4. L'ADR rappelle que les décisions du 06/12 ne changent pas.
+4. L'ADR rappelle que les décisions de conception ne changent pas.
 
 **À retenir.** Une décision de déploiement se relit avec l'artefact, pas
 seulement avec le schéma.

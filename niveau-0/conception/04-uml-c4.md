@@ -3,7 +3,7 @@
 > **Durée** : 4 h · **Prérequis** : 02 et 03 · **Livrable** : un dossier de
 > diagrammes rempli, copié depuis `modeles/04-uml-c4.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -647,7 +647,7 @@ livres). Produis :
 - [ ] Chaque flux critique a un cas d'erreur.
 - [ ] Chaque transition d'état est déclenchable.
 - [ ] Chaque diagramme renvoie à une exigence ou à une règle.
-- [ ] Les choix d'architecture sont marqués « proposé, à valider par toi ».
+- [ ] Les choix d'architecture sont marqués « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -745,7 +745,7 @@ contredit une autre, le modèle n'est pas prêt.
 - [ ] Le déploiement nomme les nœuds, les artefacts et les protocoles.
 - [ ] Les niveaux C4 ne sont pas mélangés.
 - [ ] Les diagrammes sont versionnés avec le projet.
-- [ ] Les choix d'architecture sont marqués « proposé, à valider par toi ».
+- [ ] Les choix d'architecture sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

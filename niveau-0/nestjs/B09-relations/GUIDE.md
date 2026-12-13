@@ -695,7 +695,7 @@ emprunts pour les tests.
 2. elle montre la table de liaison et le chargement explicite ;
 3. elle détaille le N+1 et sa mesure ;
 4. l'ADR compare les relations explicites, `eager` et les jointures manuelles ;
-5. l'ADR rappelle que les décisions du 06/12 ne changent pas.
+5. l'ADR rappelle que les décisions de conception ne changent pas.
 
 **À retenir.** Une décision de chargement doit être écrite une fois, puis
 respectée par les chapitres suivants.

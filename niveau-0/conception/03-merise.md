@@ -3,7 +3,7 @@
 > **Durée** : 3 h 30 · **Prérequis** : 01 et 02 · **Livrable** : un dossier Merise
 > rempli, copié depuis `modeles/03-merise.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -278,7 +278,7 @@ Dans le fil rouge :
 
 On ajoute un `id` technique à `emprunt`. Une clé composée `(materiel_id, emprunteur_id,
 debut_le)` serait aussi possible, mais un `id` simple rend les références et les tests plus
-faciles. Ce choix est **proposé, à valider par toi**.
+faciles. Ce choix est **proposé, à valider par le décideur**.
 
 ### MLD du fil rouge
 
@@ -357,7 +357,7 @@ Le nom et l'email ne vivent plus qu'à un seul endroit. C'est la 3NF.
 
 On propose ici un `id` technique, plus une contrainte d'unicité sur l'email. Pourquoi ?
 L'email peut changer, et une clé primaire ne devrait pas changer. Ce choix est **proposé,
-à valider par toi**.
+à valider par le décideur**.
 
 ### Vérifier un MLD
 
@@ -387,7 +387,7 @@ est propre à une base donnée : un MPD PostgreSQL n'est pas un MPD MySQL.
 | horodatage | `TIMESTAMPTZ` | date et heure avec fuseau |
 | booléen | `BOOLEAN` | clair |
 
-Le choix `BIGINT` plutôt que `UUID` est **proposé, à valider par toi**. Un `UUID` peut
+Le choix `BIGINT` plutôt que `UUID` est **proposé, à valider par le décideur**. Un `UUID` peut
 être utile pour des identifiants publics ou des systèmes distribués, mais il est moins
 simple à lire pour un débutant.
 
@@ -529,7 +529,7 @@ Reprends l'exercice 01/02 (le club de lecture qui prête des livres). Produis :
 - [ ] Aucune donnée personnelle réelle dans les exemples.
 - [ ] Chaque table a une clé primaire.
 - [ ] Chaque règle a une protection ou un test.
-- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par toi ».
+- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -612,7 +612,7 @@ sauras pas si les contraintes sont réellement protégées.
 - [ ] Chaque règle est protégée par une contrainte ou par un test.
 - [ ] Les règles non protégeables en base sont documentées comme telles.
 - [ ] Les index sont justifiés par une requête ou une mesure.
-- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par toi ».
+- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

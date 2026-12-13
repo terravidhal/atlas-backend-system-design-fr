@@ -304,7 +304,7 @@ et la limitation des essais.
   inconnu.
 - Aucune nouvelle dépendance : `node:crypto` suffit pour le jeton.
 
-Toutes ces décisions sont proposées, à valider par toi.
+Toutes ces décisions sont proposées, à valider par le décideur.
 
 ## Limitations connues
 

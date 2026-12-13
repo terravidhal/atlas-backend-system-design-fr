@@ -3,7 +3,7 @@
 > **Durée** : 4 h · **Prérequis** : 03, 04, 05 · **Livrable** : une grille de
 > décision remplie, copiée depuis `modeles/06-choisir-sa-base.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -181,7 +181,7 @@ Server en sont des exemples.
 
 **Exemple.** Le fil rouge : membres, matériels, emprunts, contraintes
 d'unicité, transactions. **PostgreSQL suffit**, et c'est **proposé, à valider
-par toi**.
+par le décideur**.
 
 ### 6.2 Document
 
@@ -499,10 +499,10 @@ Un score élevé ne sauve pas un critère éliminatoire manqué.
 
 | Donnée | Famille proposée | Justification | Statut |
 |---|---|---|---|
-| Membre, Matériel, Emprunt | relationnelle (PostgreSQL) | contraintes fortes, transactions, jointures | proposé, à valider par toi |
-| Sessions / cache | clé-valeur (Redis) | lecture rapide, données éphémères | proposé, à valider par toi |
-| Audit | relationnelle d'abord | volume faible au début ; séries temporelles seulement après mesure | proposé, à valider par toi |
-| Recherche sémantique | `pgvector` d'abord | évite une base de plus ; moteur dédié seulement si mesure | proposé, à valider par toi |
+| Membre, Matériel, Emprunt | relationnelle (PostgreSQL) | contraintes fortes, transactions, jointures | proposé, à valider par le décideur |
+| Sessions / cache | clé-valeur (Redis) | lecture rapide, données éphémères | proposé, à valider par le décideur |
+| Audit | relationnelle d'abord | volume faible au début ; séries temporelles seulement après mesure | proposé, à valider par le décideur |
+| Recherche sémantique | `pgvector` d'abord | évite une base de plus ; moteur dédié seulement si mesure | proposé, à valider par le décideur |
 
 ### 10.3 Architecture de données cible
 
@@ -585,7 +585,7 @@ livres). Produis :
 - [ ] Aucun chiffre de volume présenté comme mesuré : ce sont des hypothèses.
 - [ ] Chaque décision a une justification liée à un profil d'accès.
 - [ ] Les critères éliminatoires sont vérifiés.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -619,8 +619,8 @@ exploiter ? » Si oui, commence par elle.
 
 | Donnée | Famille | Statut |
 |---|---|---|
-| Membre, Livre, Prêt, Avis | relationnelle (PostgreSQL) | proposé, à valider par toi |
-| Recherche sémantique | pgvector d'abord | proposé, à valider par toi |
+| Membre, Livre, Prêt, Avis | relationnelle (PostgreSQL) | proposé, à valider par le décideur |
+| Recherche sémantique | pgvector d'abord | proposé, à valider par le décideur |
 
 ## Architecture
 
@@ -661,7 +661,7 @@ surveiller et à comprendre.
 - [ ] L'ajout d'une seconde base est justifié par un profil d'accès.
 - [ ] La sauvegarde, la restauration et la supervision sont prévues.
 - [ ] La sortie (migration) est envisagée.
-- [ ] La décision est marquée « proposé, à valider par toi ».
+- [ ] La décision est marquée « proposé, à valider par le décideur ».
 - [ ] Un ADR est prévu pour la décision structurante.
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.

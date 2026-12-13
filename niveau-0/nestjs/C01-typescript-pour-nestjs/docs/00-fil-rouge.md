@@ -55,7 +55,7 @@ précédents :
 
 - Il ne remplace pas la lecture de A01 à B12 : il les relit avec une loupe
   TypeScript.
-- Il ne modifie aucune décision du 06/12 : Argon2id, session de 8 heures,
+- Il ne modifie aucune décision de conception : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM `1.1.4`, TypeScript `6.0.3`, `synchronize: false`.
 - Il n'ajoute aucune dépendance npm : il réutilise les versions de B12.

@@ -1,6 +1,6 @@
 # Exigences — Prêt de matériel entre voisins
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Règle** : une exigence sans cible mesurable est un souhait. Les cibles qui
 > ne sont pas encore mesurées sont marquées « à définir après baseline ».
@@ -99,7 +99,7 @@ d'un rôle : elles demandent un contrôle applicatif **et** un test.
 | NF-08 | coût | à chiffrer | facture mensuelle | Could |
 
 **Aucune cible numérique n'est inventée.** Les valeurs NF-01, NF-02, NF-03 et
-NF-08 seront fixées après la première mesure et validées par toi.
+NF-08 seront fixées après la première mesure et validées par le décideur.
 
 ## 7. Hypothèses
 

@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [01 à 09]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 >
 > Ce modèle regroupe tous les livrables de la phase « concevoir avant de coder ».
 > Il se remplit dans l'ordre. Si une section ne s'applique pas, écris pourquoi
@@ -98,7 +98,7 @@
 ### 2.7 Recommandation
 
 [POC, GO conditionnel, ou abandon. Écrire les conditions et ce qui ferait
-changer d'avis. **Proposé, à valider par toi.**]
+changer d'avis. **Proposé, à valider par le décideur.**]
 
 ---
 
@@ -455,8 +455,8 @@ flowchart LR
 
 | Donnée | Famille | Justification | Statut |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | proposé, à valider par toi |
-| [ ] | [ ] | [ ] | proposé, à valider par toi |
+| [ ] | [ ] | [ ] | proposé, à valider par le décideur |
+| [ ] | [ ] | [ ] | proposé, à valider par le décideur |
 
 ### 7.3 Ce qu'on refuse
 
@@ -568,7 +568,7 @@ flowchart LR
 ```markdown
 # ADR-0001 — [Titre]
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 
 ## Contexte

@@ -4,7 +4,7 @@
 > travail et une stratégie de tests, copiés depuis
 > `modeles/09-organisation-tests.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -540,7 +540,7 @@ On reprend la DoD de la section 8.2, en ajoutant :
 - Scrum allégé pour une petite équipe, avec des itérations d'une à deux
   semaines.
 - Kanban si le travail est surtout de la maintenance et des interruptions.
-- **Proposé, à valider par toi.**
+- **Proposé, à valider par le décideur.**
 
 ---
 
@@ -587,7 +587,7 @@ Reprends le fil rouge. Produis :
 - [ ] Chaque story est testable.
 - [ ] Les estimations sont des fourchettes, pas des promesses.
 - [ ] La DoD est courte et vérifiable.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -662,7 +662,7 @@ case à cocher : c'est le contrat de qualité de l'équipe avec elle-même.
 - [ ] La Definition of Done est écrite et courte.
 - [ ] La Definition of Ready est écrite.
 - [ ] Les indicateurs ont un usage défini.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

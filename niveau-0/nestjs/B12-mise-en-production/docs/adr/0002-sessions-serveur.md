@@ -1,6 +1,6 @@
 # ADR-0002 — Authentification : session serveur ou jeton JWT
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : 2026-12-05
 - **Décideurs** : toi
 - **Remplacé par** : aucun
@@ -32,7 +32,7 @@ Utiliser une **session serveur** avec un **jeton opaque de 256 bits**.
 - La déconnexion supprime la ligne de session.
 - La limitation des essais est elle aussi stockée en base.
 
-Ce choix est **proposé, à valider par toi**. Il pourra être remplacé par un
+Ce choix est **proposé, à valider par le décideur**. Il pourra être remplacé par un
 nouvel ADR si le projet change de contraintes.
 
 ## Alternatives considérées

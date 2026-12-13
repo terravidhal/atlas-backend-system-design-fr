@@ -2,7 +2,7 @@
 
 ## 1. État
 
-L'étape 7 est terminée. L'API NestJS est dans [`../api/`](../api/README.md). Elle implémente les cinq routes du contrat [`../openapi.yaml`](../openapi.yaml) et se connecte à PostgreSQL en production avec `DATABASE_URL`.
+L'étape 7 est couverte. L'API NestJS est dans [`../api/`](../api/README.md). Elle implémente les cinq routes du contrat [`../openapi.yaml`](../openapi.yaml) et se connecte à PostgreSQL en production avec `DATABASE_URL`.
 
 Les tests utilisent PGlite, un PostgreSQL embarqué en WebAssembly, sans Docker et sans serveur à lancer. La même migration SQL sert en production et dans les tests.
 

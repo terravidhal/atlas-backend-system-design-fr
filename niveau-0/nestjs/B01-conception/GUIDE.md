@@ -410,7 +410,7 @@ sans la brancher maintenant.
 `docs/05-postgresql-local.md`, `docker-compose.yml`, `.env.example`, et mise à
 jour de `.gitignore` pour ignorer `.pgdata/`.
 
-Les choix sont écrits avec le statut **« proposé, à valider par toi »** :
+Les choix sont écrits avec le statut **« proposé, à valider par le décideur »** :
 NestJS 12, PostgreSQL 18.7, TypeORM 1.1.4 (ADR-0001), monolithe modulaire
 (ADR-0002), session serveur et Argon2id plus tard.
 
@@ -865,7 +865,7 @@ de développement. Un vrai secret ne va jamais dans le dépôt.
 **Rôle.** Garder la trace des décisions structurantes.
 
 Chaque ADR est court : contexte, décision, alternatives, conséquences. Le statut
-est **proposé, à valider par toi**.
+est **proposé, à valider par le décideur**.
 
 **À retenir.** Un ADR remplacé n'est jamais supprimé. On écrit un nouvel ADR qui
 référence l'ancien.
@@ -1015,7 +1015,7 @@ Puis propage la règle dans tout le dossier :
 
 - [ ] aucun nom de ville ni de pays ;
 - [ ] aucun chiffre inventé : la durée maximale est « à décider » ;
-- [ ] la règle est **proposée, à valider par toi** ;
+- [ ] la règle est **proposée, à valider par le décideur** ;
 - [ ] la règle a une protection : contrôle applicatif + test ;
 - [ ] le contrat OpenAPI reste valide ;
 - [ ] `npm run lint`, `npm test` et `npm run build` passent.
@@ -1123,5 +1123,5 @@ visibles avant le code.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
-- [ ] Toutes les décisions sont « proposées, à valider par toi ».
+- [ ] Toutes les décisions sont « proposées, à valider par le décideur ».
 - [ ] Les sources sont citées et libres.

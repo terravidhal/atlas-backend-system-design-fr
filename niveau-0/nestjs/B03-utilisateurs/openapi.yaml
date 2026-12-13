@@ -11,7 +11,7 @@ info:
     Le chapitre B02 implémente GET /sante, GET /materiels et GET /materiels/{id}
     en lecture seule, sur une vraie base PostgreSQL.
     Les autres routes seront ajoutées au fil des chapitres B03 à B10.
-    Toutes les décisions de ce contrat sont proposées, à valider par toi.
+    Toutes les décisions de ce contrat sont proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

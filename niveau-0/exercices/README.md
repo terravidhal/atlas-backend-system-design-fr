@@ -1,6 +1,6 @@
 # Exercices de conception — backend
 
-> **Statut** : parcours proposé, à relire par toi.
+> **Statut** : ce parcours est une proposition ; tu peux l'adapter.
 > **Public** : débutant qui a fini le projet A « Carnet » et les modules 01 à 10.
 > **But** : s'entraîner à concevoir un backend complet en 45 minutes, puis comparer
 > sa réponse à un corrigé.
@@ -149,7 +149,7 @@ hypothèse explicite vaut mieux qu'un chiffre inventé.
   Un lien n'est repris que si son sujet correspond vraiment.
 - **Aucun nom de ville ni de pays** dans les exemples.
 - **Aucun secret** dans un document.
-- **Les décisions sont proposées**, pas présentées comme prises par toi.
+- **Les décisions sont proposées**, pas présentées comme déjà prises.
 
 ---
 
@@ -208,10 +208,10 @@ prétend pas qu'un composant existe s'il n'existe pas.
 | 02 | `niveau-0/nestjs` B05 | limiteur d'essais de connexion | compteur atomique distribué |
 | 03 | `niveau-0/nestjs` B05 | lecture de session à chaque requête | aucun cache distribué |
 | 04 | `niveau-0/nestjs` B05 | sessions serveur, cookie, Argon2id, limiteur | réinitialisation, MFA, cache de session |
-| 05 | `certifstudio` | envoi d'e-mails par lots avec statut | file durable et reprise automatique |
-| 06 | `certifstudio` | cron protégé par un secret, lots bornés | file durable, bail, file morte |
+| 05 | aucun code public | envoi d'e-mails par lots avec statut, décrit en français | file durable et reprise automatique |
+| 06 | aucun code public | cron protégé par un secret, lots bornés, décrit en français | file durable, bail, file morte |
 | 07 | aucun code de paiement | — | tout le système de paiement |
-| 08 | `certifstudio` + `niveau-0/nestjs` B04 | recherche `%mot%`, pagination `skip`/`take` | index de recherche, outbox, cache de suggestions |
+| 08 | `niveau-0/nestjs` B04 | recherche `%mot%`, pagination `skip`/`take` | index de recherche, outbox, cache de suggestions |
 | 09 | `niveau-0/nestjs` B02, B04, B05 | index chronologique, pagination, identité | abonnements, outbox de diffusion, fil Redis |
 | 10 | `niveau-0/nestjs` B02, B04, B05 | contrainte `EXCLUDE`, pagination, identité | stock atomique, salle d'attente, commandes |
 
@@ -248,14 +248,14 @@ Chemins utiles pour l'exercice 04 :
 - `../nestjs/B05-authentification/src/auth/infrastructure/generateur-jeton.ts:6`
   — jeton de 32 octets.
 
-Pour l'exercice 05, le code existe dans un autre dépôt (`certifstudio`) :
-`lib/certs/send.ts:28` envoie les certificats par petits lots et enregistre
-`emailedAt` (`:73`) ou `emailError` (`:40`) ; `lib/certs/send-limits.ts:2` fixe
-la taille du lot à 5. C'est un début de file, pas encore une file durable.
+Pour l'exercice 05, on décrit un service d'envoi d'e-mails par lots, sans
+référencer un dépôt externe : il envoie les messages par petits lots, enregistre
+la date d'envoi et l'erreur éventuelle, et fixe la taille du lot à 5. C'est un
+début de file, pas encore une file durable.
 
-Pour l'exercice 06, le même dépôt montre un cron protégé par `CRON_SECRET` :
-`app/api/cron/rattrapage/route.ts:9` et `vercel.json:3`. Il n'y a pas encore de
-file de tâches datées.
+Pour l'exercice 06, le même exemple montre un cron protégé par un secret. Il n'y
+a pas encore de file de tâches datées. L'exercice décrit donc le besoin : une
+planification durable, un bail, des réessais et une file morte.
 
 L'exercice 07 n'a aucun code correspondant dans nos dépôts. On ne relie que
 l'authentification de B05 et, pour le rapprochement, la tâche planifiée de
@@ -263,28 +263,20 @@ l'exercice 06.
 
 Chemins utiles pour l'exercice 08 :
 
-- `certifstudio/lib/certs/registry-export.ts:15` — `PAGE_SIZE = 50` ;
-- `certifstudio/lib/certs/registry-export.ts:29` — requête tronquée à 100
-  caractères ;
-- `certifstudio/lib/certs/registry-export.ts:48` à `:52` — recherche
-  `ilike '%q%'` sur quatre colonnes ;
-- `certifstudio/lib/certs/registry-export.ts:82` à `:84` — tri et pagination
-  par `offset` ;
 - `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` — `findAndCount` avec `skip` et `take`.
 
-Le chemin de `certifstudio` peut varier selon la machine : le dépôt est ailleurs
-que `system-design`. Les chemins ci-dessus sont donc relatifs au dépôt
-`certifstudio`, pas à ce dossier.
+Un registre paginé typique fixe une taille de page (50), tronque la requête à
+100 caractères, cherche en `ILIKE '%q%'` sur quatre colonnes, trie et pagine par
+`offset`. Ces choix expliquent pourquoi l'exercice demande un index de recherche,
+une pagination stable et un cache de suggestions.
 
 Chemins utiles pour l'exercice 09 :
 
 - `../nestjs/B04-reponses-serialisation/src/catalogue/infrastructure/depot-materiel.typeorm.ts:24`
   à `:28` — pagination par décalage, à remplacer par un curseur ;
 - `../nestjs/B02-base-de-donnees-orm/migrations/1764850100000-AjouterContraintesEtIndex.ts:29`
-  — index `materiel_cree_le_idx`, utile pour un tri chronologique ;
-- `certifstudio/lib/certs/registry-export.ts:82` à `:84` — `orderBy` et
-  `offset` sur un registre stable.
+  — index `materiel_cree_le_idx`, utile pour un tri chronologique.
 
 Chemins utiles pour l'exercice 10 :
 

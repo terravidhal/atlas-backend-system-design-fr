@@ -3,7 +3,7 @@
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
-> **Statut** : exercice et corrigé proposés, à relire par toi.
+> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
 
@@ -447,11 +447,10 @@ L'exercice généralise ce limiteur :
 | Atomicité | requêtes SQL | script Lua |
 | Panne | la base est déjà nécessaire | mode dégradé à décider |
 
-Un autre dépôt, `certifstudio`, montre un envoi par lots :
-`lib/certs/send-limits.ts` fixe `SEND_CHUNK = 5`, et `lib/certs/send.ts` envoie
-ces lots puis enregistre le statut. Ce n'est pas un limiteur de requêtes : c'est
-un contrôle de débit pour rester sous la limite de temps d'une fonction. On ne
-confond pas les deux.
+Un envoi d'e-mails par lots, décrit à titre d'exemple, fixe une taille de lot
+(5) et enregistre le statut de chaque envoi. Ce n'est pas un limiteur de
+requêtes : c'est un contrôle de débit pour rester sous une limite de temps. On
+ne confond pas les deux.
 
 ---
 

@@ -3,7 +3,7 @@
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception/).
-> **Statut** : exercice et corrigé proposés, à relire par toi.
+> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
 
 ---
 
@@ -623,19 +623,20 @@ classement recalculé.
 
 ## 9. Lien avec notre code
 
-Le dépôt `certifstudio` a déjà une tâche planifiée et un envoi par lots. Il
-n'a pas encore de file durable.
+Aucun code public d'Atlas n'implémente encore de file durable. On décrit donc
+un dispositif de tâche planifiée et d'envoi par lots, à titre d'exemple, pour
+comparer ce qui existe et ce qui manque.
 
-| Sujet | Fichier | Ce qu'on y trouve |
-|---|---|---|
-| Planification | `vercel.json:3` | cron quotidien à 6 h |
-| Route planifiée | `app/api/cron/rattrapage/route.ts:9` | `GET` appelé par le planificateur |
-| Secret de la tâche | `app/api/cron/rattrapage/route.ts:10` | `CRON_SECRET` |
-| Rattrapage | `app/api/cron/rattrapage/route.ts:17` | `reconcileRecentSales` |
-| Envoi par lots | `lib/certs/send.ts:28` | `sendCertificates` |
-| Taille du lot | `lib/certs/send-limits.ts:2` | `SEND_CHUNK = 5` |
+| Sujet | Ce qu'on observe |
+|---|---|
+| Planification | un cron quotidien à 6 h |
+| Route planifiée | un `GET` appelé par le planificateur |
+| Secret de la tâche | un secret dédié dans la configuration |
+| Rattrapage | une fonction de réconciliation des ventes récentes |
+| Envoi par lots | une fonction d'envoi dédiée |
+| Taille du lot | un lot de 5 messages |
 
-Ce que ce code fait bien :
+Ce que ce dispositif fait bien :
 
 - la tâche est déclenchée par un planificateur externe, pas par un
   `setInterval` dans l'application ;

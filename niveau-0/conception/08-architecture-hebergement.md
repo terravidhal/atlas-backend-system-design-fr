@@ -4,7 +4,7 @@
 > décision d'architecture et un budget d'hébergement, copiés depuis
 > `modeles/08-architecture-hebergement.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -422,7 +422,7 @@ flowchart LR
     API -->|"sauvegarde"| BKP[("Sauvegarde<br/>hors machine")]
 ```
 
-**Proposition, à valider par toi.**
+**Proposition, à valider par le décideur.**
 
 - un **monolithe modulaire** NestJS, découpé en modules métier ;
 - PostgreSQL sur la même machine au démarrage, ou base managée si le budget le
@@ -458,14 +458,14 @@ flowchart LR
 | Convient si | budget serré, équipe technique | priorité à la disponibilité |
 
 **Décision proposée.** Option A au démarrage, avec une **voie de sortie** vers
-l'option B documentée. À valider par toi.
+l'option B documentée. À valider par le décideur.
 
 ### 10.4 ADR proposé
 
 ```markdown
 # ADR-0001 — Monolithe modulaire sur une machine, avec sauvegarde externe
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 - **Décideurs** : [rôles]
 
@@ -533,7 +533,7 @@ Reprends le fil rouge. Produis :
 - [ ] Aucun prix inventé : chaque prix est daté et lié à une source.
 - [ ] Les prix sont comparés sur 36 mois, taxes et options incluses.
 - [ ] Les hypothèses de charge sont écrites.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Le budget distingue fixe, variable et temps humain.
 
 ### Indice
@@ -556,7 +556,7 @@ domaine, le trafic sortant et le temps d'exploitation.
 ## Architecture
 
 Monolithe modulaire NestJS, PostgreSQL, stockage objet, sauvegarde externe.
-Proposé, à valider par toi.
+Proposé, à valider par le décideur.
 
 ## Budget 36 mois
 
@@ -609,7 +609,7 @@ coût, pas de la décoration.
 - [ ] La sauvegarde et la restauration sont prévues.
 - [ ] La sortie et l'export sont prévus.
 - [ ] Un ADR d'architecture et un ADR d'hébergement existent.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

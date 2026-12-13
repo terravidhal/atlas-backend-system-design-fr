@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [02, 06, 07]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
 - Tout prix est daté, sourcé et comparé sur 36 mois.
 - Aucun nom de ville ni de pays dans les exemples.
 - Supprime les crochets `[...]`.
-- Les choix sont marqués « proposé, à valider par toi ».
+- Les choix sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -222,7 +222,7 @@ flowchart LR
 
 ### ADR-0001 — [Titre]
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : [AAAA-MM-JJ]
 - **Décision** : [une ou deux phrases]
 - **Alternatives** : [liste et raisons]
@@ -295,5 +295,5 @@ vérifié. Voir `SOURCES.md`.
 - [ ] La sauvegarde et la restauration sont prévues.
 - [ ] La sortie et l'export sont prévus.
 - [ ] Les ADR existent.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.

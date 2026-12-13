@@ -23,7 +23,7 @@ info:
     un administrateur, et la liste des comptes réservée aux administrateurs.
     Les refus de droit sont des 403 RFC 9457. Les autres routes seront ajoutées
     au fil des chapitres B11 et B12. Toutes les décisions de ce contrat sont
-    proposées, à valider par toi.
+    proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

@@ -1,6 +1,6 @@
 # PostgreSQL en local — deux options
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Quand l'utiliser** : à partir du chapitre B02, quand le projet aura besoin
 > d'une vraie base. Le squelette B01 n'ouvre aucune connexion PostgreSQL.

@@ -29,7 +29,7 @@ index et des statistiques est consigné dans
 - on explique chaque index ajouté par un plan `EXPLAIN` réel ;
 - on garde `synchronize: false` : les index arrivent par migration ;
 - les tests unitaires, d'intégration et e2e passent ;
-- les décisions du 06/12 restent inchangées.
+- les décisions de conception restent inchangées.
 
 ## Prérequis
 
@@ -343,7 +343,7 @@ Les tests de B11 couvrent :
 - Les statistiques sont calculées en SQL avec `GROUP BY`, jamais en mémoire.
 - Les catégories sans matériel visible restent dans les statistiques avec zéro.
 - La migration `0007` remplace `materiel_visible_idx` par un index composite.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 

@@ -1,6 +1,6 @@
 # Routes de l'API — Prêt de matériel entre voisins
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Contrat** : [`openapi.yaml`](../openapi.yaml) (OpenAPI 3.1).
 > **Format d'erreur** : RFC 9457, `application/problem+json`.

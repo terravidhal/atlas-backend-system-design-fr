@@ -1,6 +1,6 @@
 # Modèle de données — Prêt de matériel entre voisins
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Périmètre** : les trois entités du cœur métier — utilisateur, matériel,
 > emprunt. Les photos, signalements et journaux d'audit viendront plus tard,

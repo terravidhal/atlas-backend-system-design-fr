@@ -4,7 +4,7 @@
 > modélisation métier rempli, copié depuis
 > `modeles/05-ddd-event-storming.md`.
 >
-> **Statut** : ce module est une proposition, à valider par toi.
+> **Statut** : ce module est une proposition, à valider par le décideur.
 
 ---
 
@@ -400,7 +400,7 @@ flowchart LR
 - Les échanges asynchrones passent par des **événements**, pas par des appels
   cachés.
 - Un contexte peut devenir un service plus tard, **si une mesure le justifie**.
-  Ce choix est **proposé, à valider par toi** ; il appartient à 08.
+  Ce choix est **proposé, à valider par le décideur** ; il appartient à 08.
 
 ---
 
@@ -437,7 +437,7 @@ flowchart LR
 ### 10.4 Context map
 
 Voir le diagramme de la section 7. Les relations sont **proposées, à valider
-par toi**.
+par le décideur**.
 
 ---
 
@@ -480,7 +480,7 @@ livres). Produis :
 - [ ] Chaque commande est à l'infinitif.
 - [ ] Chaque agrégat a une racine et des invariants testables.
 - [ ] Chaque relation de la context map a un sens et un contrat.
-- [ ] Les choix de découpage sont marqués « proposé, à valider par toi ».
+- [ ] Les choix de découpage sont marqués « proposé, à valider par le décideur ».
 
 ### Indice
 
@@ -553,7 +553,7 @@ agrégat trop gros rend tout lent et fragile.
 - [ ] Les événements de domaine sont nommés dans le langage ubiquitaire.
 - [ ] Chaque contexte est relié à un module NestJS ou à une décision d'ADR.
 - [ ] Le découpage en services n'est pas décidé sans mesure.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.
 - [ ] Les sources sont citées et présentes dans `SOURCES.md`.
 

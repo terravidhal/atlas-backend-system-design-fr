@@ -19,7 +19,7 @@
 - [ ] laisser un administrateur agir sur la ressource d'un autre compte ;
 - [ ] renvoyer un `403` RFC 9457 avec `application/problem+json` ;
 - [ ] tester les refus en unitaire et en intégration, pas seulement les succès ;
-- [ ] conserver les décisions du 06/12 sans changement.
+- [ ] conserver les décisions de conception sans changement.
 
 **Pourquoi ce chapitre existe.** B05 sait qui parle : une session valide, un
 cookie `HttpOnly`, un utilisateur courant. Mais toute session valide peut
@@ -784,7 +784,7 @@ de bord, pas seulement le code HTTP.
 3. elle décrit la suppression logique ;
 4. l'ADR compare la règle dans le service, dans la garde et dans le
    contrôleur ;
-5. l'ADR rappelle que les décisions du 06/12 ne changent pas.
+5. l'ADR rappelle que les décisions de conception ne changent pas.
 
 **À retenir.** Une règle de droit doit être écrite une fois, puis respectée par
 les chapitres suivants.

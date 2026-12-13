@@ -3,7 +3,7 @@
 > **Date** : 5 décembre 2026.
 > **But** : expliquer comment une API vérifie un mot de passe, ouvre une
 > session, protège une route et ferme la session, sans Passport et sans jeton
-> JWT. Toutes les décisions sont proposées, à valider par toi.
+> JWT. Toutes les décisions sont proposées, à valider par le décideur.
 
 ## 1. S'authentifier n'est pas autoriser
 

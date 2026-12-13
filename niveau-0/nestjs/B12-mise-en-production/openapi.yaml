@@ -26,7 +26,7 @@ info:
     EXPLAIN et la route `GET /statistiques/materiels`. Le chapitre B12 ajoute
     la sonde de disponibilité `GET /sante/pret`, qui vérifie PostgreSQL et
     répond `503` au format RFC 9457 si la base ne répond pas. Toutes les
-    décisions de ce contrat sont proposées, à valider par toi.
+    décisions de ce contrat sont proposées, à valider par le décideur.
 
 servers:
   - url: "http://localhost:3000"

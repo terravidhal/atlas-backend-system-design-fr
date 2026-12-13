@@ -53,7 +53,7 @@ flowchart LR
 **Ce que l'on ne fait pas encore.** Aucun front-end, aucun serveur HTTP,
 aucune base de données. On ne traite pas les types conditionnels avancés, les
 mapped types, les template literal types, les namespaces ni TypeScript 7. On ne
-change aucune décision du 06/12.
+change aucune décision de conception.
 
 **Décisions validées le 6 décembre 2026, conservées sans changement.**
 
@@ -1405,4 +1405,4 @@ Résultat réel : **12 fichiers, 56 tests**.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun front-end, aucune base de données, aucun Docker.
 - [ ] Les sources sont citées et libres.
-- [ ] Les décisions validées du 06/12 sont conservées sans changement.
+- [ ] Les décisions de conception validées sont conservées sans changement.

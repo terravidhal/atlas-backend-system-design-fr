@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [01, 02, 04]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
 - Supprime les crochets `[...]` et les lignes d'aide.
 - Aucun nom de ville ni de pays dans les exemples.
 - Chaque menace retenue doit avoir une réponse et une preuve.
-- Les choix sont marqués « proposé, à valider par toi ».
+- Les choix sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -279,5 +279,5 @@ vérifié. Voir `SOURCES.md`.
 - [ ] L'authentification et l'autorisation sont testées en négatif.
 - [ ] Les erreurs ne révèlent pas de détail interne.
 - [ ] Les dépendances sont analysées.
-- [ ] Les décisions sont marquées « proposé, à valider par toi ».
+- [ ] Les décisions sont marquées « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.

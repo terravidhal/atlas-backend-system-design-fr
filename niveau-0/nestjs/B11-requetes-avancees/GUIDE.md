@@ -22,7 +22,7 @@
 - [ ] relier chaque index à une requête précise ;
 - [ ] ajouter des index par migration, sans `synchronize: true` ;
 - [ ] tester la recherche, les filtres, les statistiques et les plans ;
-- [ ] conserver les décisions du 06/12 sans changement.
+- [ ] conserver les décisions de conception sans changement.
 
 **Pourquoi ce chapitre existe.** B10 sait protéger une ressource, mais le
 catalogue ne sait toujours que lire une page triée par date. Un vrai catalogue
@@ -633,7 +633,7 @@ préfère un parcours séquentiel sur une petite table.
 1. la note explique `QueryBuilder`, l'échappement, les index et `EXPLAIN` ;
 2. elle montre les plans réels des quatre index ;
 3. l'ADR compare `LIKE`, la recherche plein texte et les index ;
-4. l'ADR rappelle que les décisions du 06/12 ne changent pas.
+4. l'ADR rappelle que les décisions de conception ne changent pas.
 
 **À retenir.** Une décision d'index doit être relue avec la requête et le plan,
 pas seulement avec le nom de l'index.

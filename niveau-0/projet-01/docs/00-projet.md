@@ -39,7 +39,7 @@
 
 ## État du dossier
 
-Les étapes 1 à 8 sont terminées. L'API NestJS est dans [`../api/`](../api/README.md) : PostgreSQL en production via `DATABASE_URL`, PGlite pour les tests, validation, erreurs RFC 9457, Swagger et tests unitaires et e2e. L'observabilité (étape 9) et la montée en charge (étape 10) restent à faire.
+Le projet couvre les étapes 1 à 8 ; les étapes 9 et 10 restent à faire. L'API NestJS est dans [`../api/`](../api/README.md) : PostgreSQL en production via `DATABASE_URL`, PGlite pour les tests, validation, erreurs RFC 9457, Swagger et tests unitaires et e2e. L'observabilité (étape 9) et la montée en charge (étape 10) restent à faire.
 
 ## Lectures minimales
 

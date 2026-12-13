@@ -1,6 +1,6 @@
 # Modèle de données — version B02
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Origine** : le modèle a été conçu au chapitre B01. B02 le transforme en
 > migrations SQL et en entités TypeORM.
@@ -117,7 +117,7 @@ ALTER TABLE emprunt
 Elle a besoin de l'extension `btree_gist`, qui permet d'utiliser l'opérateur
 d'égalité dans un index GiST. Une demande `en_attente` réserve les dates le temps
 que le prêteur réponde : c'est une décision de conception, proposée à validation
-par toi.
+par le décideur.
 
 ## 6. Index
 

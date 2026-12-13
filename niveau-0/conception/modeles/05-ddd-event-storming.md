@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [02, 03, 04]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
 - Un mot = une notion = un sens par contexte.
 - Supprime les crochets `[...]` et les lignes d'aide.
 - Aucun nom de ville ni de pays dans les exemples.
-- Les choix de découpage sont marqués « proposé, à valider par toi ».
+- Les choix de découpage sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -43,7 +43,7 @@
 
 | ID | Mot choisi | Mot écarté | Raison | Statut |
 |---|---|---|---|---|
-| V-01 | [terme] | [autre] | [raison] | proposé, à valider par toi |
+| V-01 | [terme] | [autre] | [raison] | proposé, à valider par le décideur |
 
 ---
 
@@ -199,8 +199,8 @@ flowchart LR
 
 | ID | Décision | Alternatives | Statut |
 |---|---|---|---|
-| D-01 | [contexte → module] | [alternative] | proposé, à valider par toi |
-| D-02 | [contexte → service plus tard] | [monolithe modulaire] | proposé, à valider par toi |
+| D-01 | [contexte → module] | [alternative] | proposé, à valider par le décideur |
+| D-02 | [contexte → service plus tard] | [monolithe modulaire] | proposé, à valider par le décideur |
 
 **Rappel.** Un contexte n'est pas un microservice. Le découpage en services se
 décide dans 08, sur une mesure, pas sur une mode.
@@ -251,5 +251,5 @@ vérifié. Voir `SOURCES.md`.
 - [ ] Les objets valeur sont identifiés.
 - [ ] Chaque contexte est relié à un module NestJS ou à un ADR.
 - [ ] Le découpage en services n'est pas décidé sans mesure.
-- [ ] Les choix sont marqués « proposé, à valider par toi ».
+- [ ] Les choix sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît.

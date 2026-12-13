@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [cahier des charges]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -13,7 +13,7 @@
 - Supprime les crochets `[...]` et les lignes d'aide.
 - Aucun nom de ville ni de pays dans les exemples.
 - Aucune donnée personnelle réelle dans les exemples.
-- Les choix de types et d'identifiants sont marqués « proposé, à valider par toi ».
+- Les choix de types et d'identifiants sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -138,7 +138,7 @@ erDiagram
 
 | Table | Identifiant choisi | Type | Justification | Statut |
 |---|---|---|---|---|
-| [table] | [id / clé naturelle] | [BIGINT / UUID / texte] | [stabilité, lisibilité, unicité] | proposé, à valider par toi |
+| [table] | [id / clé naturelle] | [BIGINT / UUID / texte] | [stabilité, lisibilité, unicité] | proposé, à valider par le décideur |
 
 ---
 
@@ -252,5 +252,5 @@ Rappel : les sources doivent être officielles ou reconnues, avec un lien vérif
 - [ ] Chaque règle est protégée par une contrainte ou par un test.
 - [ ] Les règles non protégeables en base sont documentées.
 - [ ] Les index sont justifiés.
-- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par toi ».
+- [ ] Les choix de types et d'identifiants sont marqués « proposé, à valider par le décideur ».
 - [ ] Aucun nom de ville ni de pays n'apparaît dans les exemples.

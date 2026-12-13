@@ -1,6 +1,6 @@
 # Projet — Prêt de matériel entre voisins
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **Palier** : 1 (monolithe modulaire, une base PostgreSQL, pas de cache au
 > démarrage).
@@ -80,5 +80,5 @@ fixée après la première mesure (baseline).
 ## 7. Décisions à valider
 
 Toutes les décisions structurantes de ce chapitre sont écrites avec le statut
-**« proposé, à valider par toi »**. Une décision non validée ne doit pas être
+**« proposé, à valider par le décideur »**. Une décision non validée ne doit pas être
 présentée comme acquise.

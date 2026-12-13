@@ -30,7 +30,7 @@ déploiement est consigné dans
 - on journalise méthode, chemin, statut et durée, sans cookie ni corps ;
 - on réutilise les variables de B08 et on garde les secrets hors du dépôt ;
 - les tests unitaires, d'intégration et e2e passent ;
-- les décisions du 06/12 restent inchangées.
+- les décisions de conception restent inchangées.
 
 ## Prérequis
 
@@ -369,7 +369,7 @@ Les tests de B12 couvrent :
 - Compose attend `service_healthy` avant de démarrer l'API.
 - L'API tourne en lecture seule, sans capacités Linux et sans nouveaux
   privilèges.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 

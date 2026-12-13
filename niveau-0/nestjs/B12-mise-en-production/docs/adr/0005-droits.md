@@ -1,7 +1,7 @@
 # ADR-0005 — Deux rôles et propriété vérifiée dans le service
 
 > **Date** : 6 décembre 2026.
-> **Statut** : proposé, à valider par toi.
+> **Statut** : proposé, à valider par le décideur.
 > **Contexte** : chapitre B10, après B09 (relations) et B05 (session serveur).
 
 ## 1. Contexte
@@ -56,7 +56,7 @@ complique la lecture sans apporter de droit réel.
 - `UtilisateursModule` et `AuthModule` se référencent mutuellement : les deux
   utilisent `forwardRef`. Une restructuration pourra supprimer ce cycle plus
   tard.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 

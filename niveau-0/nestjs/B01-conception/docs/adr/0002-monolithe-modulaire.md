@@ -1,8 +1,8 @@
 # ADR-0002 — Monolithe modulaire sur une machine
 
-- **Statut** : proposé, à valider par toi
+- **Statut** : proposé, à valider par le décideur
 - **Date** : 2026-12-04
-- **Décideurs** : proposition initiale, à valider par toi
+- **Décideurs** : proposition initiale, à valider par le décideur
 - **Remplacé par** : aucun
 
 ## Contexte

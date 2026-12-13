@@ -101,7 +101,7 @@ B03 à B10.
 | [`docs/adr/`](docs/adr/) | décisions d'architecture proposées |
 | [`openapi.yaml`](openapi.yaml) | contrat d'API minimal (OpenAPI 3.1) |
 
-Toutes les décisions sont **proposées, à valider par toi**. Les cibles de
+Toutes les décisions sont **proposées, à valider par le décideur**. Les cibles de
 charge qui ne sont pas encore mesurées sont marquées « à définir après
 baseline ».
 

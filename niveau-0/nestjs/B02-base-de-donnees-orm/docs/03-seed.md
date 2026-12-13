@@ -1,6 +1,6 @@
 # Données de démonstration — le seed
 
-> **Statut** : proposition, à valider par toi.
+> **Statut** : proposition, à valider par le décideur.
 > **Date** : 4 décembre 2026.
 > **But** : partir d'une base vide et obtenir assez de données pour tester les
 > routes et les contraintes, sans les inventer à la main à chaque fois.

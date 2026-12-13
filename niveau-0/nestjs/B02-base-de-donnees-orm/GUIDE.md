@@ -977,5 +977,5 @@ oubliée, le filtre ne fonctionne pas ou laisse passer une valeur invalide.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
-- [ ] Toutes les décisions sont « proposées, à valider par toi ».
+- [ ] Toutes les décisions sont « proposées, à valider par le décideur ».
 - [ ] Les sources sont citées et libres.

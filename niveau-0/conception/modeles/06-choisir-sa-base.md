@@ -3,7 +3,7 @@
 > **Statut** : brouillon · **Auteur** : [nom] · **Date** : [AAAA-MM-JJ]
 > **Projet** : [nom court] · **Version** : [0.1] · **S'appuie sur** : [03, 04, 05]
 >
-> Ce document est une proposition, à valider par toi.
+> Ce document est une proposition, à valider par le décideur.
 
 ---
 
@@ -14,7 +14,7 @@
 - Un chiffre de volume est une **hypothèse** tant qu'il n'est pas mesuré.
 - Supprime les crochets `[...]` et les lignes d'aide.
 - Aucun nom de ville ni de pays dans les exemples.
-- Les choix sont marqués « proposé, à valider par toi ».
+- Les choix sont marqués « proposé, à valider par le décideur ».
 
 ---
 
@@ -161,7 +161,7 @@ Un score élevé ne compense pas un critère éliminatoire manqué.
 
 | Jeu de données | Famille et produit | Rôle | Justification | Statut |
 |---|---|---|---|---|
-| [données] | [famille / produit] | [vérité / cache / recherche] | [profil d'accès] | proposé, à valider par toi |
+| [données] | [famille / produit] | [vérité / cache / recherche] | [profil d'accès] | proposé, à valider par le décideur |
 | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ### Source de vérité
@@ -265,6 +265,6 @@ vérifié. Voir `SOURCES.md`.
 - [ ] L'ajout d'une seconde base est justifié par un profil d'accès.
 - [ ] La sauvegarde, la restauration et la supervision sont prévues.
 - [ ] La migration et la sortie sont envisagées.
-- [ ] La décision est marquée « proposé, à valider par toi ».
+- [ ] La décision est marquée « proposé, à valider par le décideur ».
 - [ ] Un ADR est prévu pour la décision structurante.
 - [ ] Aucun nom de ville ni de pays n'apparaît.

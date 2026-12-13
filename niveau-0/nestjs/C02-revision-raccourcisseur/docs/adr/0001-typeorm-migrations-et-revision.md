@@ -49,4 +49,4 @@ Le dossier `projet-01` reste la référence de conception. C02 ne le modifie pas
 - Le corrigé est autonome et se lance avec `npm ci`.
 - Les tests ne demandent pas Docker : `embedded-postgres` fournit PostgreSQL.
 - Docker reste nécessaire pour rejouer l'image et Compose.
-- Aucune décision du 06/12 n'est rouverte.
+- Aucune décision de conception n'est rouverte.

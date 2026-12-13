@@ -1,7 +1,7 @@
 # ADR-0006 — QueryBuilder, index mesurés et statistiques SQL
 
 > **Date** : 6 décembre 2026.
-> **Statut** : proposé, à valider par toi.
+> **Statut** : proposé, à valider par le décideur.
 > **Contexte** : chapitre B11, après B10 (droits) et B09 (relations).
 
 ## 1. Contexte
@@ -73,7 +73,7 @@ planificateur. B11 doit donc relier chaque index à une requête et à un plan
   un parcours séquentiel : ce n'est pas un défaut.
 - Le tri par nom utilise la collation de la base, pas `lower(nom)`. Deux noms
   qui ne diffèrent que par la casse peuvent donc avoir un ordre inattendu.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 

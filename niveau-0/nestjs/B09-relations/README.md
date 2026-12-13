@@ -328,7 +328,7 @@ Les tests d'intégration et e2e utilisent un PostgreSQL 18.7 jetable démarré p
 - `distinct(true)` et `skip`/`take` pour paginer avec des jointures.
 - N+1 mesuré et corrigé : 10 requêtes pour 3 matériels et 19 pour 6 en naïf,
   contre 2 requêtes dans les deux cas avec le dépôt corrigé.
-- Les décisions du 06/12 restent inchangées : Argon2id, session de 8 heures,
+- Les décisions de conception restent inchangées : Argon2id, session de 8 heures,
   cookie `HttpOnly`/`SameSite=Lax`, 5 essais par 15 minutes, RFC 9457,
   TypeORM 1.1.4, TypeScript 6.0.3 et `synchronize: false`.
 
