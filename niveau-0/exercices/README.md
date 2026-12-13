@@ -1,6 +1,7 @@
 # Exercices de conception — backend
 
-> **Statut** : ce parcours est une proposition ; tu peux l'adapter.
+> **Statut** : ce bloc est l'étape 3 du parcours officiel ; voir
+> [`PARCOURS.md`](../../PARCOURS.md).
 > **Public** : débutant qui a fini le projet A « Carnet » et les modules 01 à 10.
 > **But** : s'entraîner à concevoir un backend complet en 45 minutes, puis comparer
 > sa réponse à un corrigé.

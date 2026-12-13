@@ -4,9 +4,14 @@
 > déployer et **mesurer**. À la fin, tu sais dire « à X requêtes par seconde, le
 > goulot est Y, avec p95 = Z » — avec des chiffres, pas une impression.
 
-Le niveau 0 contient cinq blocs. Les six chapitres du fil rouge sont la partie
-visible ; le cours NestJS, la conception, les exercices et le projet 01 sont les
-autres blocs, et ils représentent l'essentiel du texte.
+Le niveau 0 contient cinq blocs, environ **425 000 mots** au total. Les six
+chapitres du fil rouge sont la partie visible (environ 2,4 % du texte) ; le cours
+NestJS, la conception, les exercices et le projet 01 sont les autres blocs, et
+ils représentent l'essentiel du travail.
+
+Tous les blocs se lisent dans l'ordre unique de [PARCOURS.md](../PARCOURS.md) :
+A01 à A05, puis conception 01 à 10, exercices 01 à 10, B01 à B12, C01/C02,
+projet-01, et enfin fil-rouge 01 à 06 avec `atlas-core`.
 
 ## La porte de sortie
 
@@ -24,13 +29,13 @@ Le niveau 0 est franchi quand tu peux montrer :
 
 | Bloc | Chemin | Volume `.md` | Rôle |
 |---|---|---:|---|
-| Fil rouge | [fil-rouge/](fil-rouge) | 10 499 mots | six chapitres qui construisent `atlas-core` |
-| Cours NestJS | [nestjs/](nestjs/README.md) | 274 307 mots | cours progressif A01 à C02 |
-| Conception | [conception/](conception/README.md) | 81 271 mots | dix fiches et dix modèles |
-| Exercices | [exercices/](exercices/README.md) | 47 281 mots | dix exercices de conception |
-| Projet 01 | [projet-01/](projet-01/README.md) | 10 296 mots | premier projet complet |
+| Fil rouge | [fil-rouge/](fil-rouge) | environ 10 000 mots | six chapitres qui construisent `atlas-core` |
+| Cours NestJS | [nestjs/](nestjs/README.md) | environ 275 000 mots | cours progressif A01 à C02 |
+| Conception | [conception/](conception/README.md) | environ 81 000 mots | dix fiches et dix modèles |
+| Exercices | [exercices/](exercices/README.md) | environ 47 000 mots | dix exercices de conception |
+| Projet 01 | [projet-01/](projet-01/README.md) | environ 10 000 mots | premier projet complet |
 
-Ces volumes sont des nombres de mots des fichiers Markdown, `node_modules`
+Ces volumes sont des ordres de grandeur des fichiers Markdown, `node_modules`
 exclu. Ils montrent la vraie taille du niveau : le fil rouge n'est pas le niveau
 entier.
 
@@ -88,7 +93,8 @@ La première publication du N0 ne contenait pas la mesure conteneurisée ; elle 
 résultats à 150, 300 et 500 utilisateurs virtuels appartiennent au niveau 1 et
 sont racontés dans
 [`niveau-1/00-etape-0-une-seule-machine.md`](../niveau-1/00-etape-0-une-seule-machine.md).
-Le chapitre 06 garde un résumé et renvoie à cet extrait.
+Le chapitre 06 s'arrête à la mesure du niveau 0 et renvoie à cet extrait pour la
+suite.
 
 ## Comment lire ce niveau
 

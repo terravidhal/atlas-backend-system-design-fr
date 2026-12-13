@@ -1,6 +1,7 @@
 # Concevoir avant de coder — dossier de conception backend
 
-> **Statut** : ce parcours est une proposition ; tu peux l'adapter.
+> **Statut** : ce bloc est l'étape 2 du parcours officiel ; voir
+> [`PARCOURS.md`](../../PARCOURS.md).
 > **But** : apprendre à concevoir un backend avant d'écrire la première ligne de code.
 > **Public** : débutant qui a déjà vu les bases de NestJS avec le projet A « Carnet ».
 > **Livrable de chaque module** : un guide de cours + un modèle vide à copier.
@@ -22,9 +23,8 @@ Si on saute ces questions, on code vite une réponse à la mauvaise question. Ce
 apprend à poser les questions **dans le bon ordre**, puis à écrire les réponses dans des
 documents courts, relus et versionnés.
 
-Ce dossier est une **proposition de parcours**, à valider par le décideur. Il ne remplace ni
-la documentation officielle, ni un livre de référence : il montre une méthode et renvoie
-aux sources.
+Ce dossier est un support de cours. Il ne remplace ni la documentation officielle, ni un
+livre de référence : il montre une méthode et renvoie aux sources.
 
 ---
 
@@ -44,6 +44,9 @@ La méthode complète du projet est dans `../../programme/METHODE.md`. Ce dossie
 **phase amont** : les étapes 1 (exigences) et 4 (modèle de données), plus les décisions
 qui les précèdent.
 
+Dans le parcours officiel, ce dossier est l'étape 2 : après A01 à A05, avant les
+exercices et le projet B. Voir [`PARCOURS.md`](../../PARCOURS.md).
+
 Le chapitre **B01** du projet B applique immédiatement ce dossier. Les modules 01 à 10
 sont donc écrits avant B01, pour que B01 ait une méthode et un exemple à suivre.
 
@@ -51,8 +54,7 @@ sont donc écrits avant B01, pour que B01 ait une méthode et un exemple à suiv
 
 ## 3. Le parcours complet
 
-Le parcours est proposé, à valider par le décideur. Les modules 01 à 10 sont écrits,
-dans l'ordre, sans sauter d'étape.
+Les modules 01 à 10 se lisent dans l'ordre, sans sauter d'étape.
 
 | Module | Sujet | Livrable | État |
 |---|---|---|---|
@@ -137,7 +139,7 @@ n'est pas un cours, et un guide n'est pas un document de projet.
 
 ## 5. Les règles d'écriture
 
-Ces règles sont proposées, à valider par le décideur. Elles s'appliquent à tous les modules.
+Ces règles s'appliquent à tous les modules.
 
 - **Français simple.** Une idée par phrase. On définit un mot avant de l'utiliser.
 - **Sources citées.** Chaque affirmation importante renvoie à une source officielle ou
@@ -178,16 +180,15 @@ donne un dossier de conception complet et rempli, qui sert de base au chapitre B
 - Ce n'est pas un cours payant, ni un résumé d'un cours payant.
 - Ce n'est pas un remplacement de la documentation officielle de NestJS, de PostgreSQL,
   de l'OWASP ou de l'ISO.
-- Ce n'est pas une méthode unique et obligatoire. C'est une méthode **proposée**, à
-  adapter au projet, à valider par le décideur.
+- Ce n'est pas une méthode unique et obligatoire. C'est une méthode à adapter au
+  projet.
 - Ce n'est pas un endroit pour coder. Le code vient après le contrat et le modèle.
 
 ---
 
 ## 8. Portes de validation
 
-Chaque module se termine par une relecture. Le parcours propose ces portes, à valider
-par le décideur :
+Chaque module se termine par une relecture. Le parcours propose ces portes :
 
 1. après 01 : le besoin et le périmètre sont-ils clairs ?
 2. après 02 : chaque exigence a-t-elle une cible et un critère d'acceptation ?
@@ -246,4 +247,5 @@ Les modules 01 à 10 sont écrits. Le module 10 montre le dossier complet assemb
 rempli pour « Prêt de matériel entre voisins ». Lis d'abord
 [`10-dossier-de-conception-complet.md`](10-dossier-de-conception-complet.md), puis
 copie [`modeles/10-dossier-de-conception-complet.md`](modeles/10-dossier-de-conception-complet.md)
-pour ton propre projet. Ce parcours reste une proposition, à valider par le décideur.
+pour ton propre projet. Les décisions de conception, elles, restent marquées
+« proposées, à valider par le décideur ».

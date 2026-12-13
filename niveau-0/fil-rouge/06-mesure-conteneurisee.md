@@ -57,15 +57,13 @@ Cette campagne porte sur **500 tâches**. Elle prouve que la mesure conteneur
 fonctionne ; elle ne prouve pas encore le comportement sur un vrai jeu de
 données.
 
-## 4. Ce que la suite a confirmé
+## 4. Ce qui appartient au niveau 1
 
-La même étape 0 du niveau 1 a chargé un vrai jeu de données (100 000 tâches,
-10 000 utilisateurs) et a poussé la charge jusqu'à 500 utilisateurs virtuels.
-Le pool PostgreSQL devient le premier plafond saturé à 300 VU ; à 500 VU,
-passer de 10 à 20 connexions fait tomber le p95 de 291 à 47 ms.
-
-Ces résultats appartiennent au niveau 1 et sont détaillés dans
+La campagne à 100 000 tâches et 10 000 utilisateurs, poussée jusqu'à 500
+utilisateurs virtuels, appartient au niveau 1. Elle est détaillée dans
 [`niveau-1/00-etape-0-une-seule-machine.md`](../../niveau-1/00-etape-0-une-seule-machine.md).
+Ce chapitre ne reprend pas ses chiffres : ils ne prouvent pas la porte du
+niveau 0.
 
 ## 5. Ce que ce complément change pour le niveau 0
 
@@ -73,8 +71,8 @@ Ces résultats appartiennent au niveau 1 et sont détaillés dans
   build, démarrage, migrations, healthcheck, parcours authentifié, rollback,
   auth et paliers 40/80/160.
 - Le goulot du niveau 0 reste celui du chapitre 05 : **le coût d'autorisation
-  par appel et le pool de connexions**. La mesure conteneurisée le confirme et
-  montre que la taille du pool devient décisive quand la charge monte.
+  par appel et le pool de connexions**. La mesure conteneurisée le confirme sur
+  les paliers 40/80/160.
 - La suite — instrumentation SQL, réduction du coût d'autorisation, puis load
   balancer — appartient au **niveau 1**, qui est en cours. Rien de tout cela
   n'est présenté ici comme publié.
@@ -106,8 +104,8 @@ supprime conteneurs et volume dans un `trap`.
 
 1. Pourquoi une mesure sur l'hôte sans cgroup ne suffit-elle pas à prouver le
    comportement d'un conteneur limité à 2 cœurs ?
-2. À 500 VU, le pool à 10 connexions porte le p95. Pourquoi ne pas simplement
-   mettre le pool à 100 ?
+2. À 160 req/s, le CPU de l'API reste sous 0,6 cœur sur 2. Pourquoi cela ne
+   suffit-il pas à conclure que le pool de connexions n'est pas un goulot ?
 3. Deux runs identiques donnent p95 47 et 84 ms. Sur quels indicateurs
    décides-tu, et pourquoi ?
 4. Quelle mesure du niveau 1 permettrait de savoir si la file du pool vient de

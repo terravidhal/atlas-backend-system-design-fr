@@ -190,17 +190,28 @@ Le niveau 0 ne se termine pas après les six chapitres visibles : le cours NestJ
 
 | Bloc | Chemin | Volume `.md` | Rôle |
 |---|---|---:|---|
-| Fil rouge | `niveau-0/fil-rouge/` | 10 499 mots | six chapitres qui construisent `atlas-core` |
-| Cours NestJS | `niveau-0/nestjs/` | 274 307 mots | cours progressif A01 à C02 |
-| Conception | `niveau-0/conception/` | 81 271 mots | dix fiches et dix modèles |
-| Exercices | `niveau-0/exercices/` | 47 281 mots | dix exercices de conception |
-| Projet 01 | `niveau-0/projet-01/` | 10 296 mots | premier projet complet |
+| Fil rouge | `niveau-0/fil-rouge/` | environ 10 000 mots | six chapitres qui construisent `atlas-core` |
+| Cours NestJS | `niveau-0/nestjs/` | environ 275 000 mots | cours progressif A01 à C02 |
+| Conception | `niveau-0/conception/` | environ 81 000 mots | dix fiches et dix modèles |
+| Exercices | `niveau-0/exercices/` | environ 47 000 mots | dix exercices de conception |
+| Projet 01 | `niveau-0/projet-01/` | environ 10 000 mots | premier projet complet |
 
-Ces volumes sont des nombres de mots des fichiers Markdown, `node_modules` exclu. Le fil rouge n’est que 2,5 % du niveau.
+Ces volumes sont des ordres de grandeur des fichiers Markdown, `node_modules` exclu. Le niveau 0 fait environ **425 000 mots** ; le fil rouge représente environ 2,4 % du niveau.
+
+Le niveau 0 se lit dans l’ordre unique de [`PARCOURS.md`](../PARCOURS.md) : A01 à A05, conception 01 à 10, exercices 01 à 10, B01 à B12, C01/C02, projet 01, puis fil rouge 01 à 06 avec `atlas-core`. Aucun README de bloc ne propose un autre ordre.
+
+**Prérequis par partie** :
+
+| Partie | Node | Autres prérequis |
+|---|---|---|
+| `niveau-0/nestjs/` (A01 à C02) | 26.14.0 recommandé ; minimum 22.22.3 | npm |
+| `niveau-0/conception/` et `niveau-0/exercices/` | aucun | lecture seule |
+| `niveau-0/projet-01/` | 24.22.1, aligné sur `atlas-core` | npm ; PGlite pour les tests |
+| `niveau-0/fil-rouge/` et `atlas-core/` | 24.22.1 ; minimum 24.7 | PostgreSQL 18, Docker optionnel, k6 optionnel |
 
 ### 2.3 Objectifs du niveau 0 et où ils sont traités
 
-Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers. Chaque objectif est couvert par un ou plusieurs blocs réels.
+Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers et pas les chapitres du fil rouge (01 à 06). Ce sont des objectifs transverses, couverts par les cinq blocs réels du niveau 0. Chaque objectif indique où il est traité.
 
 #### M0.1 — Runtime, TypeScript et réseau
 

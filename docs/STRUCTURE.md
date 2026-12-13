@@ -42,6 +42,8 @@ publication, pas avant.
 │   ├── exercices/                 # dix exercices 01 à 10
 │   └── projet-01/                 # premier projet complet
 ├── niveau-1/                      # en préparation
+│   ├── README.md                  # objectif, onze étapes, porte de sortie
+│   └── 00-etape-0-une-seule-machine.md
 └── atlas-core/                    # le fil rouge NestJS + PostgreSQL
     ├── src/
     ├── test/
@@ -54,14 +56,43 @@ publication, pas avant.
 ## Trois règles de structure
 
 1. **Numérotation unique et triable.** Les chapitres utilisent `A01`…`A05`,
-   `B01`…`B12`, `C01`/`C02`. Les fiches de conception utilisent `01`…`10`.
-   Un tri alphabétique donne donc le bon ordre.
+   `B01`…`B12`, `C01`/`C02`. Les fiches de conception utilisent `01`…`10` sans
+   préfixe `C-` : un tri alphabétique donne donc le bon ordre et aucun nom ne
+   collisionne avec les chapitres `C01`/`C02`.
 2. **Un seul ordre de lecture.** [PARCOURS.md](../PARCOURS.md) est la seule
    source d'ordre. Les README des blocs y renvoient et ne racontent pas un autre
    parcours.
 3. **Une seule CI réellement exécutée.** Seuls les workflows de
    `.github/workflows/` à la racine tournent sur GitHub. Les fichiers
    `ci-locale.yml` présents dans les chapitres sont des exemples locaux.
+
+## Ce qui est publié aujourd'hui
+
+Le niveau 0 est complet : cinq blocs pour environ **425 000 mots**, dont les six
+chapitres du fil rouge ne représentent qu’environ 2,4 %.
+
+| Bloc | Chemin | Volume `.md` | Rôle |
+|---|---|---:|---|
+| Fil rouge | `niveau-0/fil-rouge/` | environ 10 000 mots | six chapitres qui mesurent `atlas-core` |
+| Cours NestJS | `niveau-0/nestjs/` | environ 275 000 mots | cours progressif A01 à C02 |
+| Conception | `niveau-0/conception/` | environ 81 000 mots | dix fiches et dix modèles |
+| Exercices | `niveau-0/exercices/` | environ 47 000 mots | dix exercices de conception |
+| Projet 01 | `niveau-0/projet-01/` | environ 10 000 mots | premier projet complet |
+
+Le niveau 1 est **en préparation** : il compte **onze étapes, de 0 à 10**. Seule
+l'étape 0 possède un document publié (`niveau-1/00-etape-0-une-seule-machine.md`) ;
+les étapes 1 à 10 sont annoncées, pas publiées.
+
+## Prérequis par partie
+
+Deux versions de Node coexistent. Ne les mélange pas.
+
+| Partie | Node | Autres prérequis |
+|---|---|---|
+| `niveau-0/nestjs/` (A01 à C02) | 26.14.0 recommandé ; minimum 22.22.3 | npm |
+| `niveau-0/conception/` et `niveau-0/exercices/` | aucun | lecture seule |
+| `niveau-0/projet-01/` | 24.22.1, aligné sur `atlas-core` | npm ; PGlite pour les tests |
+| `niveau-0/fil-rouge/` et `atlas-core/` | 24.22.1 ; minimum 24.7 | PostgreSQL 18, Docker optionnel, k6 optionnel |
 
 ## Le principe : un dossier par niveau
 

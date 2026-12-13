@@ -38,23 +38,48 @@ programmer et qui veulent devenir seniors en architecture backend.
 Chaque niveau est publié quand ses preuves tiennent : le code compile, les
 tests passent, et chaque affirmation chiffrée est datée et reproductible.
 
+## Le niveau 0 en cinq blocs
+
+| Bloc | Chemin | Volume `.md` | Rôle |
+|---|---|---:|---|
+| Fil rouge | [niveau-0/fil-rouge/](niveau-0/fil-rouge) | environ 10 000 mots | six chapitres qui construisent et mesurent `atlas-core` |
+| Cours NestJS | [niveau-0/nestjs/](niveau-0/nestjs/README.md) | environ 275 000 mots | cours progressif A01 à C02 |
+| Conception | [niveau-0/conception/](niveau-0/conception/README.md) | environ 81 000 mots | dix fiches et dix modèles |
+| Exercices | [niveau-0/exercices/](niveau-0/exercices/README.md) | environ 47 000 mots | dix exercices de conception chronométrés |
+| Projet 01 | [niveau-0/projet-01/](niveau-0/projet-01/README.md) | environ 10 000 mots | premier projet complet |
+
+Le niveau 0 fait environ **425 000 mots** : les six chapitres du fil rouge
+représentent environ 2,4 % du total. Le cours NestJS, la conception, les
+exercices et le projet 01 forment l'essentiel du travail.
+
+Le même cas « Prêt de matériel » sert de modèle de conception
+([conception/10](niveau-0/conception/10-dossier-de-conception-complet.md)) puis
+de projet d'implémentation (B01 à B12). Le raccourcisseur d'URL revient trois
+fois, avec trois buts : [exercice 01](niveau-0/exercices/01-raccourcisseur-url.md)
+(conception chronométrée), [projet-01](niveau-0/projet-01/README.md) (livraison
+simple en SQL direct) et [C02](niveau-0/nestjs/C02-revision-raccourcisseur/README.md)
+(révision avancée avec TypeORM, auth et Docker).
+
 ## Par où commencer
 
-Le parcours officiel est dans [PARCOURS.md](PARCOURS.md). Il donne un seul ordre
-de lecture, du premier contrôleur NestJS à la mesure d'`atlas-core`.
+Le parcours officiel est [PARCOURS.md](PARCOURS.md). C'est **le seul ordre de
+lecture** : les README des blocs disent seulement à quelle étape ils se
+trouvent. Le tableau ci-dessous résume ce parcours par profil ; en cas de doute,
+prends la ligne « Tu débutes avec NestJS ».
 
-- **Tu débutes avec NestJS** : commence par
-  [le cours NestJS du niveau 0](niveau-0/nestjs/README.md), puis suis
-  [PARCOURS.md](PARCOURS.md).
-- **Tu connais déjà NestJS** : va directement à
-  [la conception](niveau-0/conception/README.md), puis au projet B.
-- **Tu veux mesurer tout de suite** : lis
-  [le fil rouge](niveau-0/fil-rouge/01-fondations-nestjs.md) et lance
-  [atlas-core](atlas-core/README.md).
+| Profil | Parcours officiel | Ce que tu sautes | Ce que tu ne sautes pas |
+|---|---|---|---|
+| **Tu débutes avec NestJS** | A01 à A05 → conception 01 à 10 → exercices 01 à 10 → B01 à B12 → C01 puis C02 → projet-01 → fil-rouge 01 à 06 avec `atlas-core` | rien | rien |
+| **Tu connais déjà NestJS** | conception 01 à 10 → exercices → B01 à B12 → C02 → projet-01 → fil-rouge | A01 à A05 | B01 à B12, fil rouge |
+| **Tu connais déjà la conception** | B01 à B12 → C01/C02 → projet-01 → fil-rouge | la lecture linéaire de conception 01 à 10 | les exercices, au moins en révision |
+| **Tu veux mesurer tout de suite** | fil-rouge 01 à 06 + `atlas-core` | A/B/C et la conception | lire `conception/10` comme exemple |
+| **Tu prépares un entretien** | conception 01 à 10 + exercices 01 à 10 | le code NestJS | la méthode et les calculs |
+| **Tu vises la production** | B01 à B12 → fil-rouge 05 et 06 + `atlas-core` | « Carnet » si tu connais NestJS | tests, migrations, observabilité |
 
-Le programme complet décrit la carte des niveaux et des capstones :
-[programme/PROGRAMME.md](programme/PROGRAMME.md). Il ne remplace pas l'ordre de
-lecture.
+Le détail des étapes, des prérequis et de ce qui reste obligatoire est dans
+[PARCOURS.md](PARCOURS.md). Le programme complet décrit la carte des niveaux et
+des capstones : [programme/PROGRAMME.md](programme/PROGRAMME.md). Il ne remplace
+pas l'ordre de lecture.
 
 Le programme s'appuie aussi sur :
 
@@ -146,7 +171,7 @@ scripts/               outils de vérification (liens Markdown, découverte des 
 ```
 
 Le niveau 0 est le plus gros bloc de texte du dépôt : environ 425 000 mots. Les
-six chapitres visibles du fil rouge ne sont que 2,5 % de ces mots ; le cours
+six chapitres visibles du fil rouge représentent environ 2,4 % de ces mots ; le cours
 NestJS, la conception, les exercices et le projet complètent le niveau.
 
 ## Soutenir Atlas

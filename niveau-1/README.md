@@ -22,6 +22,22 @@ nouveau.
 - déployer sur Kubernetes et simuler un multi-région ;
 - stabiliser le système avec des SLO et un game day.
 
+## Ce qui est déjà prouvé
+
+Seule l'étape 0 est mesurée. Le niveau 0 en gardait un résumé ; le détail est
+dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md). On peut
+déjà affirmer, avec les chiffres publiés :
+
+- la campagne a chargé **100 000 tâches** et **10 000 utilisateurs** et a poussé
+  la charge jusqu'à **500 utilisateurs virtuels** ;
+- le **pool PostgreSQL** est le premier plafond saturé : il sature à **300 VU**
+  (10 connexions actives, jusqu'à 33 en attente) ;
+- à **500 VU**, passer le pool de 10 à 20 connexions fait tomber le p95 de
+  **291 ms à 47 ms**, sans saturer le CPU.
+
+Ces chiffres sont des mesures datées, pas des cibles. Ils ne prouvent pas encore
+les étapes 1 à 10.
+
 ## Les onze étapes (0 à 10)
 
 Le programme complet décrit chaque étape dans sa section 3 :

@@ -8,15 +8,19 @@ Le niveau 0 contient cinq blocs :
 
 | Bloc | Chemin | Rôle | Volume `.md` |
 |---|---|---|---:|
-| Fil rouge | `niveau-0/fil-rouge/` | six chapitres qui construisent et mesurent `atlas-core` | 10 499 mots |
-| Cours NestJS | `niveau-0/nestjs/` | cours progressif A01 à C02 | 274 307 mots |
-| Conception | `niveau-0/conception/` | dix fiches et dix modèles, de l'étude préalable au dossier complet | 81 271 mots |
-| Exercices | `niveau-0/exercices/` | dix exercices de conception chronométrés | 47 281 mots |
-| Projet 01 | `niveau-0/projet-01/` | premier projet complet : conception et API d'un raccourcisseur d'URL | 10 296 mots |
+| Fil rouge | `niveau-0/fil-rouge/` | six chapitres qui construisent et mesurent `atlas-core` | environ 10 000 mots |
+| Cours NestJS | `niveau-0/nestjs/` | cours progressif A01 à C02 | environ 275 000 mots |
+| Conception | `niveau-0/conception/` | dix fiches et dix modèles, de l'étude préalable au dossier complet | environ 81 000 mots |
+| Exercices | `niveau-0/exercices/` | dix exercices de conception chronométrés | environ 47 000 mots |
+| Projet 01 | `niveau-0/projet-01/` | premier projet complet : conception et API d'un raccourcisseur d'URL | environ 10 000 mots |
 
-Le niveau 0 n'est donc pas un « socle minimum » de 10 000 mots : c'est le plus
-gros bloc de texte du dépôt. Les six chapitres du fil rouge sont la partie
-visible, pas la totalité du travail.
+Le niveau 0 fait environ **425 000 mots** : ce n'est pas un « socle minimum » de
+10 000 mots, c'est le plus gros bloc de texte du dépôt. Les six chapitres du fil
+rouge sont la partie visible, pas la totalité du travail.
+
+**Numérotation** : les chapitres NestJS sont `A01`…`A05`, `B01`…`B12`,
+`C01`/`C02`. Les fiches de conception sont `01`…`10`, sans préfixe : elles ne
+collisionnent donc pas avec les chapitres `C01`/`C02`.
 
 ## Parcours débutant NestJS
 
@@ -75,6 +79,12 @@ exercices avant le projet B.
 
 Le même cas « Prêt de matériel » est aussi le dossier de conception complet de
 `niveau-0/conception/10` : c'est un modèle avant d'être une implémentation.
+
+Le raccourcisseur d'URL revient trois fois, avec trois rôles distincts :
+l'[exercice 01](niveau-0/exercices/01-raccourcisseur-url.md) est une réponse de
+conception chronométrée, [projet-01](niveau-0/projet-01/README.md) est la
+livraison simple en SQL direct, et [C02](niveau-0/nestjs/C02-revision-raccourcisseur/README.md)
+est la révision avancée avec TypeORM, authentification, droits et Docker.
 
 ## Règle de lecture
 
