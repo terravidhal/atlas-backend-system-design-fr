@@ -23,12 +23,12 @@ Le niveau 0 est franchi quand tu peux montrer :
 
 | Chapitre | Contenu |
 |---|---|
-| [01 — Fondations](01-fondations-nestjs.md) | Modules NestJS, configuration validée, DTO, erreurs RFC 9457, logs JSON, sondes, PostgreSQL, migrations, domaine `tasks`, tests |
-| [02 — Observabilité et première baseline](02-observabilite-et-premiere-baseline.md) | Métriques `/metrics`, traces `traceparent`, premier scénario de charge, reproductibilité |
-| [03 — Mesurer par paliers](03-mesurer-par-paliers.md) | Palier 40/80/160 req/s, latence client contre latence serveur, recherche du genou |
-| [04 — Authentification et isolation](04-auth-et-isolation.md) | Argon2id, JWT court, refresh opaque avec rotation, workspaces, gardes, refus `401`/`403`/`404` |
-| [05 — Contrat, CI et déploiement](05-contrat-ci-deploiement.md) | OpenAPI 3.1, tests de contrat, CI, déploiement compose, rollback, mesure finale |
-| [06 — Mesure conteneurisée](06-mesure-conteneurisee.md) | La mesure dans les limites réelles (`cpus: 2`, `mem_limit: 2g`) et ce qu'elle a confirmé |
+| [01 — Fondations](fil-rouge/01-fondations-nestjs.md) | Modules NestJS, configuration validée, DTO, erreurs RFC 9457, logs JSON, sondes, PostgreSQL, migrations, domaine `tasks`, tests |
+| [02 — Observabilité et première baseline](fil-rouge/02-observabilite-et-premiere-baseline.md) | Métriques `/metrics`, traces `traceparent`, premier scénario de charge, reproductibilité |
+| [03 — Mesurer par paliers](fil-rouge/03-mesurer-par-paliers.md) | Palier 40/80/160 req/s, latence client contre latence serveur, recherche du genou |
+| [04 — Authentification et isolation](fil-rouge/04-auth-et-isolation.md) | Argon2id, JWT court, refresh opaque avec rotation, workspaces, gardes, refus `401`/`403`/`404` |
+| [05 — Contrat, CI et déploiement](fil-rouge/05-contrat-ci-deploiement.md) | OpenAPI 3.1, tests de contrat, CI, déploiement compose, rollback, mesure finale |
+| [06 — Mesure conteneurisée](fil-rouge/06-mesure-conteneurisee.md) | La mesure dans les limites réelles (`cpus: 2`, `mem_limit: 2g`) et ce qu'elle a confirmé |
 
 Deux dossiers accompagnent ces chapitres :
 
@@ -36,7 +36,7 @@ Deux dossiers accompagnent ces chapitres :
   (C-1 à C-10) et leurs modèles à remplir : étude préalable, cahier des charges,
   modèle relationnel, UML/C4, DDD, choix de base, sécurité, hébergement, tests
   et dossier complet ;
-- [fondations-nestjs/](fondations-nestjs/README.md) — le cours NestJS progressif
+- [fondations-nestjs/](nestjs/README.md) — le cours NestJS progressif
   (`nestjs-de-zero`), les dix exercices de system design et le projet de
   synthèse `projet-01`.
 
@@ -66,7 +66,7 @@ chapitre 06 raconte ce complément et ce que la suite a confirmé à 150, 300 et
 Tu peux lire les chapitres dans l'ordre, puis choisir ta porte d'entrée :
 
 - tu débutes avec NestJS : commence par
-  [fondations-nestjs/nestjs-de-zero/](fondations-nestjs/nestjs-de-zero/README.md) ;
+  [fondations-nestjs/nestjs-de-zero/](nestjs/README.md) ;
 - tu veux d'abord apprendre à concevoir avant de coder : commence par
   [conception/](conception/README.md) ;
 - tu veux mesurer tout de suite : lis les chapitres 01 à 06 et lance

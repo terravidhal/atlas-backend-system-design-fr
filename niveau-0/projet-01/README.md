@@ -89,7 +89,7 @@ Toutes les erreurs sont en `application/problem+json`. La redirection renvoie `C
 
 ## Ressources vérifiées
 
-Liens ouverts le **29 novembre 2026**. Les numéros renvoient à [`../../../programme/SOURCES.md`](../../../programme/SOURCES.md).
+Liens ouverts le **29 novembre 2026**. Les numéros renvoient à [`../../../programme/SOURCES.md`](../../programme/SOURCES.md).
 
 | N° | Ressource | Vérification |
 |---|---|---|

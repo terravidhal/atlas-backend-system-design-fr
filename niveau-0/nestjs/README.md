@@ -11,9 +11,28 @@ On part d'un premier contrôleur HTTP et on arrive à une API testée, sécuris�
 configurée par environnement et prête à être déployée. Chaque chapitre est un
 dossier autonome : on entre dans le dossier, on lance, on lit, on code.
 
+## Ce bloc dans le niveau 0
+
+Ce dossier est le **cours NestJS** du niveau 0. Il se lit à l'étape 1, puis à
+l'étape 4 et à l'étape 5 du parcours officiel : consulte
+[PARCOURS.md](../../PARCOURS.md).
+
+Les deux autres blocs pratiques sont séparés :
+
+- [conception/](../conception/README.md) : la méthode de conception, à lire
+  entre le projet A et le projet B ;
+- [exercices/](../exercices/README.md) : dix exercices de conception, à faire
+  après la méthode ;
+- [projet-01/](../projet-01/README.md) : le premier projet complet, à réaliser
+  après C02 ou après B01 à B12.
+
+Chaque chapitre est un projet npm autonome. La CI racine teste chaque chapitre
+dans un job dédié ; les fichiers `ci-locale.yml` présents dans les chapitres
+sont des exemples locaux, pas des workflows GitHub.
+
 ## État
 
-**Phase 0 terminée** : le socle est en place (index, modèle de chapitre, modèle
+Le socle est en place (index, modèle de chapitre, modèle
 de dépôt, versions figées, ADR sur l'ORM, CI). Les chapitres **A1** à **A5** sont
 disponibles : le projet A « Carnet » est complet et vérifié depuis des dossiers
 propres. Chaque chapitre se lance et se teste seul depuis son dossier.

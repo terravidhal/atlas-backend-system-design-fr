@@ -40,7 +40,7 @@
 - Le sel est aléatoire (16 octets) et unique par hash. Le mot de passe n'est
   **jamais** journalisé, renvoyé par l'API ou stocké en clair.
 - Le coût est mesuré et résumé dans
-  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/04-auth-et-isolation.md).
+  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/fil-rouge/04-auth-et-isolation.md).
   Sur cette machine, un hash Argon2id prend environ **41 ms en médiane**.
 
 ### 2.2 Politique de mot de passe
@@ -211,7 +211,7 @@ Aucun n'est présenté comme résolu.
 - Tests unitaires : `src/auth/password.spec.ts`, `src/auth/jwt.spec.ts`,
   `src/auth/refresh-token.spec.ts`.
 - Mesure du coût :
-  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/04-auth-et-isolation.md)
+  [`niveau-0/04-auth-et-isolation.md`](../../niveau-0/fil-rouge/04-auth-et-isolation.md)
   (résumé chiffré).
 
 Une phrase de ce document sans test correspondant est une intention, pas une

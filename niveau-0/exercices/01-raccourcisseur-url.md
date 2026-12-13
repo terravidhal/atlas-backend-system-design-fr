@@ -2,7 +2,7 @@
 
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../../conception/).
+> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -504,9 +504,9 @@ Il n'existe pas de raccourcisseur dans nos dépôts. On réutilise donc les
 conventions déjà écrites :
 
 - les erreurs au format RFC 9457 viennent de
-  [`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs-de-zero/B4-reponses-serialisation/) ;
+  [`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs/B4-reponses-serialisation/) ;
 - l'authentification et le propriétaire viennent de
-  [`../nestjs-de-zero/B5-authentification/`](../nestjs-de-zero/B5-authentification/) ;
+  [`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/) ;
 - la limitation de création peut réutiliser l'idée du limiteur de B5, mais pas
   son stockage : B5 compte dans PostgreSQL, alors qu'un quota par compte à fort
   débit demande un compteur atomique dans Redis (voir exercice 02).

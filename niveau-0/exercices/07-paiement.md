@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../../conception/).
+> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -694,7 +694,7 @@ Deux briques existantes sont utiles à connaître :
 
 - l'authentification de B5, pour protéger les routes d'administration et
   identifier l'opérateur qui rembourse :
-  [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:117`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) ;
+  [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:117`](../nestjs/B5-authentification/src/auth/auth.service.ts) ;
 - la tâche planifiée de `certifstudio`, qui montre un rappel quotidien protégé
   par un secret :
   `app/api/cron/rattrapage/route.ts:9` et `vercel.json:3`.

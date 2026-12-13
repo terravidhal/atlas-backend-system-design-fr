@@ -2,7 +2,7 @@
 
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../../conception/).
+> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -597,9 +597,9 @@ grande échelle préfère une pagination par curseur, car `OFFSET` oblige la bas
 parcourir les lignes précédentes.
 
 À réutiliser : les erreurs RFC 9457 de
-[`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs-de-zero/B4-reponses-serialisation/),
+[`../nestjs-de-zero/B4-reponses-serialisation/`](../nestjs/B4-reponses-serialisation/),
 l'authentification et le propriétaire de
-[`../nestjs-de-zero/B5-authentification/`](../nestjs-de-zero/B5-authentification/),
+[`../nestjs-de-zero/B5-authentification/`](../nestjs/B5-authentification/),
 et la contrainte d'unicité de B2 comme modèle de garantie côté base.
 
 Ce qui manque et qu'il faudrait écrire : un index de recherche, une outbox

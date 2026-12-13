@@ -43,7 +43,7 @@ Les étapes 1 à 8 sont terminées. L'API NestJS est dans [`../api/`](../api/REA
 
 ## Lectures minimales
 
-Les numéros renvoient à [`../../../../programme/SOURCES.md`](../../../../programme/SOURCES.md) :
+Les numéros renvoient à [`../../../../programme/SOURCES.md`](../../../programme/SOURCES.md) :
 
 - n° 1 — NestJS, First steps ;
 - n° 2 — The NestJS Handbook ;

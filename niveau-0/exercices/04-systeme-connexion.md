@@ -2,7 +2,7 @@
 
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
-> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../../conception/).
+> **Méthode** : C-1 à C-10 du dossier [`../../conception/`](../conception/).
 > **Statut** : exercice et corrigé proposés, à relire par toi.
 
 ---
@@ -584,19 +584,19 @@ système. On le lit avant de répondre, puis on compare.
 
 | Sujet | Fichier | Ce qu'on y trouve |
 |---|---|---|
-| Hachage | [`../nestjs-de-zero/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs-de-zero/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
-| Hash factice | [`.../hacheur-argon2.ts:33`](../nestjs-de-zero/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | même temps pour un email inconnu |
-| Durée de session | [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:33`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | 8 heures |
-| Limite d'essais | [`.../auth.service.ts:36`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | fenêtre de 15 minutes, 5 essais |
-| Comptage avant vérification | [`.../auth.service.ts:67`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | la limite est vérifiée avant Argon2id |
-| Enregistrement d'un échec | [`.../auth.service.ts:89`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | une ligne par échec |
-| Réinitialisation après succès | [`.../auth.service.ts:93`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | le compteur repart à zéro |
-| Validation de session | [`.../auth.service.ts:117`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | lecture de la session à chaque requête |
-| Délai `Retry-After` | [`.../auth.service.ts:180`](../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts) | calcul du délai |
-| Jeton de 32 octets | [`.../auth/infrastructure/generateur-jeton.ts:6`](../nestjs-de-zero/B5-authentification/src/auth/infrastructure/generateur-jeton.ts) | 256 bits aléatoires |
-| Cookie | [`.../auth/infrastructure/cookies.ts:54`](../nestjs-de-zero/B5-authentification/src/auth/infrastructure/cookies.ts) | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
-| Table des sessions | [`.../base-de-donnees/entites/session-utilisateur.entity.ts:11`](../nestjs-de-zero/B5-authentification/src/base-de-donnees/entites/session-utilisateur.entity.ts) | empreinte du jeton unique |
-| Table des tentatives | [`.../base-de-donnees/entites/tentative-connexion.entity.ts:12`](../nestjs-de-zero/B5-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts) | une ligne par échec, email haché |
+| Hachage | [`../nestjs-de-zero/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts:15`](../nestjs/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | Argon2id, 19 Mio, deux passages |
+| Hash factice | [`.../hacheur-argon2.ts:33`](../nestjs/B5-authentification/src/utilisateurs/infrastructure/hacheur-argon2.ts) | même temps pour un email inconnu |
+| Durée de session | [`../nestjs-de-zero/B5-authentification/src/auth/auth.service.ts:33`](../nestjs/B5-authentification/src/auth/auth.service.ts) | 8 heures |
+| Limite d'essais | [`.../auth.service.ts:36`](../nestjs/B5-authentification/src/auth/auth.service.ts) | fenêtre de 15 minutes, 5 essais |
+| Comptage avant vérification | [`.../auth.service.ts:67`](../nestjs/B5-authentification/src/auth/auth.service.ts) | la limite est vérifiée avant Argon2id |
+| Enregistrement d'un échec | [`.../auth.service.ts:89`](../nestjs/B5-authentification/src/auth/auth.service.ts) | une ligne par échec |
+| Réinitialisation après succès | [`.../auth.service.ts:93`](../nestjs/B5-authentification/src/auth/auth.service.ts) | le compteur repart à zéro |
+| Validation de session | [`.../auth.service.ts:117`](../nestjs/B5-authentification/src/auth/auth.service.ts) | lecture de la session à chaque requête |
+| Délai `Retry-After` | [`.../auth.service.ts:180`](../nestjs/B5-authentification/src/auth/auth.service.ts) | calcul du délai |
+| Jeton de 32 octets | [`.../auth/infrastructure/generateur-jeton.ts:6`](../nestjs/B5-authentification/src/auth/infrastructure/generateur-jeton.ts) | 256 bits aléatoires |
+| Cookie | [`.../auth/infrastructure/cookies.ts:54`](../nestjs/B5-authentification/src/auth/infrastructure/cookies.ts) | `HttpOnly`, `SameSite=Lax`, `Secure` en production |
+| Table des sessions | [`.../base-de-donnees/entites/session-utilisateur.entity.ts:11`](../nestjs/B5-authentification/src/base-de-donnees/entites/session-utilisateur.entity.ts) | empreinte du jeton unique |
+| Table des tentatives | [`.../base-de-donnees/entites/tentative-connexion.entity.ts:12`](../nestjs/B5-authentification/src/base-de-donnees/entites/tentative-connexion.entity.ts) | une ligne par échec, email haché |
 
 Ce que B5 ne fait pas encore, et que l'exercice ajoute :
 

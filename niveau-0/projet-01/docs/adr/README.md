@@ -14,7 +14,7 @@ Un ADR par décision structurante. Un ADR n'est pas supprimé : il est remplacé
 
 ## Comment écrire un ADR
 
-1. Copier le modèle de [`../../../../../programme/METHODE.md`](../../../../../programme/METHODE.md), étape 6.
+1. Copier le modèle de [`../../../../../programme/METHODE.md`](../../../../programme/METHODE.md), étape 6.
 2. Donner un numéro à quatre chiffres et un titre court.
 3. Décrire le contexte sans opinion, puis la décision en une ou deux phrases.
 4. Lister les alternatives et pourquoi elles ont été refusées.
