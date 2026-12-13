@@ -69,8 +69,8 @@ dans l'ordre, sans sauter d'étape.
 
 ```mermaid
 flowchart TD
-    C01["01 Étude préalable"] --> C02["02 Cahier des charges"]
-    C02 --> C3["03 Merise"]
+    C1["01 Étude préalable"] --> C2["02 Cahier des charges"]
+    C2 --> C3["03 Merise"]
     C3 --> C4["04 UML et C4"]
     C4 --> C5["05 DDD et event storming"]
     C5 --> C6["06 Choix de la base"]

@@ -399,19 +399,19 @@ ni jeton, ni adresse IP en clair si une empreinte suffit.
 ```mermaid
 flowchart LR
     C["Navigateur"] -->|"HTTPS"| LB["Répartiteur de charge"]
-    LB --> A01["API session 1"]
-    LB --> A02["API session 2"]
-    A01 -->|"écriture sessions"| PG[("PostgreSQL<br/>source de vérité")]
-    A02 -->|"écriture sessions"| PG
-    A01 -->|"lecture session"| R[("Cache de session<br/>TTL court")]
-    A02 -->|"lecture session"| R
-    A01 -->|"lire comptes"| REP[("Réplica<br/>lecture")]
-    A02 -->|"lire comptes"| REP
-    A01 -->|"lien de réinitialisation"| Q["File de notifications"]
-    A02 -->|"lien de réinitialisation"| Q
+    LB --> A1["API session 1"]
+    LB --> A2["API session 2"]
+    A1 -->|"écriture sessions"| PG[("PostgreSQL<br/>source de vérité")]
+    A2 -->|"écriture sessions"| PG
+    A1 -->|"lecture session"| R[("Cache de session<br/>TTL court")]
+    A2 -->|"lecture session"| R
+    A1 -->|"lire comptes"| REP[("Réplica<br/>lecture")]
+    A2 -->|"lire comptes"| REP
+    A1 -->|"lien de réinitialisation"| Q["File de notifications"]
+    A2 -->|"lien de réinitialisation"| Q
     Q --> MAIL["Service d'e-mail"]
-    A01 -->|"audit"| LOG["Journal d'audit"]
-    A02 -->|"audit"| LOG
+    A1 -->|"audit"| LOG["Journal d'audit"]
+    A2 -->|"audit"| LOG
 ```
 
 ### 6.1 Chemin d'une connexion

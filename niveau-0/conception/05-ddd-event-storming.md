@@ -184,10 +184,10 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    C01["DemanderEmprunt"] --> E1["EmpruntDemande"]
+    C1["DemanderEmprunt"] --> E1["EmpruntDemande"]
     E1 --> P1{"MaterielDisponible ?"}
-    P1 -- oui --> C02["AccepterEmprunt"]
-    C02 --> E2["EmpruntAccepte"]
+    P1 -- oui --> C2["AccepterEmprunt"]
+    C2 --> E2["EmpruntAccepte"]
     E2 --> P2["NotifierPreteur"]
     P2 --> C3["RemettreMateriel"]
     C3 --> E3["EmpruntEnCours"]
@@ -513,9 +513,9 @@ le glossaire : il révèle souvent la frontière.
 
 ```mermaid
 flowchart LR
-    C01["DemanderPret"] --> E1["PretDemande"]
-    E1 --> C02["AccepterPret"]
-    C02 --> E2["PretAccepte"]
+    C1["DemanderPret"] --> E1["PretDemande"]
+    E1 --> C2["AccepterPret"]
+    C2 --> E2["PretAccepte"]
     E2 --> C3["DeclarerRetour"]
     C3 --> E3["ExemplaireRetourne"]
     E3 --> E4["PretTermine"]

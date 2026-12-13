@@ -1033,8 +1033,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    C01["Client 1"] <-->|WebSocket| GW["Gateway temps réel"]
-    C02["Client 2"] <-->|WebSocket| GW
+    C1["Client 1"] <-->|WebSocket| GW["Gateway temps réel"]
+    C2["Client 2"] <-->|WebSocket| GW
     C3["Client 3"] <-->|WebSocket| GW
     GW --> MSG["Service messages"]
     MSG --> DS["Data service / coalescing"]

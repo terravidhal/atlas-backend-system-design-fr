@@ -79,10 +79,10 @@
 
 ```mermaid
 flowchart LR
-    C01["[Commande1]"] --> E1["[Evenement1]"]
+    C1["[Commande1]"] --> E1["[Evenement1]"]
     E1 --> P1{"[Policy ou decision]"}
-    P1 -- oui --> C02["[Commande2]"]
-    C02 --> E2["[Evenement2]"]
+    P1 -- oui --> C2["[Commande2]"]
+    C2 --> E2["[Evenement2]"]
     E2 --> E3["[Evenement3]"]
 ```
 
