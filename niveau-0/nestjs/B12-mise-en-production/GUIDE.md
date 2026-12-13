@@ -1,5 +1,14 @@
 # B12 — Mise en production
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 37 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B12.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie plus lourde.** Ce chapitre utilise Docker et PostgreSQL 18. Compte environ 4 Go de mémoire libre. Si ta machine est faible, utilise GitHub Codespaces, ou lis sans exécuter Docker. Détails : [docs/AVANT-DE-COMMENCER.md](../../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B11 terminé ·
 > **Livrable** : une API livrée en image Docker multi-étapes, démarrée avec
 > PostgreSQL par `docker compose`, avec migrations au déploiement, deux sondes
@@ -942,3 +951,9 @@ elle ne doit jamais contenir de secret ni d'identifiant interne.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05, B08, B09, B10 et B11 sont conservées sans
       changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B11 — Requêtes avancées](../B11-requetes-avancees/GUIDE.md) · **Étape suivante :** [C01 — TypeScript utile pour NestJS](../C01-typescript-pour-nestjs/GUIDE.md)
+<!-- parcours-nav-footer:end -->

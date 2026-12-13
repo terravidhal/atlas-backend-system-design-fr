@@ -1,5 +1,14 @@
 # 05 — Contrat, CI et déploiement vérifié
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 45 sur 47 du parcours.** Bloc : Fil rouge, chapitre 05.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce chapitre lance des mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Chapitre 05.** Les chapitres précédents ont construit une API qui fonctionne,
 > se teste et se mesure. Il manquait trois choses pour franchir la porte du
 > niveau 0 : un **contrat explicite** pour les clients, une **chaîne
@@ -337,3 +346,9 @@ POSTGRES_PORT_LOCAL=55445 PORT_LOCAL=3100 \
 La porte du niveau 0 est franchie sur le code, les tests, le contrat, le
 déploiement et la mesure sur l'hôte. Il reste la mesure dans les limites réelles
 du conteneur. Le chapitre 06 raconte comment ce trou a été fermé.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [04 — Authentification, sessions et isolation multi-tenant](04-auth-et-isolation.md) · **Étape suivante :** [06 — La mesure conteneurisée : le trou refermé](06-mesure-conteneurisee.md)
+<!-- parcours-nav-footer:end -->

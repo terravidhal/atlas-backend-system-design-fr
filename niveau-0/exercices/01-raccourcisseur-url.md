@@ -1,5 +1,10 @@
 # 01 — Raccourcisseur d'URL
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 16 sur 47 du parcours.** Bloc : Exercices, exercice 01.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -615,3 +620,9 @@ cela ajoute de la cohérence à gérer et des coûts.
 | Redis — Strings | <https://redis.io/docs/latest/develop/data-types/strings/> | cache de valeurs simples |
 | RFC 9457 — Problem Details | <https://www.rfc-editor.org/rfc/rfc9457.html> | format d'erreur |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [Guide du bloc Exercices](GUIDE.md) · **Étape suivante :** [02 — Limiteur de requêtes](02-limiteur-requetes.md)
+<!-- parcours-nav-footer:end -->

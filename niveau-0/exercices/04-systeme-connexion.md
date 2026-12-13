@@ -1,5 +1,10 @@
 # 04 — Système de connexion
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 19 sur 47 du parcours.** Bloc : Exercices, exercice 04.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -725,3 +730,9 @@ sensibles, j'exige une seconde vérification. Enfin, je prévois une route
 | CWE-307 | <https://cwe.mitre.org/data/definitions/307.html> | essais d'authentification excessifs |
 | PostgreSQL — Transaction Isolation | <https://www.postgresql.org/docs/current/transaction-iso.html> | deux créations simultanées |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [03 — Cache distribué](03-cache-distribue.md) · **Étape suivante :** [05 — Service de notifications](05-service-notifications.md)
+<!-- parcours-nav-footer:end -->

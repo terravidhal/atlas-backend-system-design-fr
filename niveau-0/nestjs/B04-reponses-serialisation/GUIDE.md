@@ -1,5 +1,10 @@
 # B04 — Réponses, sérialisation et erreurs
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 29 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B04.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 à 6 h · **Prérequis** : B03 terminé ·
 > **Livrable** : une API dont toutes les réponses ont la même forme, dont le
 > hash du mot de passe ne sort jamais, et dont les listes sont paginées.
@@ -855,3 +860,9 @@ des règles communes.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B03 — Comptes utilisateurs, validation et hachage](../B03-utilisateurs/GUIDE.md) · **Étape suivante :** [B05 — Authentification de zéro](../B05-authentification/GUIDE.md)
+<!-- parcours-nav-footer:end -->

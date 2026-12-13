@@ -1,5 +1,10 @@
 # B03 — Comptes utilisateurs, validation et hachage
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 28 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B03.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 à 6 h · **Prérequis** : B02 terminé ·
 > **Livrable** : une route `POST /utilisateurs` qui crée un compte, refuse un
 > email déjà pris et ne stocke jamais le mot de passe en clair.
@@ -1009,3 +1014,9 @@ que l'on expose, et on teste l'absence des champs sensibles. Cette habitude
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B02 — Base de données, ORM et migrations](../B02-base-de-donnees-orm/GUIDE.md) · **Étape suivante :** [B04 — Réponses, sérialisation et erreurs](../B04-reponses-serialisation/GUIDE.md)
+<!-- parcours-nav-footer:end -->

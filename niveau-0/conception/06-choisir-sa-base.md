@@ -1,5 +1,10 @@
 # 06 — Choisir sa base : relationnelle, document, clé-valeur, colonnes, graphe, séries temporelles, vecteurs
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 11 sur 47 du parcours.** Bloc : Conception, fiche 06.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 03, 04, 05 · **Livrable** : une grille de
 > décision remplie, copiée depuis `modeles/06-choisir-sa-base.md`.
 >
@@ -723,3 +728,9 @@ surveiller et à comprendre.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [05 — Modélisation métier : DDD, event storming, contextes](05-ddd-event-storming.md) · **Étape suivante :** [07 — Sécurité dès la conception : STRIDE, OWASP Top 10, ASVS, données personnelles, secrets](07-securite-des-la-conception.md)
+<!-- parcours-nav-footer:end -->

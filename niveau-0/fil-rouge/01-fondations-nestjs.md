@@ -1,5 +1,14 @@
 # 01 — Fondations : le squelette d'`atlas-core`
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 41 sur 47 du parcours.** Bloc : Fil rouge, chapitre 01.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie plus lourde.** Ce chapitre a besoin de PostgreSQL 18, ou de Docker, ou du PostgreSQL embarqué fourni. Compte 8 Go de mémoire pour être à l'aise. Si ta machine est faible, utilise GitHub Codespaces (2 cœurs, 8 Go par défaut). Détails et limites : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Chapitre 01.** Ce chapitre construit le socle : une application NestJS
 > découpée en modules, une configuration validée, des erreurs uniques, des logs
 > corrélés, PostgreSQL et un premier domaine métier. Aucune mesure de charge
@@ -279,3 +288,9 @@ Réponds avec des chiffres ou des noms de fichiers, pas des impressions.
 
 Le socle répond vite, mais on ne sait pas **combien**. Le chapitre 02 ajoute
 les métriques, les traces et la première baseline.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [Guide du bloc Fil rouge](GUIDE.md) · **Étape suivante :** [02 — Observabilité et première baseline](02-observabilite-et-premiere-baseline.md)
+<!-- parcours-nav-footer:end -->

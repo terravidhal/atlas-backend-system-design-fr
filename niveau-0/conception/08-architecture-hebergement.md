@@ -1,5 +1,10 @@
 # 08 — Choisir son architecture et son hébergement : monolithe, modules, services, coûts
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 13 sur 47 du parcours.** Bloc : Conception, fiche 08.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 02, 04, 05, 06, 07 · **Livrable** : une
 > décision d'architecture et un budget d'hébergement, copiés depuis
 > `modeles/08-architecture-hebergement.md`.
@@ -668,3 +673,9 @@ coût, pas de la décoration.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [07 — Sécurité dès la conception : STRIDE, OWASP Top 10, ASVS, données personnelles, secrets](07-securite-des-la-conception.md) · **Étape suivante :** [09 — Organisation : agile, découpage, estimation, stratégie de tests, définition de « terminé »](09-organisation-tests.md)
+<!-- parcours-nav-footer:end -->

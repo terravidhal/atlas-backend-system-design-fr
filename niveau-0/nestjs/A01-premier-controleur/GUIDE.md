@@ -1,5 +1,10 @@
 # A01 — Installer NestJS et écrire un premier contrôleur
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 1 sur 47 du parcours.** Bloc : Projet A « Carnet », chapitre A01.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 2 h · **Prérequis** : aucun · **Livrable** : une API qui répond sur
 > `GET /sante` avec `{"statut":"ok"}`.
 
@@ -952,3 +957,9 @@ par Nest. Et un test e2e vérifie le contrat HTTP, pas seulement la méthode.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [NestJS de zéro — formation backend](../README.md) · **Étape suivante :** [A02 — Routes, paramètres et corps de requête](../A02-routes-parametres-corps/GUIDE.md)
+<!-- parcours-nav-footer:end -->

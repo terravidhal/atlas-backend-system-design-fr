@@ -1,5 +1,10 @@
 # A02 — Routes, paramètres et corps de requête
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 2 sur 47 du parcours.** Bloc : Projet A « Carnet », chapitre A02.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 3 h · **Prérequis** : chapitre A01 · **Livrable** : un CRUD de notes
 > en mémoire, avec des tests unitaires et e2e.
 
@@ -931,3 +936,9 @@ côté, logique métier de l'autre.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [A01 — Installer NestJS et écrire un premier contrôleur](../A01-premier-controleur/GUIDE.md) · **Étape suivante :** [A03 — Validation avec DTO et pipes](../A03-validation-dto-pipes/GUIDE.md)
+<!-- parcours-nav-footer:end -->

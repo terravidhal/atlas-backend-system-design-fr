@@ -1,5 +1,10 @@
 # B11 — Requêtes avancées
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 36 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B11.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 6 à 8 h · **Prérequis** : B10 terminé ·
 > **Livrable** : un catalogue qui cherche, filtre, trie, pagine et calcule des
 > statistiques dans une seule requête SQL, avec des index prouvés par
@@ -930,3 +935,9 @@ requête.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05, B08, B09 et B10 sont conservées sans
       changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B10 — Droits : admin et utilisateur](../B10-droits/GUIDE.md) · **Étape suivante :** [B12 — Mise en production](../B12-mise-en-production/GUIDE.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,14 @@
 # B02 — Base de données, ORM et migrations
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 27 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B02.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie plus lourde.** Ce chapitre a besoin de PostgreSQL 18, ou de Docker, ou du PostgreSQL embarqué fourni. Compte 8 Go de mémoire pour être à l'aise. Si ta machine est faible, utilise GitHub Codespaces (2 cœurs, 8 Go par défaut). Détails et limites : [docs/AVANT-DE-COMMENCER.md](../../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B01 terminé ·
 > **Livrable** : une API NestJS branchée sur PostgreSQL, avec deux migrations,
 > un seed et des tests e2e contre une vraie base.
@@ -979,3 +988,9 @@ oubliée, le filtre ne fonctionne pas ou laisse passer une valeur invalide.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Toutes les décisions sont « proposées, à valider par le décideur ».
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B01 — Concevoir le projet « Prêt de matériel entre voisins »](../B01-conception/GUIDE.md) · **Étape suivante :** [B03 — Comptes utilisateurs, validation et hachage](../B03-utilisateurs/GUIDE.md)
+<!-- parcours-nav-footer:end -->

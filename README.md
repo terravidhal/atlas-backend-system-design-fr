@@ -64,7 +64,14 @@ simple en SQL direct) et [C02](niveau-0/nestjs/C02-revision-raccourcisseur/READM
 
 Le parcours officiel est [PARCOURS.md](PARCOURS.md). C'est **le seul ordre de
 lecture** ; les README des blocs disent seulement à quelle étape ils se
-trouvent.
+trouvent. Chaque étape indique le **fichier exact à ouvrir**. En haut de chaque
+fichier, tu vois « Tu es ici : étape X sur 47 » ; en bas, le lien vers l'étape
+suivante.
+
+Avant d'installer quoi que ce soit, lis
+[docs/AVANT-DE-COMMENCER.md](docs/AVANT-DE-COMMENCER.md) : il dit quoi installer
+par bloc, quelle machine choisir, et comment récupérer seulement le dossier en
+cours.
 
 Il donne un parcours linéaire pour un débutant NestJS — A01 à A05, puis la
 conception 01 à 10, les exercices 01 à 10, B01 à B12, C01/C02, `projet-01`, et
@@ -154,6 +161,7 @@ LICENSE                licence MIT du code
 LICENSE-docs           licence CC BY 4.0 des textes
 docs/STRUCTURE.md      comment les niveaux suivants s'ajouteront
 docs/PUBLIER-UN-NIVEAU.md  la checklist de publication d'un niveau, FR puis EN
+docs/AVANT-DE-COMMENCER.md  quoi installer, quelle machine, comment récupérer le projet
 programme/             le programme, les patterns, les cas réels, le labo, les sources
 niveau-0/              le niveau 0, en cinq blocs
   fil-rouge/           six chapitres qui construisent et mesurent atlas-core

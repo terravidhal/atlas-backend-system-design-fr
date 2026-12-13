@@ -1,5 +1,10 @@
 # 05 — Service de notifications
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 20 sur 47 du parcours.** Bloc : Exercices, exercice 05.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -787,3 +792,9 @@ des priorités peut suffire ; je le réévalue avec les mesures.
 | Amazon SNS — présentation | <https://docs.aws.amazon.com/sns/latest/dg/welcome.html> | diffusion multi-canal |
 | BullMQ | <https://docs.bullmq.io/> | file et workers |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [04 — Système de connexion](04-systeme-connexion.md) · **Étape suivante :** [06 — File de tâches planifiées](06-file-taches-planifiees.md)
+<!-- parcours-nav-footer:end -->

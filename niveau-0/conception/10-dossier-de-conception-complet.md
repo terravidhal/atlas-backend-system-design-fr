@@ -1,5 +1,10 @@
 # 10 — Le dossier de conception complet (exemple « Prêt de matériel entre voisins »)
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 15 sur 47 du parcours.** Bloc : Conception, fiche 10.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 6 à 8 h · **Prérequis** : 01 à 09 · **Livrable** : un dossier
 > de conception complet, copié depuis
 > `modeles/10-dossier-de-conception-complet.md`, puis rempli.
@@ -1817,3 +1822,9 @@ Les liens complets et les dates de vérification sont dans
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [09 — Organisation : agile, découpage, estimation, stratégie de tests, définition de « terminé »](09-organisation-tests.md) · **Étape suivante :** [Guide du bloc Exercices](../exercices/GUIDE.md)
+<!-- parcours-nav-footer:end -->

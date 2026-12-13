@@ -1,5 +1,10 @@
 # 10 — Réservation et billetterie
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 25 sur 47 du parcours.** Bloc : Exercices, exercice 10.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -885,3 +890,9 @@ incident, pas un détail. Je ne me fie jamais au seul retour du navigateur.
 | Booking.com Tech Blog | <https://blog.booking.com/> | réservation et concurrence |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
 | System Design Primer | <https://github.com/donnemartin/system-design-primer> | vocabulaire et estimations |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [09 — Fil d'actualité](09-fil-actualite.md) · **Étape suivante :** [B01 — Concevoir le projet « Prêt de matériel entre voisins »](../nestjs/B01-conception/GUIDE.md)
+<!-- parcours-nav-footer:end -->

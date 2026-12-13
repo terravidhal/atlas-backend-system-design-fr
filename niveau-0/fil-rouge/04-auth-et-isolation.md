@@ -1,5 +1,14 @@
 # 04 — Authentification, sessions et isolation multi-tenant
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 44 sur 47 du parcours.** Bloc : Fil rouge, chapitre 04.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce chapitre lance des mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Chapitre 04.** Les chapitres précédents ont construit et mesuré une API sans
 > comptes. Elle répond vite, mais **n'importe qui** peut lire les tâches de tout
 > le monde. Ce chapitre ajoute des **comptes**, des **sessions** et des
@@ -342,3 +351,9 @@ curl -s -X POST http://127.0.0.1:3000/auth/login \
 L'API est sûre, mais elle n'a pas de contrat explicite pour ses clients, et le
 déploiement n'a pas été rejoué. Le chapitre 05 ajoute OpenAPI, la CI et un
 déploiement vérifié de bout en bout.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [03 — Mesurer par paliers et chercher le genou](03-mesurer-par-paliers.md) · **Étape suivante :** [05 — Contrat, CI et déploiement vérifié](05-contrat-ci-deploiement.md)
+<!-- parcours-nav-footer:end -->

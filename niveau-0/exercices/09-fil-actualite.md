@@ -1,5 +1,10 @@
 # 09 — Fil d'actualité
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 24 sur 47 du parcours.** Bloc : Exercices, exercice 09.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -736,3 +741,9 @@ et le nettoyage.
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
 | System Design Primer | <https://github.com/donnemartin/system-design-primer> | vocabulaire et estimations |
 | System Design 101 | <https://github.com/ByteByteGoHq/system-design-101> | schémas mentaux |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [08 — Recherche et autocomplétion](08-recherche-autocompletion.md) · **Étape suivante :** [10 — Réservation et billetterie](10-reservation-billetterie.md)
+<!-- parcours-nav-footer:end -->

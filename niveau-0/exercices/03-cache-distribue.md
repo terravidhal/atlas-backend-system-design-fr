@@ -1,5 +1,10 @@
 # 03 — Cache distribué
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 18 sur 47 du parcours.** Bloc : Exercices, exercice 03.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -691,3 +696,9 @@ base par clé pour vérifier que la protection fonctionne.
 | OWASP ASVS | <https://asvs.owasp.org/> | vérification de sécurité |
 | OWASP API Security Top 10 2023 | <https://api-security.owasp.org/editions/2023/en/0x11-t10/> | risques d'API |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [02 — Limiteur de requêtes](02-limiteur-requetes.md) · **Étape suivante :** [04 — Système de connexion](04-systeme-connexion.md)
+<!-- parcours-nav-footer:end -->

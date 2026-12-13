@@ -1,5 +1,10 @@
 # NestJS de zéro — formation backend
 
+<!-- parcours-nav:start -->
+> **Tu es ici : entrée du bloc Cours NestJS — étapes 1 à 5 et 26 à 39 sur 47 du parcours.**
+> **Difficulté : légère à moyenne** — Node, puis base de données à partir de B02.
+<!-- parcours-nav:end -->
+
 > Formation progressive pour apprendre le backend avec NestJS, puis concevoir
 > des systèmes qui tiennent la charge. Tout est original, en français, sous
 > licence MIT, et construit uniquement à partir de la documentation officielle
@@ -340,3 +345,9 @@ Aucun cours payant n'est utilisé.
 ## Licence
 
 MIT. Voir [`LICENSE`](LICENSE).
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Début du parcours.** · **Étape suivante :** [A01 — Installer NestJS et écrire un premier contrôleur](A01-premier-controleur/GUIDE.md)
+<!-- parcours-nav-footer:end -->

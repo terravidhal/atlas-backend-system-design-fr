@@ -1,5 +1,10 @@
 # 02 — Limiteur de requêtes
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 17 sur 47 du parcours.** Bloc : Exercices, exercice 02.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : facile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -549,3 +554,9 @@ Je teste ce mode dégradé, sinon il n'existe que sur le papier.
 | OWASP — Denial of Service | <https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html> | menaces de disponibilité |
 | OWASP API Security Top 10 2023 | <https://api-security.owasp.org/editions/2023/en/0x11-t10/> | consommation non limitée |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [01 — Raccourcisseur d'URL](01-raccourcisseur-url.md) · **Étape suivante :** [03 — Cache distribué](03-cache-distribue.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # 04 — UML et C4 : dessiner le système avant de le coder
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 9 sur 47 du parcours.** Bloc : Conception, fiche 04.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 02 et 03 · **Livrable** : un dossier de
 > diagrammes rempli, copié depuis `modeles/04-uml-c4.md`.
 >
@@ -780,3 +785,9 @@ contredit une autre, le modèle n'est pas prêt.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notations et les définitions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [03 — Merise : MCD, MLD, MPD, règles de gestion, dictionnaire de données](03-merise.md) · **Étape suivante :** [05 — Modélisation métier : DDD, event storming, contextes](05-ddd-event-storming.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # B09 — Relations entre entités
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 34 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B09.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B08 terminé ·
 > **Livrable** : un catalogue qui renvoie le propriétaire et les catégories de
 > chaque matériel, avec un chargement explicite et un N+1 mesuré puis corrigé.
@@ -1015,3 +1020,9 @@ bonne jointure au bon endroit.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05 et B08 sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B08 — Configuration par environnement](../B08-configuration/GUIDE.md) · **Étape suivante :** [B10 — Droits : admin et utilisateur](../B10-droits/GUIDE.md)
+<!-- parcours-nav-footer:end -->

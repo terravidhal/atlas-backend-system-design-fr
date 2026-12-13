@@ -1,5 +1,10 @@
 # atlas-core
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 47 sur 47 du parcours.** Bloc : Fil rouge, code à lancer.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
 `atlas-core` est le **fil rouge** d'Atlas : un SaaS de gestion de tâches
 multi-tenant, construit avec NestJS et PostgreSQL. C'est la même application qui
 grandit niveau après niveau. Ce dépôt en publie l'état qui sert de socle au
@@ -166,3 +171,9 @@ Le cours correspondant est dans [../niveau-0/](../niveau-0/README.md).
 
 Code sous licence MIT. Voir [../LICENSE](../LICENSE). Les textes du dépôt sont
 sous CC BY 4.0 ; voir [../LICENSE-docs](../LICENSE-docs).
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [06 — La mesure conteneurisée : le trou refermé](../niveau-0/fil-rouge/06-mesure-conteneurisee.md) · **Fin du parcours.**
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # A05 — Modules : découper notes et étiquettes
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 5 sur 47 du parcours.** Bloc : Projet A « Carnet », chapitre A05.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : chapitre A04 · **Livrable** : une API avec
 > deux modules métier et un module partagé, dont les frontières sont testées.
 
@@ -1023,3 +1028,9 @@ responsable de ses données, et les autres passent par son service public.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [A04 — Services, dépôt et injection de dépendances](../A04-services-depot-injection/GUIDE.md) · **Étape suivante :** [Guide du bloc Conception](../../conception/GUIDE.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # C01 — TypeScript utile pour NestJS
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 38 sur 47 du parcours.** Bloc : TypeScript et révision, chapitre C01.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B12 terminé ·
 > **Livrable** : un atelier TypeScript autonome, en mode strict, testé avec
 > Vitest, qui relie chaque notion à un fichier réel de A01 à B12.
@@ -1406,3 +1411,9 @@ Résultat réel : **12 fichiers, 56 tests**.
 - [ ] Aucun front-end, aucune base de données, aucun Docker.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions de conception validées sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B12 — Mise en production](../B12-mise-en-production/GUIDE.md) · **Étape suivante :** [C02 — Révision finale : le raccourcisseur d'URL](../C02-revision-raccourcisseur/GUIDE.md)
+<!-- parcours-nav-footer:end -->

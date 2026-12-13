@@ -1,5 +1,10 @@
 # 09 — Organisation : agile, découpage, estimation, stratégie de tests, définition de « terminé »
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 14 sur 47 du parcours.** Bloc : Conception, fiche 09.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 02, 07, 08 · **Livrable** : un plan de
 > travail et une stratégie de tests, copiés depuis
 > `modeles/09-organisation-tests.md`.
@@ -717,3 +722,9 @@ case à cocher : c'est le contrat de qualité de l'équipe avec elle-même.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [08 — Choisir son architecture et son hébergement : monolithe, modules, services, coûts](08-architecture-hebergement.md) · **Étape suivante :** [10 — Le dossier de conception complet (exemple « Prêt de matériel entre voisins »)](10-dossier-de-conception-complet.md)
+<!-- parcours-nav-footer:end -->

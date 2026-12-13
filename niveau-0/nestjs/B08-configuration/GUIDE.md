@@ -1,5 +1,10 @@
 # B08 — Configuration par environnement
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 33 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B08.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 à 6 h · **Prérequis** : B07 terminé ·
 > **Livrable** : une API qui lit ses réglages dans l'environnement, refuse de
 > démarrer si une variable obligatoire manque et ne stocke aucun secret dans
@@ -952,3 +957,9 @@ validée est une promesse non tenue.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05 sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B07 — Tests d'intégration avec une vraie base](../B07-tests-integration/GUIDE.md) · **Étape suivante :** [B09 — Relations entre entités](../B09-relations/GUIDE.md)
+<!-- parcours-nav-footer:end -->

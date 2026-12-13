@@ -1,5 +1,10 @@
 # B10 — Droits : admin et utilisateur
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 35 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B10.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B09 terminé ·
 > **Livrable** : une API avec deux rôles, une garde de rôles, des matériels
 > modifiables par leur propriétaire ou un administrateur, et des refus `403`
@@ -1091,3 +1096,9 @@ route paramétrée pour éviter un `400` trompeur.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05, B08 et B09 sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B09 — Relations entre entités](../B09-relations/GUIDE.md) · **Étape suivante :** [B11 — Requêtes avancées](../B11-requetes-avancees/GUIDE.md)
+<!-- parcours-nav-footer:end -->

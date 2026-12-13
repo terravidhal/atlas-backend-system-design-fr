@@ -1,5 +1,10 @@
 # 02 — Cahier des charges : fonctionnel, technique, contraintes, critères d'acceptation, user stories
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 7 sur 47 du parcours.** Bloc : Conception, fiche 02.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 3 h · **Prérequis** : 01 (étude préalable) · **Livrable** : un cahier des
 > charges rempli, copié depuis `modeles/02-cahier-des-charges.md`.
 >
@@ -620,3 +625,9 @@ identifiant, chaque story a un test, et chaque règle a une protection prévue.
 
 Toutes les explications de ce module sont originales. Les sources servent à vérifier les
 notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [01 — Étude préalable : besoin, existant, concurrents, faisabilité, risques](01-etude-prealable.md) · **Étape suivante :** [03 — Merise : MCD, MLD, MPD, règles de gestion, dictionnaire de données](03-merise.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,14 @@
 # 03 — Mesurer par paliers et chercher le genou
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 43 sur 47 du parcours.** Bloc : Fil rouge, chapitre 03.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce chapitre lance des mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Chapitre 03.** La baseline donnait un chiffre de départ honnête à 20 req/s.
 > Trois questions restaient ouvertes : *à quel débit le p95 casse-t-il ?*, *quel
 > est le goulot ?* et *pourquoi un p99 vingt fois plus grand que le p50 ?* Ce
@@ -168,3 +177,9 @@ tout à la fin. Le chapitre 06 donne les chiffres obtenus en conteneur.
 L'API répond vite, mais elle est publique : n'importe qui peut lire les tâches
 de tout le monde. Le chapitre 04 ajoute les comptes, les sessions et les
 workspaces, et mesure ce qu'ils coûtent.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [02 — Observabilité et première baseline](02-observabilite-et-premiere-baseline.md) · **Étape suivante :** [04 — Authentification, sessions et isolation multi-tenant](04-auth-et-isolation.md)
+<!-- parcours-nav-footer:end -->

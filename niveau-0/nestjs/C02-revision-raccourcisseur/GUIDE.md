@@ -1,5 +1,14 @@
 # C02 — Révision finale : le raccourcisseur d'URL
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 39 sur 47 du parcours.** Bloc : TypeScript et révision, chapitre C02.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie plus lourde.** Ce chapitre utilise Docker et PostgreSQL 18. Compte environ 4 Go de mémoire libre. Si ta machine est faible, utilise GitHub Codespaces, ou lis sans exécuter Docker. Détails : [docs/AVANT-DE-COMMENCER.md](../../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Durée** : 12 à 18 h (c'est un projet de révision, pas un chapitre de
 > découverte) · **Prérequis** : A01 à A05, B01 à B12, C01, et la lecture de
 > [`projet-01`](../../projet-01/README.md) ·
@@ -977,3 +986,9 @@ testé. C'est exactement le travail demandé par l'atlas.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05, B08, B09, B10, B11 et B12 sont conservées.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [C01 — TypeScript utile pour NestJS](../C01-typescript-pour-nestjs/GUIDE.md) · **Étape suivante :** [Guide du projet 01](../../projet-01/GUIDE.md)
+<!-- parcours-nav-footer:end -->

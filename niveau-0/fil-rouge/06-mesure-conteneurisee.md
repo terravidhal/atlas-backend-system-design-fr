@@ -1,5 +1,14 @@
 # 06 — La mesure conteneurisée : le trou refermé
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 46 sur 47 du parcours.** Bloc : Fil rouge, chapitre 06.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce chapitre lance des mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Complément.** La première publication du niveau 0 ne contenait pas la
 > mesure conteneurisée : le build, le déploiement et la mesure dans les limites
 > réelles (`cpus: 2`, `mem_limit: 2g`) étaient écrits mais pas encore exécutés.
@@ -116,3 +125,9 @@ supprime conteneurs et volume dans un `trap`.
 Le niveau 0 est terminé. Le niveau 1 reprend la même application et la fait
 grandir : instrumentation SQL et pool, réduction du coût d'autorisation, puis
 load balancer et service sans état. Chaque étape repart d'une mesure.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [05 — Contrat, CI et déploiement vérifié](05-contrat-ci-deploiement.md) · **Étape suivante :** [atlas-core](../../atlas-core/README.md)
+<!-- parcours-nav-footer:end -->

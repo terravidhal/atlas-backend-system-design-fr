@@ -1,5 +1,10 @@
 # B06 — Tests unitaires approfondis
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 31 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B06.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B05 terminé ·
 > **Livrable** : des tests unitaires lisibles sur les services, gardes, pipes et
 > intercepteurs, une couverture mesurée avec un seuil, et une suite complète
@@ -847,3 +852,9 @@ sans base de données et sans HTTP.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05 sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B05 — Authentification de zéro](../B05-authentification/GUIDE.md) · **Étape suivante :** [B07 — Tests d'intégration avec une vraie base](../B07-tests-integration/GUIDE.md)
+<!-- parcours-nav-footer:end -->

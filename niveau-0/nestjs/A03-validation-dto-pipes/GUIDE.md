@@ -1,5 +1,10 @@
 # A03 — Validation avec DTO et pipes
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 3 sur 47 du parcours.** Bloc : Projet A « Carnet », chapitre A03.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 3 h · **Prérequis** : chapitre A02 · **Livrable** : un CRUD de notes
 > qui refuse les corps invalides avec un `400` lisible et testé.
 
@@ -971,3 +976,9 @@ service, lui, choisit une valeur par défaut quand le champ est absent.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [A02 — Routes, paramètres et corps de requête](../A02-routes-parametres-corps/GUIDE.md) · **Étape suivante :** [A04 — Services, dépôt et injection de dépendances](../A04-services-depot-injection/GUIDE.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # 06 — File de tâches planifiées
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 21 sur 47 du parcours.** Bloc : Exercices, exercice 06.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -781,3 +786,9 @@ d'exactement une fois que le système ne peut pas tenir.
 | RFC 3339 — Date and Time | <https://www.rfc-editor.org/rfc/rfc3339.html> | format des horodatages |
 | Google SRE — Handling overload | <https://sre.google/sre-book/handling-overload/> | surcharge et rejet |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [05 — Service de notifications](05-service-notifications.md) · **Étape suivante :** [07 — Paiement](07-paiement.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # 03 — Merise : MCD, MLD, MPD, règles de gestion, dictionnaire de données
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 8 sur 47 du parcours.** Bloc : Conception, fiche 03.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 3 h 30 · **Prérequis** : 01 et 02 · **Livrable** : un dossier Merise
 > rempli, copié depuis `modeles/03-merise.md`.
 >
@@ -647,3 +652,9 @@ sauras pas si les contraintes sont réellement protégées.
 
 Toutes les explications de ce module sont originales. Les sources servent à vérifier les
 notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [02 — Cahier des charges : fonctionnel, technique, contraintes, critères d'acceptation, user stories](02-cahier-des-charges.md) · **Étape suivante :** [04 — UML et C4 : dessiner le système avant de le coder](04-uml-c4.md)
+<!-- parcours-nav-footer:end -->

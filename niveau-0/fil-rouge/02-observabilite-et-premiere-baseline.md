@@ -1,5 +1,14 @@
 # 02 — Observabilité et première baseline
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 42 sur 47 du parcours.** Bloc : Fil rouge, chapitre 02.
+> **Difficulté : lourde** — machine puissante ou mesures de charge.
+<!-- parcours-nav:end -->
+
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce chapitre lance des mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 > **Chapitre 02.** Ce chapitre n'ajoute aucune règle métier. Il répond à une
 > seule question : *que vaut l'API, et comment le prouver sans deviner ?* On
 > conteneurise, on expose des métriques et des traces, on écrit un scénario de
@@ -155,3 +164,9 @@ premier vrai signal. Hypothèses à vérifier par la mesure, dans cet ordre :
 Un seul plateau à 20 req/s ne montre pas où le p95 casse. Le chapitre 03 monte
 par paliers 40 / 80 / 160 req/s et sépare la latence vue par le client de la
 latence vue par le serveur.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [01 — Fondations : le squelette d'`atlas-core`](01-fondations-nestjs.md) · **Étape suivante :** [03 — Mesurer par paliers et chercher le genou](03-mesurer-par-paliers.md)
+<!-- parcours-nav-footer:end -->

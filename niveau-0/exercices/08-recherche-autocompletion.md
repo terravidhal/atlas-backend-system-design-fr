@@ -1,5 +1,10 @@
 # 08 — Recherche et autocomplétion
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 23 sur 47 du parcours.** Bloc : Exercices, exercice 08.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : difficile.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -710,3 +715,9 @@ l'index à partir de la base si nécessaire. La base reste la source de vérité
 | OWASP API Security Top 10 2023 | <https://api-security.owasp.org/editions/2023/en/0x11-t10/> | abus de ressources et d'accès |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
 | System Design Primer | <https://github.com/donnemartin/system-design-primer> | vocabulaire et estimations |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [07 — Paiement](07-paiement.md) · **Étape suivante :** [09 — Fil d'actualité](09-fil-actualite.md)
+<!-- parcours-nav-footer:end -->

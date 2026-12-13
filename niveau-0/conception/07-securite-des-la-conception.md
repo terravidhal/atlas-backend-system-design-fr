@@ -1,5 +1,10 @@
 # 07 — Sécurité dès la conception : STRIDE, OWASP Top 10, ASVS, données personnelles, secrets
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 12 sur 47 du parcours.** Bloc : Conception, fiche 07.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 01, 02, 04, 05 · **Livrable** : un modèle de
 > menaces et une liste d'exigences de sécurité, copiés depuis
 > `modeles/07-securite-des-la-conception.md`.
@@ -753,3 +758,9 @@ La sécurité se prouve par des tests et des revues, pas par des intentions.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [06 — Choisir sa base : relationnelle, document, clé-valeur, colonnes, graphe, séries temporelles, vecteurs](06-choisir-sa-base.md) · **Étape suivante :** [08 — Choisir son architecture et son hébergement : monolithe, modules, services, coûts](08-architecture-hebergement.md)
+<!-- parcours-nav-footer:end -->

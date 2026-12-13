@@ -1,5 +1,10 @@
 # 01 — Étude préalable : besoin, existant, concurrents, faisabilité, risques
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 6 sur 47 du parcours.** Bloc : Conception, fiche 01.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 2 h 30 · **Prérequis** : avoir lu `README.md` · **Livrable** : une étude
 > préalable remplie, copiée depuis `modeles/01-etude-prealable.md`.
 >
@@ -546,3 +551,9 @@ pourrait la faire changer.
 
 Toutes les explications de ce module sont originales. Les sources servent à vérifier les
 notions, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [Guide du bloc Conception](GUIDE.md) · **Étape suivante :** [02 — Cahier des charges : fonctionnel, technique, contraintes, critères d'acceptation, user stories](02-cahier-des-charges.md)
+<!-- parcours-nav-footer:end -->

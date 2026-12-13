@@ -1,5 +1,10 @@
 # B07 — Tests d'intégration avec une vraie base
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 32 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B07.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B06 terminé ·
 > **Livrable** : une suite de tests d'intégration qui démarre un vrai
 > PostgreSQL, applique les migrations, isole chaque test et prouve les parcours
@@ -833,3 +838,9 @@ mémoire par utilisateur.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
 - [ ] Les décisions validées de B05 sont conservées sans changement.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B06 — Tests unitaires approfondis](../B06-tests-unitaires/GUIDE.md) · **Étape suivante :** [B08 — Configuration par environnement](../B08-configuration/GUIDE.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # B05 — Authentification de zéro
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 30 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B05.
+> **Difficulté : moyenne** — base de données ou Docker.
+<!-- parcours-nav:end -->
+
 > **Durée** : 5 à 7 h · **Prérequis** : B04 terminé ·
 > **Livrable** : une API où l'on se connecte avec un mot de passe, où une
 > session serveur protège des routes, où l'on se déconnecte et où les essais de
@@ -920,3 +925,9 @@ l'intérêt d'avoir séparé le stockage, le service et la route.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [B04 — Réponses, sérialisation et erreurs](../B04-reponses-serialisation/GUIDE.md) · **Étape suivante :** [B06 — Tests unitaires approfondis](../B06-tests-unitaires/GUIDE.md)
+<!-- parcours-nav-footer:end -->

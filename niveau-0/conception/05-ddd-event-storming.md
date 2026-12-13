@@ -1,5 +1,10 @@
 # 05 — Modélisation métier : DDD, event storming, contextes
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 10 sur 47 du parcours.** Bloc : Conception, fiche 05.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : 02, 03, 04 · **Livrable** : un dossier de
 > modélisation métier rempli, copié depuis
 > `modeles/05-ddd-event-storming.md`.
@@ -590,3 +595,9 @@ agrégat trop gros rend tout lent et fragile.
 
 Toutes les explications de ce module sont originales. Les sources servent à
 vérifier les concepts, pas à recopier des passages.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [04 — UML et C4 : dessiner le système avant de le coder](04-uml-c4.md) · **Étape suivante :** [06 — Choisir sa base : relationnelle, document, clé-valeur, colonnes, graphe, séries temporelles, vecteurs](06-choisir-sa-base.md)
+<!-- parcours-nav-footer:end -->

@@ -1,5 +1,10 @@
 # B01 — Concevoir le projet « Prêt de matériel entre voisins »
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 26 sur 47 du parcours.** Bloc : Projet B « Prêt de matériel », chapitre B01.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 6 à 8 h · **Prérequis** : A01 à A05, puis 01 à 10 ·
 > **Livrable** : un dossier de conception appliqué au projet B, et un squelette
 > NestJS qui répond sur `GET /sante`.
@@ -1125,3 +1130,9 @@ visibles avant le code.
 - [ ] Aucun nom de ville ni de pays dans les exemples.
 - [ ] Toutes les décisions sont « proposées, à valider par le décideur ».
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [10 — Réservation et billetterie](../../exercices/10-reservation-billetterie.md) · **Étape suivante :** [B02 — Base de données, ORM et migrations](../B02-base-de-donnees-orm/GUIDE.md)
+<!-- parcours-nav-footer:end -->

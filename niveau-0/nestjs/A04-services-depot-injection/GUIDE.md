@@ -1,5 +1,10 @@
 # A04 — Services, dépôt et injection de dépendances
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 4 sur 47 du parcours.** Bloc : Projet A « Carnet », chapitre A04.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Durée** : 4 h · **Prérequis** : chapitre A03 · **Livrable** : un CRUD de notes
 > dont le service dépend d'une interface de dépôt, testé avec un faux dépôt.
 
@@ -959,3 +964,9 @@ avant une route paramétrée du même préfixe.
 - [ ] Les versions sont exactes et le `package-lock.json` est commité.
 - [ ] Aucun secret, aucun fichier `.env` réel.
 - [ ] Les sources sont citées et libres.
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [A03 — Validation avec DTO et pipes](../A03-validation-dto-pipes/GUIDE.md) · **Étape suivante :** [A05 — Modules : découper notes et étiquettes](../A05-modules-decoupage/GUIDE.md)
+<!-- parcours-nav-footer:end -->

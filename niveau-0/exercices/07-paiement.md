@@ -1,5 +1,10 @@
 # 07 — Paiement
 
+<!-- parcours-nav:start -->
+> **Tu es ici : étape 22 sur 47 du parcours.** Bloc : Exercices, exercice 07.
+> **Difficulté : légère** — Node seul ou lecture seule.
+<!-- parcours-nav:end -->
+
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../conception/`](../conception).
@@ -817,3 +822,9 @@ mais il n'est pas la seule source de vérité.
 | OWASP ASVS | <https://asvs.owasp.org/> | vérification de sécurité |
 | RFC 9457 — Problem Details | <https://www.rfc-editor.org/rfc/rfc9457.html> | format d'erreur |
 | Awesome System Design Resources | <https://github.com/ashishps1/awesome-system-design-resources> | index d'idées, sans recopie |
+
+<!-- parcours-nav-footer:start -->
+---
+
+**Étape précédente :** [06 — File de tâches planifiées](06-file-taches-planifiees.md) · **Étape suivante :** [08 — Recherche et autocomplétion](08-recherche-autocompletion.md)
+<!-- parcours-nav-footer:end -->
