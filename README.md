@@ -40,13 +40,23 @@ tests passent, et chaque affirmation chiffrée est datée et reproductible.
 
 ## Le niveau 0 en cinq blocs
 
-| Bloc | Chemin | Volume `.md` | Rôle |
-|---|---|---:|---|
-| Fil rouge | [niveau-0/fil-rouge/](niveau-0/fil-rouge) | environ 10 000 mots | six chapitres qui construisent et mesurent `atlas-core` |
-| Cours NestJS | [niveau-0/nestjs/](niveau-0/nestjs/README.md) | environ 275 000 mots | cours progressif A01 à C02 |
-| Conception | [niveau-0/conception/](niveau-0/conception/README.md) | environ 81 000 mots | dix fiches et dix modèles |
-| Exercices | [niveau-0/exercices/](niveau-0/exercices/README.md) | environ 47 000 mots | dix exercices de conception chronométrés |
-| Projet 01 | [niveau-0/projet-01/](niveau-0/projet-01/README.md) | environ 10 000 mots | premier projet complet |
+| Bloc | Chemin | Fichier à ouvrir | Difficulté | Volume `.md` | Rôle |
+|---|---|---|---|---:|---|
+| Fil rouge | [niveau-0/fil-rouge/](niveau-0/fil-rouge) | [GUIDE.md](niveau-0/fil-rouge/GUIDE.md) | lourde | environ 10 000 mots | six chapitres qui construisent et mesurent `atlas-core` |
+| Cours NestJS | [niveau-0/nestjs/](niveau-0/nestjs/README.md) | [README.md](niveau-0/nestjs/README.md) | légère à moyenne | environ 275 000 mots | cours progressif A01 à C02 |
+| Conception | [niveau-0/conception/](niveau-0/conception/README.md) | [GUIDE.md](niveau-0/conception/GUIDE.md) | légère | environ 81 000 mots | dix fiches et dix modèles |
+| Exercices | [niveau-0/exercices/](niveau-0/exercices/README.md) | [GUIDE.md](niveau-0/exercices/GUIDE.md) | légère | environ 47 000 mots | dix exercices de conception chronométrés |
+| Projet 01 | [niveau-0/projet-01/](niveau-0/projet-01/README.md) | [GUIDE.md](niveau-0/projet-01/GUIDE.md) | moyenne | environ 10 000 mots | premier projet complet |
+
+La **difficulté** parle de la machine, pas du niveau intellectuel : **légère** =
+Node seul ou lecture seule ; **moyenne** = base de données ou Docker ; **lourde**
+= machine puissante ou mesures de charge.
+
+Ouvre toujours le **fichier à ouvrir** : c'est le point d'entrée unique du bloc,
+et il te dit quoi lire ensuite, dans l'ordre. Une partie lourde demande plus que
+Node (PostgreSQL, Docker, ou 4 cœurs et 8 Go) ; l'alternative est GitHub
+Codespaces. Le détail est dans [PARCOURS.md](PARCOURS.md) et
+[docs/AVANT-DE-COMMENCER.md](docs/AVANT-DE-COMMENCER.md).
 
 Le niveau 0 fait environ **425 000 mots** : les six chapitres du fil rouge
 représentent environ 2,4 % du total. Le cours NestJS, la conception, les

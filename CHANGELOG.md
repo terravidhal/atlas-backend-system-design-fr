@@ -24,6 +24,18 @@ seul tag publié reste `v0`.
   pour les profils plus avancés.
 - `niveau-1/` : le niveau 1 en préparation, avec ses onze étapes (0 à 10) et le
   document déjà mesuré de l'étape 0.
+- `docs/AVANT-DE-COMMENCER.md` : quoi installer par bloc et par niveau, quelle
+  machine choisir (Node, PostgreSQL, Docker, mémoire), et trois façons de
+  récupérer le projet (tout cloner, `git sparse-checkout`, GitHub Codespaces),
+  avec les limites gratuites de Codespaces vérifiées à la source.
+- Des repères « Tu es ici : étape X sur 47 » en haut de chaque guide, et des
+  liens « Étape précédente » / « Étape suivante » en bas, dans l'ordre unique de
+  `PARCOURS.md`.
+- Un `GUIDE.md` d'entrée pour les blocs conception, exercices, fil rouge et
+  projet 01 : il dit quoi lire et dans quel ordre.
+- Un repère de difficulté par bloc et par chapitre : légère (Node seul ou
+  lecture), moyenne (base de données ou Docker), lourde (machine puissante ou
+  mesures de charge), avec un avertissement avant chaque partie lourde.
 - Un job matrice `chapitres` dans `.github/workflows/ci.yml` : il découvre les
   chapitres, lit le Node de chacun dans son `.node-version`, puis lance
   `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`.
