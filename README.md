@@ -7,9 +7,9 @@
 
 # Atlas — system design backend
 
-[![Langue : français](https://img.shields.io/badge/langue-fran%C3%A7ais-0055A4)](README.md) [![English version](https://img.shields.io/badge/English-coming%20soon-lightgrey)](https://github.com/terravidhal/atlas-backend-system-design-en) [![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE) [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-blue)](LICENSE-docs)
+[![Langue : français](https://img.shields.io/badge/langue-fran%C3%A7ais-0055A4)](README.md) [![English version](https://img.shields.io/badge/English-edition-0055A4)](https://github.com/terravidhal/atlas-backend-system-design-en) [![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE) [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-blue)](LICENSE-docs)
 
-> 🇬🇧 *An English version is being written: [atlas-backend-system-design-en](https://github.com/terravidhal/atlas-backend-system-design-en).*
+> 🇬🇧 *Read it in English: [atlas-backend-system-design-en](https://github.com/terravidhal/atlas-backend-system-design-en).*
 
 
 Atlas est un dépôt public pour apprendre le **system design backend** en
