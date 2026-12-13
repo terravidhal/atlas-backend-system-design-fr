@@ -7,14 +7,21 @@ autre parcours.
 ## Comment utiliser ce dépôt
 
 1. Lis cette page en entier, une fois.
-2. Dans chaque dossier, ouvre **le fichier indiqué** dans la colonne
+2. Pour un débutant, suis le tableau « Tous les fichiers, dans l'ordre » : c'est
+   la liste complète, ligne par ligne. Les autres tableaux montrent le même
+   ordre, groupé par bloc.
+3. Dans chaque dossier, ouvre **le fichier indiqué** dans la colonne
    « Fichier à ouvrir ». Ne devine pas : le chemin exact est donné.
-3. Suis ce fichier jusqu'au bout. En haut, tu vois « Tu es ici : étape X sur
+4. Suis ce fichier jusqu'au bout. En haut, tu vois « Tu es ici : étape X sur
    47 ». En bas, tu trouves « Étape suivante » et « Étape précédente ».
-4. Passe à l'étape suivante seulement quand la checklist de fin est cochée.
-5. Si tu ne sais pas quoi installer, ou si tu es perdu, lis
+5. Parfois, le lien passe d'abord par un court `GUIDE.md` de bloc. C'est la
+   porte d'entrée du bloc, pas une étape de plus : il porte le même numéro que
+   la première fiche, puis il t'y mène. Continue, tu n'es pas perdu.
+6. Passe à l'étape suivante seulement quand la checklist de fin est cochée (ou,
+   pour un exercice, quand la grille d'auto-évaluation est remplie).
+7. Si tu ne sais pas quoi installer, ou si tu es perdu, lis
    [docs/AVANT-DE-COMMENCER.md](docs/AVANT-DE-COMMENCER.md).
-6. Les étapes de lecture (conception, exercices) ne demandent aucune
+8. Les étapes de lecture (conception, exercices) ne demandent aucune
    installation. Le code commence à l'étape 1.
 
 > **Règle simple.** Un dossier peut contenir beaucoup de fichiers. Tu n'as pas

@@ -1,7 +1,7 @@
 # Guide du bloc Fil rouge
 
 <!-- parcours-nav:start -->
-> **Tu es ici : étape 41 sur 47 du parcours.** Entrée du bloc Fil rouge (étapes 41 à 46).
+> **Tu es ici : étape 41 sur 47 du parcours.** Porte d'entrée du bloc Fil rouge (étapes 41 à 46). L'étape 41 sur 47 est le chapitre 01, juste après.
 > **Difficulté : lourde — mesures de charge et machine puissante.**
 <!-- parcours-nav:end -->
 

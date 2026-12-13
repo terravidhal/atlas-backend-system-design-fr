@@ -22,6 +22,11 @@ est nécessaire.
 > **La méthode** : mesurer → nommer le goulot → ajouter la plus petite brique →
 > re-mesurer. Une brique sans mesure est une dette, pas une architecture.
 
+> **Tu débutes et tu veux juste commencer ?** Ouvre [PARCOURS.md](PARCOURS.md).
+> Il donne la première étape et le fichier exact à ouvrir. Si tu ne sais pas
+> quoi installer, lis d'abord
+> [docs/AVANT-DE-COMMENCER.md](docs/AVANT-DE-COMMENCER.md).
+
 Le dépôt est écrit en français pour de jeunes développeurs qui savent déjà
 programmer et qui veulent devenir seniors en architecture backend.
 

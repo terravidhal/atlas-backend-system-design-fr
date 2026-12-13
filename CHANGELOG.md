@@ -63,6 +63,12 @@ seul tag publié reste `v0`.
 
 ### Corrigé
 
+- Le parcours est plus clair pour un très jeune débutant : un encadré de départ
+  en haut du `README.md`, la consigne de suivre le tableau complet dans
+  `PARCOURS.md`, et une explication des guides de bloc (même numéro d'étape, ce
+  n'est pas une étape de plus).
+- Le guide des exercices dit où se trouve le corrigé (dans le fichier, section
+  « Corrigé ») et renvoie à la grille d'auto-évaluation du `README.md`.
 - Le programme ne présente plus les dix exercices comme une collection isolée :
   il les cite avec la conception, le cours NestJS et `projet-01`.
 - Les restes internes adressés à l'auteur sont retirés des chapitres, des fiches

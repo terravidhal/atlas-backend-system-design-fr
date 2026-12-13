@@ -1,7 +1,7 @@
 # Guide du bloc Conception
 
 <!-- parcours-nav:start -->
-> **Tu es ici : étape 6 sur 47 du parcours.** Entrée du bloc Conception (étapes 6 à 15).
+> **Tu es ici : étape 6 sur 47 du parcours.** Porte d'entrée du bloc Conception (étapes 6 à 15). L'étape 6 sur 47 est la fiche 01, juste après.
 > **Difficulté : légère — lecture seule.**
 <!-- parcours-nav:end -->
 

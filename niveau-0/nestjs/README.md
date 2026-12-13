@@ -1,7 +1,7 @@
 # NestJS de zéro — formation backend
 
 <!-- parcours-nav:start -->
-> **Tu es ici : étape 1 sur 47 du parcours.** Entrée du bloc Cours NestJS (étapes 1 à 5 et 26 à 39).
+> **Tu es ici : étape 1 sur 47 du parcours.** Porte d'entrée du bloc Cours NestJS (étapes 1 à 5 et 26 à 39). L'étape 1 sur 47 est le chapitre A01, juste après.
 > **Difficulté : légère à moyenne** — Node, puis base de données à partir de B02.
 <!-- parcours-nav:end -->
 

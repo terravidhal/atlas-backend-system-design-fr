@@ -1,7 +1,7 @@
 # Guide du bloc Exercices
 
 <!-- parcours-nav:start -->
-> **Tu es ici : étape 16 sur 47 du parcours.** Entrée du bloc Exercices (étapes 16 à 25).
+> **Tu es ici : étape 16 sur 47 du parcours.** Porte d'entrée du bloc Exercices (étapes 16 à 25). L'étape 16 sur 47 est l'exercice 01, juste après.
 > **Difficulté : légère — lecture seule, avec un chronomètre.**
 <!-- parcours-nav:end -->
 
@@ -12,11 +12,12 @@ Tu les fais dans l'ordre, un par semaine si tu peux.
 
 Pour chaque exercice :
 
-1. ouvre seulement le fichier indiqué, pas le corrigé ;
+1. ouvre le fichier indiqué ; lis l'énoncé et les questions, et arrête-toi
+   avant la section « Corrigé » ;
 2. lance un chronomètre de 45 minutes ;
 3. écris ta réponse sur une feuille ou dans un fichier vide ;
-4. lis le corrigé seulement après les 45 minutes ;
-5. compare avec la grille d'auto-évaluation ;
+4. lis la section « Corrigé » du fichier seulement après les 45 minutes ;
+5. compare avec la [grille d'auto-évaluation](README.md) ;
 6. passe à l'exercice suivant.
 
 Le protocole complet est dans [README.md](README.md). Tu n'as rien à installer.
