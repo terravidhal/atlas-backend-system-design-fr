@@ -39,6 +39,8 @@ seul tag publié reste `v0`.
 - Un job matrice `chapitres` dans `.github/workflows/ci.yml` : il découvre les
   chapitres, lit le Node de chacun dans son `.node-version`, puis lance
   `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`.
+- `scripts/verifier-parcours.mjs` : vérifie que chaque « Étape suivante » suit
+  l'ordre de `PARCOURS.md` et qu'aucune étape n'est orpheline.
 
 ### Modifié
 

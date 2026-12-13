@@ -19,6 +19,7 @@ publication, pas avant.
 │   └── ci.yml                     # atlas-core, chapitres et projet-01
 ├── scripts/
 │   ├── check-links.mjs            # vérification des liens Markdown
+│   ├── verifier-parcours.mjs      # vérification de l'ordre de PARCOURS.md
 │   └── lister-chapitres.mjs       # découverte des chapitres
 ├── docs/
 │   ├── PUBLIER-UN-NIVEAU.md       # checklist de publication d'un niveau

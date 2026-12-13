@@ -91,16 +91,23 @@ grep -rInE --include='*.md' --exclude-dir=node_modules \
 Rappel : pas de secret, pas d'adresse IP réelle, pas de ville ni de pays. Les
 identifiants de test restent uniquement dans `.env.example`.
 
-## 6. Vérifier les liens
+## 6. Vérifier les liens et l'ordre du parcours
 
 ```bash
 node scripts/check-links.mjs
+node scripts/verifier-parcours.mjs
 ```
 
 La sortie doit finir par :
 
 ```text
 All relative links resolve; no pure anchor links.
+```
+
+et :
+
+```text
+Every next step follows PARCOURS.md; no step is orphaned.
 ```
 
 Un lien réduit à une ancre seule (`#…`) est refusé : lie le fichier complet.

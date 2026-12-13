@@ -52,5 +52,5 @@ Tu passes à l'étape 7, le bloc [Fil rouge](../fil-rouge/GUIDE.md).
 <!-- parcours-nav-footer:start -->
 ---
 
-**Étape précédente :** [C02 — Révision finale : le raccourcisseur d'URL](../nestjs/C02-revision-raccourcisseur/GUIDE.md) · **Étape suivante :** [01 — Fondations : le squelette d'`atlas-core`](../fil-rouge/01-fondations-nestjs.md)
+**Étape précédente :** [C02 — Révision finale : le raccourcisseur d'URL](../nestjs/C02-revision-raccourcisseur/GUIDE.md) · **Étape suivante :** [Guide du bloc Fil rouge](../fil-rouge/GUIDE.md)
 <!-- parcours-nav-footer:end -->
