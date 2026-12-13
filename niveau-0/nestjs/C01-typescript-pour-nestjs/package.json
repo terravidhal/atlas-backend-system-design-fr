@@ -1,7 +1,7 @@
 {
   "name": "c1-typescript-pour-nestjs",
   "version": "0.1.0",
-  "description": "Bonus C1 : le TypeScript utile pour lire et écrire du NestJS",
+  "description": "Bonus C01 : le TypeScript utile pour lire et écrire du NestJS",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

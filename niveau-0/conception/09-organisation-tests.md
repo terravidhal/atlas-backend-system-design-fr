@@ -4,7 +4,7 @@
 > travail et une stratégie de tests, copiés depuis
 > `modeles/09-organisation-tests.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

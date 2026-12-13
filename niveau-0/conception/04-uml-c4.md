@@ -3,7 +3,7 @@
 > **Durée** : 4 h · **Prérequis** : 02 et 03 · **Livrable** : un dossier de
 > diagrammes rempli, copié depuis `modeles/04-uml-c4.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

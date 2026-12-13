@@ -1,7 +1,7 @@
 {
   "name": "a1-premier-controleur",
   "version": "0.1.0",
-  "description": "Chapitre A1 : installer NestJS, comprendre la structure et écrire un premier contrôleur",
+  "description": "Chapitre A01 : installer NestJS, comprendre la structure et écrire un premier contrôleur",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

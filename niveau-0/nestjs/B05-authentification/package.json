@@ -1,7 +1,7 @@
 {
   "name": "b5-authentification",
   "version": "0.1.0",
-  "description": "Chapitre B5 : authentification de zéro, session serveur, garde et limitation des essais",
+  "description": "Chapitre B05 : authentification de zéro, session serveur, garde et limitation des essais",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

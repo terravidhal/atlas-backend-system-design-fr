@@ -1,5 +1,5 @@
 # Exemple local : ce fichier n'est pas exécuté par GitHub dans un sous-dossier.
-# Le workflow réel est .github/workflows/chapitres.yml à la racine.
+# Le workflow réel est .github/workflows/ci.yml à la racine.
 
 name: CI
 

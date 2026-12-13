@@ -125,6 +125,94 @@ jobs:
       - name: Build, migrate, smoke test, revert and re-apply
         run: sh scripts/compose-smoke.sh
 
+  decouvrir-chapitres:
+    name: Discover chapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      chapitres: ${{ steps.liste.outputs.chapitres }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: niveau-0/nestjs/.node-version
+
+      - name: List chapter folders
+        id: liste
+        run: echo "chapitres=$(node scripts/lister-chapitres.mjs niveau-0/nestjs)" >> "$GITHUB_OUTPUT"
+
+  chapitres:
+    name: ${{ matrix.chapitre }}
+    needs: decouvrir-chapitres
+    if: needs.decouvrir-chapitres.outputs.chapitres != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chapitre: ${{ fromJSON(needs.decouvrir-chapitres.outputs.chapitres) }}
+    defaults:
+      run:
+        working-directory: niveau-0/nestjs/${{ matrix.chapitre }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node from the chapter file
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: niveau-0/nestjs/${{ matrix.chapitre }}/.node-version
+          cache: npm
+          cache-dependency-path: niveau-0/nestjs/${{ matrix.chapitre }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  projet-01:
+    name: projet-01/api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: niveau-0/projet-01/api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: niveau-0/projet-01/api/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
   docs:
     name: Markdown links
     runs-on: ubuntu-latest

@@ -3,7 +3,7 @@
 > **Niveau** : moyen.
 > **Temps** : 45 minutes seul, puis lecture du corrigé.
 > **Méthode** : 01 à 10 du dossier [`../../conception/`](../conception).
-> **Statut** : exercice et corrigé proposés, à relire par une personne qui ne connaît pas le projet.
+> **Statut** : exercice et corrigé écrits.
 
 ---
 

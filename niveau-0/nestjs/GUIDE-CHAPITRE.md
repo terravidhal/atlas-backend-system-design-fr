@@ -411,12 +411,12 @@ Le test doit être vert. Si `request` n'est pas reconnu, vérifie
 
 Avant de publier un chapitre :
 
-- [ ] J'ai relu le guide en tant que débutant : chaque mot est défini.
-- [ ] J'ai lancé le dossier depuis un clone propre.
-- [ ] J'ai rejoué les commits un par un.
-- [ ] J'ai cassé le projet volontairement pour vérifier les erreurs fréquentes.
-- [ ] J'ai fait l'exercice sans regarder la correction.
-- [ ] J'ai vérifié chaque lien.
-- [ ] J'ai comparé les versions avec `docs/VERSIONS.md`.
-- [ ] J'ai vérifié qu'aucun texte ou code ne vient d'un cours payant.
+- [ ] Relire le guide en tant que débutant : chaque mot est défini.
+- [ ] Lancer le dossier depuis un clone propre.
+- [ ] Rejouer les commits un par un.
+- [ ] Casser le projet volontairement pour vérifier les erreurs fréquentes.
+- [ ] Faire l'exercice sans regarder la correction.
+- [ ] Vérifier chaque lien.
+- [ ] Comparer les versions avec `docs/VERSIONS.md`.
+- [ ] Vérifier qu'aucun texte ou code ne vient d'un cours payant.
 - [ ] Le README du chapitre renvoie au GUIDE et au démarrage rapide.

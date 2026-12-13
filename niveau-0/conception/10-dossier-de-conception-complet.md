@@ -4,7 +4,7 @@
 > de conception complet, copié depuis
 > `modeles/10-dossier-de-conception-complet.md`, puis rempli.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 >
 > **But de ce module** : assembler tout ce que tu as appris dans 01 à 09 en
 > **un seul dossier cohérent**, du besoin jusqu'au plan de tests et

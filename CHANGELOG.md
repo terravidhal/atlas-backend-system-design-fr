@@ -4,10 +4,68 @@ Toutes les évolutions notables d'Atlas sont consignées ici. Le format suit
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le dépôt utilise le
 versionnage sémantique.
 
+## [Unreleased]
+
+Restructuration du dépôt public. Aucun tag n'est créé par cette section : le
+seul tag publié reste `v0`.
+
+### Ajouté
+
+- `PARCOURS.md` : un seul ordre de lecture, avec le parcours linéaire d'un
+  débutant NestJS (A01 à A05, conception 01 à 10, exercices 01 à 10, B01 à B12,
+  C01/C02, `projet-01`, puis fil rouge 01 à 06) et des raccourcis explicites
+  pour les profils plus avancés.
+- `niveau-1/` : le niveau 1 en préparation, avec ses onze étapes (0 à 10) et le
+  document déjà mesuré de l'étape 0.
+- Un job matrice `chapitres` dans `.github/workflows/ci.yml` : il découvre les
+  chapitres, lit le Node de chacun dans son `.node-version`, puis lance
+  `npm ci`, `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`.
+
+### Modifié
+
+- Le niveau 0 est présenté en cinq blocs réels : fil rouge, cours NestJS,
+  conception, exercices et projet 01. Les volumes affichés correspondent au
+  contenu, soit environ 425 000 mots dont environ 2,4 % pour les six chapitres
+  du fil rouge.
+- Numérotation unique et triable : `A01` à `A05`, `B01` à `B12`, `C01`/`C02`, et
+  fiches de conception `01` à `10` sans préfixe `C-`.
+- Les exercices de conception sont rangés dans `niveau-0/exercices/` et se
+  lisent après la méthode de `niveau-0/conception/`, avant le projet B.
+- Les modules `M0.1` à `M0.10` du programme deviennent les objectifs transverses
+  `O0.1` à `O0.10` ; ils ne se confondent plus avec les chapitres 01 à 06.
+- Les prérequis Node sont donnés par partie : Node 26.14.0 pour les chapitres
+  NestJS, Node 24.22.1 pour `projet-01`, le fil rouge et `atlas-core`.
+- La CI des chapitres est regroupée dans `.github/workflows/ci.yml`. Les
+  fichiers `ci-locale.yml` d'un chapitre restent des exemples locaux : seuls les
+  workflows de la racine sont exécutés par GitHub.
+- Les documents d'`atlas-core/docs/` portent des noms français homogènes.
+
+### Corrigé
+
+- Le programme ne présente plus les dix exercices comme une collection isolée :
+  il les cite avec la conception, le cours NestJS et `projet-01`.
+- Les restes internes adressés à l'auteur sont retirés des chapitres, des fiches
+  et des exercices. La convention pédagogique est conservée : une décision de
+  conception reste marquée « proposée, à valider par le décideur ».
+- Le niveau 1 compte bien onze étapes (0 à 10), et les résultats qui lui
+  appartiennent ne sont plus mélangés au chapitre 06 du niveau 0.
+- Le même cas « Prêt de matériel » et les trois usages du raccourcisseur d'URL
+  sont expliqués par leur rôle, sans laisser croire à des doublons.
+- `CHANGELOG.md` ne parle plus d'un tag `v0.1.0` inexistant : le seul tag
+  publié est `v0`.
+
+### Notes
+
+- Les mesures sont résumées (machine, charge, date, versions, résultats) ; les
+  journaux bruts restent hors du dépôt.
+- Les identifiants de `.env.example` sont des valeurs de test locales. Aucun
+  secret réel n'est versionné.
+- Le code est publié sous licence MIT ; les textes sous CC BY 4.0.
+
 ## [v0] - 2026-12-12
 
 Le seul tag publié est `v0`. Il n'existe pas de tag `v0.1.0` ; aucun tag n'est
-créé par cette restructuration.
+créé par la restructuration.
 
 Première publication publique : **niveau 0**. Le dépôt contient les fondations
 du fil rouge, les chapitres du niveau 0, le programme complet, et la méthode de
@@ -43,18 +101,6 @@ mesure qui guidera les niveaux suivants.
   avec rollback, plus une vérification des liens internes Markdown.
 - `scripts/check-links.mjs` : outil sans dépendance pour valider les liens
   relatifs des fichiers Markdown.
-
-### Restructuration
-
-- Un seul parcours de lecture : `PARCOURS.md`.
-- Le niveau 0 est présenté en cinq blocs : `fil-rouge/`, `nestjs/`,
-  `conception/`, `exercices/` et `projet-01/`.
-- Numérotation triable : `A01` à `A05`, `B01` à `B12`, `C01`/`C02`, et fiches de
-  conception `01` à `10`.
-- La CI des chapitres tourne depuis la racine ; les anciens fichiers enterrés
-  deviennent des exemples locaux `ci-locale.yml`.
-- Les documents d'`atlas-core/docs/` portent des noms français homogènes.
-- Aucun contenu pédagogique n'a été supprimé.
 
 ### Notes
 

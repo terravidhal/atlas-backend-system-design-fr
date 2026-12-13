@@ -1,7 +1,7 @@
 {
   "name": "b8-configuration",
   "version": "0.1.0",
-  "description": "Chapitre B8 : configuration par environnement avec @nestjs/config, validation au démarrage, secrets hors du code et valeurs par défaut sûres",
+  "description": "Chapitre B08 : configuration par environnement avec @nestjs/config, validation au démarrage, secrets hors du code et valeurs par défaut sûres",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

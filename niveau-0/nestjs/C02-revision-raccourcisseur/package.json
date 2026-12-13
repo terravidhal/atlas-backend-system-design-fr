@@ -1,7 +1,7 @@
 {
   "name": "c2-revision-raccourcisseur",
   "version": "0.1.0",
-  "description": "Chapitre C2 : révision finale, une API complète de raccourcisseur d'URL avec modules, DTO, TypeORM, migrations, authentification, droits, requêtes avancées, Docker et tests",
+  "description": "Chapitre C02 : révision finale, une API complète de raccourcisseur d'URL avec modules, DTO, TypeORM, migrations, authentification, droits, requêtes avancées, Docker et tests",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

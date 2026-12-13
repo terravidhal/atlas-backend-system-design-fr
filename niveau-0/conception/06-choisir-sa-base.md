@@ -3,7 +3,7 @@
 > **Durée** : 4 h · **Prérequis** : 03, 04, 05 · **Livrable** : une grille de
 > décision remplie, copiée depuis `modeles/06-choisir-sa-base.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

@@ -731,7 +731,8 @@ seulement quand l'application complète est nécessaire.
 - Prettier formate les fichiers TypeScript.
 - `ci-locale.yml` lance `npm ci`, `npm run lint`, `npm test` et
   `npm run build` sur Node 22, 24 et 26. C'est un exemple local : la CI réelle
-  est `.github/workflows/chapitres.yml` à la racine du dépôt.
+  est `.github/workflows/ci.yml` à la racine du dépôt. Elle lit le Node de
+  chaque chapitre dans son `.node-version` et ajoute `npm run typecheck`.
 
 **À retenir.** La CI ne fait rien de magique : elle rejoue les commandes que tu
 dois lancer en local.

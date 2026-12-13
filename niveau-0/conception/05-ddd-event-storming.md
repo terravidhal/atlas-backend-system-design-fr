@@ -4,7 +4,7 @@
 > modélisation métier rempli, copié depuis
 > `modeles/05-ddd-event-storming.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

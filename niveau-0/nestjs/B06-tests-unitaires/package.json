@@ -1,7 +1,7 @@
 {
   "name": "b6-tests-unitaires",
   "version": "0.1.0",
-  "description": "Chapitre B6 : tests unitaires approfondis, doublures de test, cas limites et couverture mesurée",
+  "description": "Chapitre B06 : tests unitaires approfondis, doublures de test, cas limites et couverture mesurée",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

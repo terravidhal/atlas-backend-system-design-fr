@@ -4,7 +4,7 @@
 > menaces et une liste d'exigences de sécurité, copiés depuis
 > `modeles/07-securite-des-la-conception.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

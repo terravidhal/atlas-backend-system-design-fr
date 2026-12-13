@@ -1,7 +1,7 @@
 {
   "name": "a3-validation-dto-pipes",
   "version": "0.1.0",
-  "description": "Chapitre A3 : validation des entrées avec DTO, class-validator et ValidationPipe",
+  "description": "Chapitre A03 : validation des entrées avec DTO, class-validator et ValidationPipe",
   "author": "Atlas",
   "private": true,
   "license": "MIT",

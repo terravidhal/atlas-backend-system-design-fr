@@ -211,9 +211,9 @@ Le niveau 0 se lit dans l’ordre unique de [`PARCOURS.md`](../PARCOURS.md) : A0
 
 ### 2.3 Objectifs du niveau 0 et où ils sont traités
 
-Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers et pas les chapitres du fil rouge (01 à 06). Ce sont des objectifs transverses, couverts par les cinq blocs réels du niveau 0. Chaque objectif indique où il est traité.
+Les objectifs O0.1 à O0.10 sont des **objectifs pédagogiques**, pas des dossiers et pas les chapitres du fil rouge (01 à 06). Ce sont des objectifs transverses, couverts par les cinq blocs réels du niveau 0. Chaque objectif indique où il est traité.
 
-#### M0.1 — Runtime, TypeScript et réseau
+#### O0.1 — Runtime, TypeScript et réseau
 
 **Où c’est traité** : `niveau-0/nestjs/A01` à `A05`, `niveau-0/fil-rouge/01`, `atlas-core/docs/architecture.md`.
 
@@ -227,7 +227,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : un court `docs/runtime.md` qui explique la boucle d’événements, les limites et les choix de timeout.
 
-#### M0.2 — Architecture NestJS
+#### O0.2 — Architecture NestJS
 
 **Où c’est traité** : `niveau-0/nestjs/A05`, `niveau-0/nestjs/B01`, `niveau-0/fil-rouge/01`.
 
@@ -241,7 +241,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : diagramme de modules et première ADR « monolithe modulaire plutôt que microservices ».
 
-#### M0.3 — Validation, contrat et erreurs
+#### O0.3 — Validation, contrat et erreurs
 
 **Où c’est traité** : `niveau-0/nestjs/A03`, `B01`, `B04`, `niveau-0/fil-rouge/01` et `05`.
 
@@ -255,7 +255,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : `openapi.yaml` versionné, tests de contrat, page `/docs` non exposée publiquement en production.
 
-#### M0.4 — Persistance PostgreSQL et ORM
+#### O0.4 — Persistance PostgreSQL et ORM
 
 **Où c’est traité** : `niveau-0/nestjs/B02`, `B09`, `B11`, `niveau-0/fil-rouge/01`.
 
@@ -269,7 +269,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : schéma, migrations, `docs/donnees.md`, première fiche de mesure index.
 
-#### M0.5 — Authentification et autorisation
+#### O0.5 — Authentification et autorisation
 
 **Où c’est traité** : `niveau-0/nestjs/B03`, `B05`, `B10`, `niveau-0/fil-rouge/04`.
 
@@ -283,7 +283,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : module auth, tests d’isolation, `docs/securite.md`, modèle de menace initial.
 
-#### M0.6 — Tests
+#### O0.6 — Tests
 
 **Où c’est traité** : `niveau-0/nestjs/B06`, `B07`, `niveau-0/fil-rouge/01` et `05`.
 
@@ -297,7 +297,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : `npm test`, `npm run test:e2e`, `load/baseline.js`, rapport de couverture raisonnable (pas un concours de pourcentage).
 
-#### M0.7 — Configuration, secrets et douze facteurs
+#### O0.7 — Configuration, secrets et douze facteurs
 
 **Où c’est traité** : `niveau-0/nestjs/B08`, `niveau-0/fil-rouge/01`.
 
@@ -311,7 +311,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : `docs/config.md`, schéma d’environnement, procédure de rotation d’un secret.
 
-#### M0.8 — Observabilité de base
+#### O0.8 — Observabilité de base
 
 **Où c’est traité** : `niveau-0/fil-rouge/02` et `03`, `atlas-core/docs/observabilite.md`.
 
@@ -325,7 +325,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : `docs/observabilite.md`, dashboard JSON, première définition de SLI/SLO.
 
-#### M0.9 — Conteneurs, CI/CD et déploiement
+#### O0.9 — Conteneurs, CI/CD et déploiement
 
 **Où c’est traité** : `niveau-0/nestjs/B12`, `niveau-0/fil-rouge/05` et `06`.
 
@@ -339,7 +339,7 @@ Les modules M0.1 à M0.10 sont des **objectifs pédagogiques**, pas des dossiers
 
 **Livrable** : `Dockerfile`, `compose.yaml`, pipeline CI, `docs/deploiement.md`, procédure de retour arrière.
 
-#### M0.10 — Mesure et performance
+#### O0.10 — Mesure et performance
 
 **Où c’est traité** : `niveau-0/fil-rouge/03` et `06`, `atlas-core/load/`, `atlas-core/mesures/`.
 

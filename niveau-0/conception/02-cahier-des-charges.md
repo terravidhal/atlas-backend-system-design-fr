@@ -3,7 +3,7 @@
 > **Durée** : 3 h · **Prérequis** : 01 (étude préalable) · **Livrable** : un cahier des
 > charges rempli, copié depuis `modeles/02-cahier-des-charges.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

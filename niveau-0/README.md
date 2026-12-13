@@ -9,9 +9,9 @@ chapitres du fil rouge sont la partie visible (environ 2,4 % du texte) ; le cour
 NestJS, la conception, les exercices et le projet 01 sont les autres blocs, et
 ils représentent l'essentiel du travail.
 
-Tous les blocs se lisent dans l'ordre unique de [PARCOURS.md](../PARCOURS.md) :
-A01 à A05, puis conception 01 à 10, exercices 01 à 10, B01 à B12, C01/C02,
-projet-01, et enfin fil-rouge 01 à 06 avec `atlas-core`.
+L'ordre de lecture est unique : il est décrit dans [PARCOURS.md](../PARCOURS.md).
+Ce README ne propose pas d'autre parcours ; il dit seulement à quelle étape se
+trouve chaque bloc.
 
 ## La porte de sortie
 

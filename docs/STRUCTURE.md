@@ -16,8 +16,7 @@ publication, pas avant.
 ├── LICENSE                        # code : MIT
 ├── LICENSE-docs                   # textes : CC BY 4.0
 ├── .github/workflows/
-│   ├── ci.yml                     # atlas-core
-│   └── chapitres.yml              # les chapitres NestJS
+│   └── ci.yml                     # atlas-core, chapitres et projet-01
 ├── scripts/
 │   ├── check-links.mjs            # vérification des liens Markdown
 │   └── lister-chapitres.mjs       # découverte des chapitres
@@ -62,9 +61,9 @@ publication, pas avant.
 2. **Un seul ordre de lecture.** [PARCOURS.md](../PARCOURS.md) est la seule
    source d'ordre. Les README des blocs y renvoient et ne racontent pas un autre
    parcours.
-3. **Une seule CI réellement exécutée.** Seuls les workflows de
-   `.github/workflows/` à la racine tournent sur GitHub. Les fichiers
-   `ci-locale.yml` présents dans les chapitres sont des exemples locaux.
+3. **Une seule CI réellement exécutée.** Seul
+   `.github/workflows/ci.yml` tourne sur GitHub. Les fichiers `ci-locale.yml`
+   présents dans les chapitres sont des exemples locaux.
 
 ## Ce qui est publié aujourd'hui
 
@@ -131,13 +130,16 @@ niveau ; le reste est annoncé comme « en cours ».
 
 ## CI
 
-- `.github/workflows/ci.yml` teste `atlas-core` : lint, typecheck, contrat
-  OpenAPI, tests unitaires, d'intégration, de bout en bout et de contrat, build,
-  image et compose.
-- `.github/workflows/chapitres.yml` découvre les chapitres avec
-  `node scripts/lister-chapitres.mjs niveau-0/nestjs`, puis lance `npm ci`,
-  `npm run lint`, `npm test` et `npm run build` dans chaque dossier. Un job
-  séparé teste `niveau-0/projet-01/api`.
+- `.github/workflows/ci.yml` contient tous les jobs exécutés par GitHub.
+- Le job `verify` teste `atlas-core` : lint, typecheck, contrat OpenAPI, tests
+  unitaires, d'intégration, de bout en bout et de contrat, build, image et
+  compose.
+- Le job `decouvrir-chapitres` liste les dossiers avec
+  `node scripts/lister-chapitres.mjs niveau-0/nestjs`. Le job matrice
+  `chapitres` reprend cette liste et lance, dans chaque dossier, `npm ci`,
+  `npm run lint`, `npm run typecheck`, `npm test` et `npm run build`. Pour
+  chaque chapitre, Node est lu dans son propre `.node-version`.
+- Le job `projet-01` teste `niveau-0/projet-01/api` avec Node 24.22.1.
 - Les fichiers `ci-locale.yml` d'un chapitre ne sont pas exécutés par GitHub :
   ils servent de modèle quand on publie un chapitre seul.
 

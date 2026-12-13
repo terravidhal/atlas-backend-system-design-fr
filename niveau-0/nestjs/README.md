@@ -26,9 +26,10 @@ Les deux autres blocs pratiques sont séparés :
 - [projet-01/](../projet-01/README.md) : le premier projet complet, à réaliser
   après C02 ou après B01 à B12.
 
-Chaque chapitre est un projet npm autonome. La CI racine teste chaque chapitre
-dans un job dédié ; les fichiers `ci-locale.yml` présents dans les chapitres
-sont des exemples locaux, pas des workflows GitHub.
+La CI à la racine du dépôt teste chaque chapitre dans un job matrice : Node lu
+dans son `.node-version`, puis `npm ci`, `npm run lint`, `npm run typecheck`,
+`npm test` et `npm run build`. Les fichiers `ci-locale.yml` présents dans les
+chapitres sont des exemples locaux, pas des workflows GitHub.
 
 ## État
 
@@ -249,9 +250,10 @@ niveau-0/nestjs/
   modele-depot/             fichiers à copier pour créer un chapitre
 ```
 
-La CI des chapitres est à la racine du dépôt : `.github/workflows/chapitres.yml`
-les découvre avec `scripts/lister-chapitres.mjs` et lance lint, tests et build.
-Les fichiers `ci-locale.yml` d'un chapitre sont des exemples locaux.
+La CI des chapitres est à la racine du dépôt : `.github/workflows/ci.yml`
+découvre les chapitres avec `scripts/lister-chapitres.mjs`, puis lance `npm ci`,
+`npm run lint`, `npm run typecheck`, `npm test` et `npm run build` dans chaque
+dossier. Les fichiers `ci-locale.yml` d'un chapitre sont des exemples locaux.
 
 Chaque chapitre suivra cette forme :
 

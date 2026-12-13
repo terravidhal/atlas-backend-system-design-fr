@@ -4,7 +4,7 @@
 > décision d'architecture et un budget d'hébergement, copiés depuis
 > `modeles/08-architecture-hebergement.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

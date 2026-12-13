@@ -3,7 +3,7 @@
 > **Durée** : 2 h 30 · **Prérequis** : avoir lu `README.md` · **Livrable** : une étude
 > préalable remplie, copiée depuis `modeles/01-etude-prealable.md`.
 >
-> **Statut** : ce module est une proposition, à valider par le décideur.
+> **Statut** : module écrit ; les décisions de conception sont proposées, à valider par le décideur.
 
 ---
 

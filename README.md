@@ -63,23 +63,18 @@ simple en SQL direct) et [C02](niveau-0/nestjs/C02-revision-raccourcisseur/READM
 ## Par où commencer
 
 Le parcours officiel est [PARCOURS.md](PARCOURS.md). C'est **le seul ordre de
-lecture** : les README des blocs disent seulement à quelle étape ils se
-trouvent. Le tableau ci-dessous résume ce parcours par profil ; en cas de doute,
-prends la ligne « Tu débutes avec NestJS ».
+lecture** ; les README des blocs disent seulement à quelle étape ils se
+trouvent.
 
-| Profil | Parcours officiel | Ce que tu sautes | Ce que tu ne sautes pas |
-|---|---|---|---|
-| **Tu débutes avec NestJS** | A01 à A05 → conception 01 à 10 → exercices 01 à 10 → B01 à B12 → C01 puis C02 → projet-01 → fil-rouge 01 à 06 avec `atlas-core` | rien | rien |
-| **Tu connais déjà NestJS** | conception 01 à 10 → exercices → B01 à B12 → C02 → projet-01 → fil-rouge | A01 à A05 | B01 à B12, fil rouge |
-| **Tu connais déjà la conception** | B01 à B12 → C01/C02 → projet-01 → fil-rouge | la lecture linéaire de conception 01 à 10 | les exercices, au moins en révision |
-| **Tu veux mesurer tout de suite** | fil-rouge 01 à 06 + `atlas-core` | A/B/C et la conception | lire `conception/10` comme exemple |
-| **Tu prépares un entretien** | conception 01 à 10 + exercices 01 à 10 | le code NestJS | la méthode et les calculs |
-| **Tu vises la production** | B01 à B12 → fil-rouge 05 et 06 + `atlas-core` | « Carnet » si tu connais NestJS | tests, migrations, observabilité |
+Il donne un parcours linéaire pour un débutant NestJS — A01 à A05, puis la
+conception 01 à 10, les exercices 01 à 10, B01 à B12, C01/C02, `projet-01`, et
+enfin les chapitres 01 à 06 du fil rouge avec `atlas-core` — et des raccourcis
+explicites pour les profils plus avancés. Chaque raccourci dit ce qui est sauté
+et ce qui reste obligatoire.
 
-Le détail des étapes, des prérequis et de ce qui reste obligatoire est dans
-[PARCOURS.md](PARCOURS.md). Le programme complet décrit la carte des niveaux et
-des capstones : [programme/PROGRAMME.md](programme/PROGRAMME.md). Il ne remplace
-pas l'ordre de lecture.
+Le programme complet décrit la carte des niveaux et des capstones :
+[programme/PROGRAMME.md](programme/PROGRAMME.md). Il ne remplace pas l'ordre de
+lecture.
 
 Le programme s'appuie aussi sur :
 
@@ -167,7 +162,7 @@ niveau-0/              le niveau 0, en cinq blocs
 niveau-1/              le niveau 1, en préparation
 atlas-core/            le code du fil rouge (NestJS + PostgreSQL)
 scripts/               outils de vérification (liens Markdown, découverte des chapitres)
-.github/workflows/     la CI (atlas-core et chapitres)
+.github/workflows/     la CI (atlas-core, chapitres, projet-01 et liens)
 ```
 
 Le niveau 0 est le plus gros bloc de texte du dépôt : environ 425 000 mots. Les
