@@ -85,7 +85,7 @@ B01-conception/
   README.md                     démarrage rapide
   GUIDE.md                      ce cours
   LICENSE                       licence MIT
-  .github/workflows/ci.yml      vérification automatique du chapitre
+  ci-locale.yml                 exemple local de vérification du chapitre
 ```
 
 Chaque fichier important est expliqué dans la section 4. Si un fichier n'est pas

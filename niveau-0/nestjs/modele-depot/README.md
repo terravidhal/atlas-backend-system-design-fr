@@ -15,7 +15,7 @@ finissent par `.modele` pour éviter que la CI les prenne pour un vrai chapitre.
 | `.node-version` | Version de Node recommandée |
 | `.prettierrc` | Formatage TypeScript |
 | `.oxlintrc.json` | Règles de lint |
-| `.github/workflows/ci.yml` | CI : lint, tests et build sur Node 22, 24 et 26 |
+| `ci-locale.yml` | Exemple local de CI : lint, tests et build sur Node 22, 24 et 26 |
 | `package.json.modele` | Scripts et dépendances de base, versions exactes |
 | `tsconfig.json.modele` | Configuration TypeScript ESM |
 | `tsconfig.build.json.modele` | Configuration de build |
@@ -56,12 +56,12 @@ Vérifie que le fichier `package-lock.json` existe avant de commiter.
 
 ## Checklist avant le premier commit
 
-- [ ] Le dossier respecte le motif `a1-...`, `b2-...` ou `c1-...`.
+- [ ] Le dossier respecte le motif `a01-...`, `b01-...` ou `c01-...`.
 - [ ] `package.json` a un `name` unique et les versions exactes de
       `docs/VERSIONS.md`.
 - [ ] `engines.node` vaut `^22.22.3 || ^24.15.0 || >=26.0.0`.
 - [ ] `package-lock.json` est présent.
-- [ ] `.github/workflows/ci.yml` est présent.
+- [ ] `ci-locale.yml` est présent, comme exemple local.
 - [ ] `LICENSE` et `.editorconfig` sont présents.
 - [ ] Le `README.md` du chapitre explique le démarrage en trois commandes.
 - [ ] Le `GUIDE.md` suit `GUIDE-CHAPITRE.md`.

@@ -58,7 +58,7 @@ a1-premier-controleur/
   README.md                     démarrage rapide (fourni par le chapitre)
   GUIDE.md                      ce cours
   LICENSE                       licence MIT
-  .github/workflows/ci.yml      vérification automatique du chapitre
+  ci-locale.yml                 exemple local de vérification du chapitre
 ```
 
 La CLI peut aussi créer un `README.md` générique. Ce chapitre fournit son
@@ -729,8 +729,9 @@ seulement quand l'application complète est nécessaire.
 - oxlint vérifie le code. La règle `typescript/no-floating-promises` interdit
   d'oublier `await` sur une promesse.
 - Prettier formate les fichiers TypeScript.
-- `.github/workflows/ci.yml` lance `npm ci`, `npm run lint`, `npm test` et
-  `npm run build` sur Node 22, 24 et 26.
+- `ci-locale.yml` lance `npm ci`, `npm run lint`, `npm test` et
+  `npm run build` sur Node 22, 24 et 26. C'est un exemple local : la CI réelle
+  est `.github/workflows/chapitres.yml` à la racine du dépôt.
 
 **À retenir.** La CI ne fait rien de magique : elle rejoue les commandes que tu
 dois lancer en local.

@@ -91,7 +91,7 @@ C01-typescript-pour-nestjs/
   tsconfig.build.json                   compilation sans les specs
   vitest.config.ts                      tests et couverture
   .oxlintrc.json                        règles du lint
-  .github/workflows/ci.yml              lint, tests et build en CI
+  ci-locale.yml                         exemple local : lint, tests et build
   src/
     demo.ts                             démonstration exécutable
     01-types-interfaces/

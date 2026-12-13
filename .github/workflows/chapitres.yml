@@ -1,0 +1,102 @@
+name: Chapitres
+
+# Ce workflow vérifie tous les chapitres NestJS et le projet 01.
+# Il vit à la racine du dépôt : GitHub n'exécute pas les workflows placés dans
+# un sous-dossier. Les fichiers `ci-locale.yml` des chapitres sont des exemples
+# locaux, pas des workflows GitHub.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chapitres-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decouvrir:
+    name: Découvrir les chapitres
+    runs-on: ubuntu-latest
+    outputs:
+      chapitres: ${{ steps.liste.outputs.chapitres }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: niveau-0/nestjs/.node-version
+
+      - name: Lister les dossiers de chapitres
+        id: liste
+        run: echo "chapitres=$(node scripts/lister-chapitres.mjs niveau-0/nestjs)" >> "$GITHUB_OUTPUT"
+
+  verifier:
+    name: ${{ matrix.chapitre }}
+    needs: decouvrir
+    if: needs.decouvrir.outputs.chapitres != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chapitre: ${{ fromJSON(needs.decouvrir.outputs.chapitres) }}
+    defaults:
+      run:
+        working-directory: niveau-0/nestjs/${{ matrix.chapitre }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: niveau-0/nestjs/.node-version
+          cache: npm
+          cache-dependency-path: niveau-0/nestjs/${{ matrix.chapitre }}/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+  projet-01:
+    name: projet-01/api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: niveau-0/projet-01/api
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: niveau-0/projet-01/api/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build

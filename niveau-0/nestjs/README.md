@@ -241,17 +241,17 @@ niveau-0/nestjs/
   LICENSE                   licence MIT
   .editorconfig             règles communes d'édition
   .node-version             version de Node recommandée
-  .github/workflows/
-    chapitres.yml           CI : lint, tests et build de chaque chapitre
   docs/
     VERSIONS.md             versions figées et vérifiées
     adr/
       README.md             index des décisions
       0001-orm.md           choix TypeORM ou Prisma pour le projet B
   modele-depot/             fichiers à copier pour créer un chapitre
-  scripts/
-    lister-chapitres.mjs    découvre les dossiers de chapitres pour la CI
 ```
+
+La CI des chapitres est à la racine du dépôt : `.github/workflows/chapitres.yml`
+les découvre avec `scripts/lister-chapitres.mjs` et lance lint, tests et build.
+Les fichiers `ci-locale.yml` d'un chapitre sont des exemples locaux.
 
 Chaque chapitre suivra cette forme :
 
@@ -263,7 +263,7 @@ A01-premier-controleur/
   package-lock.json         verrou des dépendances
   src/
   test/
-  .github/workflows/ci.yml  copie du modèle de dépôt
+  ci-locale.yml             exemple local de CI, non exécuté par GitHub
 ```
 
 ## La règle d'or des chapitres
