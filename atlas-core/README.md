@@ -5,6 +5,10 @@
 > **Difficulté : lourde** — machine puissante ou mesures de charge.
 <!-- parcours-nav:end -->
 
+<!-- parcours-warning -->
+> **Attention — partie lourde.** Ce dossier lance l'API complète avec PostgreSQL et sert aux mesures de charge. Il demande Node 24.22.1, PostgreSQL 18, Docker, et de la marge : 4 cœurs et 8 Go de mémoire sont conseillés. La machine gratuite de GitHub Codespaces (2 cœurs, 8 Go) suffit pour lire et coder, pas pour des mesures fiables. Détails : [docs/AVANT-DE-COMMENCER.md](../docs/AVANT-DE-COMMENCER.md).
+<!-- /parcours-warning -->
+
 `atlas-core` est le **fil rouge** d'Atlas : un SaaS de gestion de tâches
 multi-tenant, construit avec NestJS et PostgreSQL. C'est la même application qui
 grandit niveau après niveau. Ce dépôt en publie l'état qui sert de socle au
