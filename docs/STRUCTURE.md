@@ -21,6 +21,7 @@ publication, pas avant.
 │   ├── check-links.mjs            # vérification des liens Markdown
 │   └── lister-chapitres.mjs       # découverte des chapitres
 ├── docs/
+│   ├── PUBLIER-UN-NIVEAU.md       # checklist de publication d'un niveau
 │   └── STRUCTURE.md               # ce fichier
 ├── programme/                     # le programme complet, stable entre les niveaux
 │   ├── PROGRAMME.md
@@ -160,7 +161,113 @@ Les tags sont **annotés** et pointent sur le commit qui publie le niveau. Ils
 permettent à un lecteur de retrouver l'état exact du code et des textes décrit
 par un chapitre.
 
+## Intégrer un niveau ou une étape depuis le dépôt de travail
+
+Tout ce qui vient du dépôt de travail privé — un niveau, une étape, un chapitre
+ou un exemple — suit **exactement** la structure publique décrite ici. Un
+document qui arrive du privé ne garde ni son ancien chemin, ni son ancienne
+numérotation, ni ses notes internes. Au moment de l'intégration, on le range
+comme s'il avait toujours été écrit pour ce dépôt.
+
+### Un dossier par niveau ou par étape
+
+- Un niveau publié vit dans un dossier `niveau-N/` à la racine. On ne crée pas de
+  dossier intermédiaire (`chapitres/`, `niveau-N/docs/…`).
+- Dans un niveau, les chapitres sont des fichiers plats
+  `NN-sujet-en-kebab-case.md`, ou des dossiers `NN-sujet/` quand le chapitre a
+  des annexes. Pas de profondeur inutile.
+- Le programme reste global dans `programme/` ; un niveau n'a pas son propre
+  programme.
+- Le code commun ne se duplique pas : il reste dans `atlas-core/` (voir plus
+  bas).
+
+### Numérotation et ordre d'affichage
+
+- Les numéros de chapitre sont sur **deux chiffres**, à partir de `00` :
+  `00-…`, `01-…`, … `09-…`, `10-…`. GitHub et `ls` trient les noms en ordre
+  alphabétique (lexicographique) : sans zéro initial, `10` passerait avant `2`.
+  Le zéro initial garantit que l'ordre affiché par GitHub est l'ordre de lecture.
+- Les séries du cours gardent leur préfixe : `A01`…`A05`, `B01`…`B12`,
+  `C01`/`C02`. Deux familles ne partagent jamais le même numéro.
+- Les fiches de conception restent `01`…`10` sans préfixe `C-`, pour ne pas
+  collisionner avec `C01`/`C02`.
+- Le titre du fichier reprend le numéro (`01-fondations-nestjs.md`), et le
+  `README` du niveau liste les mêmes numéros dans le même ordre.
+
+### Le README de niveau
+
+Chaque dossier `niveau-N/` contient un `README.md` qui répond à quatre questions,
+dans cet ordre :
+
+1. **Objectif** : ce que le lecteur sait faire à la fin, en une phrase.
+2. **Porte de sortie** : les preuves qui autorisent à dire « niveau franchi »
+   (code qui compile, tests qui passent, mesures datées et reproductibles).
+3. **Étapes** : un tableau `N° | sujet | état`, avec le lien du document quand il
+   existe et « à venir » sinon.
+4. **Où est le code** : un lien vers `atlas-core/`, et rien de plus.
+
+Le `README` ne raconte **pas** un autre parcours et ne recopie pas le programme.
+Il dit seulement où se trouve le niveau dans l'ordre officiel.
+
+### La place dans PARCOURS.md
+
+- `PARCOURS.md` reste **la seule source d'ordre de lecture**. Quand un niveau
+  s'ouvre, on ajoute son étape au parcours débutant et, si besoin, une ligne dans
+  les raccourcis avancés.
+- Les README de niveau, de bloc et de chapitre renvoient à `PARCOURS.md` ; ils ne
+  décrivent pas un ordre parallèle.
+- Si un niveau change l'ordre, on modifie `PARCOURS.md` d'abord, puis les README
+  qui le citent. Jamais l'inverse.
+
+### Les liens vers le programme et atlas-core
+
+- Pour la **théorie** et la carte des niveaux : `programme/PROGRAMME.md`
+  (et, au besoin, `programme/CATALOGUE.md`, `programme/CAS-REELS.md`,
+  `programme/LABO.md`, `programme/SOURCES.md`, `programme/METHODE.md`). Les liens
+  sont relatifs et partent du fichier qui les porte.
+- Pour le **code** : `atlas-core/README.md` et les fichiers du dépôt. On ne
+  recopie pas de code dans un chapitre ; on décrit l'état du code au moment de la
+  publication.
+- Un chapitre cite le programme pour la théorie et `atlas-core/` pour la preuve.
+  Il ne duplique ni l'un ni l'autre.
+
+### Ce qui ne part jamais dans le dépôt public
+
+Ces éléments restent dans le dépôt de travail privé et ne sont **jamais** copiés
+ici :
+
+- les **bilans internes**, les plans de restructuration et les tableaux de
+  correspondance ancien → nouveau chemin ;
+- les **journaux bruts** de mesure et les exports non résumés ; on publie
+  seulement le résumé (machine, charge, date, versions, résultats, décision) ;
+- les **chemins de machine** (`/home/…`, `/Users/…`, `C:\…`) et les noms de
+  répertoires de travail personnels ;
+- les secrets, jetons, mots de passe et **adresses IP réelles** ;
+- toute **ville** ou **pays** qui identifierait la machine de labo ;
+- les notes adressées à l'auteur, les `TODO`, les brouillons de relecture ;
+- les liens internes réduits à une ancre seule (`#…`) : on lie le fichier
+  complet.
+
+Les identifiants de test locaux vivent uniquement dans `.env.example`. Le code est
+sous MIT ; les textes sous CC BY 4.0.
+
+### La règle d'or
+
+> Ce qui est intégré depuis le dépôt de travail suit **exactement** la nouvelle
+> structure : même dossier, même numérotation, même `README` de niveau, même
+> place dans `PARCOURS.md`, mêmes liens vers le programme et `atlas-core`.
+
+On ne « porte » pas une ancienne arborescence. Si un document du privé ne rentre
+pas dans ce cadre, on le range d'abord, on le renomme, puis on le publie.
+
+La procédure complète, avec les commandes de contrôle, est décrite dans
+[PUBLIER-UN-NIVEAU.md](PUBLIER-UN-NIVEAU.md).
+
 ## Ajouter un niveau, pas à pas
+
+La checklist détaillée, avec les commandes de contrôle, est dans
+[PUBLIER-UN-NIVEAU.md](PUBLIER-UN-NIVEAU.md). Les étapes ci-dessous en sont le
+résumé.
 
 1. Vérifier la **porte de sortie** du niveau dans
    [programme/PROGRAMME.md](../programme/PROGRAMME.md).

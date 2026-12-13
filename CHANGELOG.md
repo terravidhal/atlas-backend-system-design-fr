@@ -11,6 +11,13 @@ seul tag publié reste `v0`.
 
 ### Ajouté
 
+- `docs/STRUCTURE.md` précise les règles d'intégration d'un niveau ou d'une
+  étape : dossier, numérotation et ordre d'affichage, `README` de niveau, place
+  dans `PARCOURS.md`, liens vers le programme et `atlas-core`, et ce qui ne part
+  jamais dans le dépôt public.
+- `docs/PUBLIER-UN-NIVEAU.md` : checklist de publication, avec les commandes de
+  contrôle (liens, restes internes, ordre GitHub, changelog) et la publication en
+  français puis en anglais.
 - `PARCOURS.md` : un seul ordre de lecture, avec le parcours linéaire d'un
   débutant NestJS (A01 à A05, conception 01 à 10, exercices 01 à 10, B01 à B12,
   C01/C02, `projet-01`, puis fil rouge 01 à 06) et des raccourcis explicites

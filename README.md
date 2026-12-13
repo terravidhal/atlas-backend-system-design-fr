@@ -85,7 +85,8 @@ Le programme s'appuie aussi sur :
 - [programme/METHODE.md](programme/METHODE.md) — la méthode d'apprentissage.
 
 Pour comprendre comment les niveaux suivants s'ajouteront, lis
-[docs/STRUCTURE.md](docs/STRUCTURE.md).
+[docs/STRUCTURE.md](docs/STRUCTURE.md). Pour la procédure de publication, avec
+les commandes de contrôle, lis [docs/PUBLIER-UN-NIVEAU.md](docs/PUBLIER-UN-NIVEAU.md).
 
 ## Prérequis
 
@@ -152,6 +153,7 @@ CONTRIBUTING.md        comment proposer une correction
 LICENSE                licence MIT du code
 LICENSE-docs           licence CC BY 4.0 des textes
 docs/STRUCTURE.md      comment les niveaux suivants s'ajouteront
+docs/PUBLIER-UN-NIVEAU.md  la checklist de publication d'un niveau, FR puis EN
 programme/             le programme, les patterns, les cas réels, le labo, les sources
 niveau-0/              le niveau 0, en cinq blocs
   fil-rouge/           six chapitres qui construisent et mesurent atlas-core
