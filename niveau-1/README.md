@@ -1,8 +1,9 @@
 # Niveau 1 — Le fil rouge `atlas-core`
 
-> **Statut** : en préparation. Ce niveau n'est pas encore publié. Seule l'étape
-> 0 possède un document prouvé ; les étapes suivantes seront ajoutées une par
-> une, quand elles seront mesurées.
+> **Statut** : en préparation. Ce niveau n'est pas encore publié. L'étape 0 est
+> mesurée ; l'étape 1 a un premier résultat publié (health check trop strict) et
+> le reste de ses pannes est en cours. Les étapes suivantes seront ajoutées une
+> par une, quand elles seront mesurées.
 
 Le niveau 1 reprend la même application qu'au niveau 0, mais la fait grandir.
 On ne change pas de projet : `atlas-core/` reste le fil rouge. On ajoute
@@ -24,8 +25,12 @@ nouveau.
 
 ## Ce qui est déjà prouvé
 
-Seule l'étape 0 est mesurée. Le niveau 0 n'en garde pas les résultats ; le
-détail est dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md).
+L'étape 0 est mesurée. Le niveau 0 n'en garde pas les résultats ; le détail est
+dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md).
+L'étape 1 est **en cours** : son premier résultat publié est le **health check
+trop strict** (E1), détaillé dans
+[01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md)
+et résumé dans [mesures.md](mesures.md).
 On peut déjà affirmer, avec les chiffres publiés :
 
 - la campagne a chargé **100 000 tâches** et **10 000 utilisateurs** et a poussé
@@ -35,8 +40,13 @@ On peut déjà affirmer, avec les chiffres publiés :
 - à **500 VU**, passer le pool de 10 à 20 connexions fait tomber le p95 de
   **291 ms à 47 ms**, sans saturer le CPU.
 
+- en E1, une instance d'API qui répond `200` en 416 ms et que Docker voit saine
+  est retirée du pool par un check trop strict (100 ms) : **0 session** servie
+  par cette instance, **52 886** requêtes sur l'autre (100 %), p95 **386,57 ms**
+  et **30 `429`** au login (0,057 %).
+
 Ces chiffres sont des mesures datées, pas des cibles. Ils ne prouvent pas encore
-les étapes 1 à 10.
+le reste de l'étape 1 ni les étapes 2 à 10.
 
 ## Les onze étapes (0 à 10)
 
@@ -46,7 +56,7 @@ Le programme complet décrit chaque étape dans sa section 3 :
 | Étape | Sujet | État |
 |---:|---|---|
 | 0 | Une seule machine | documenté dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md) |
-| 1 | Load balancer et service sans état | à venir |
+| 1 | Load balancer et service sans état | en cours — health check trop strict dans [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md) ; autres pannes à venir |
 | 2 | Cache | à venir |
 | 3 | Réplicas de lecture | à venir |
 | 4 | Stockage objet et CDN | à venir |

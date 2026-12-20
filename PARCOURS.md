@@ -64,6 +64,18 @@ l'ordre.
 | 6 | Premier projet complet | [Guide du projet 01](niveau-0/projet-01/GUIDE.md) | moyenne | C02, ou au minimum B01 à B12 |
 | 7 | Fil rouge et mesure | [Guide du bloc Fil rouge](niveau-0/fil-rouge/GUIDE.md) | lourde | Node 24.22.1, PostgreSQL 18 |
 
+## Niveau 1, en préparation
+
+Le niveau 1 poursuit le fil rouge `atlas-core/`. Tant qu'il n'est pas publié,
+ses étapes ne modifient pas le parcours linéaire de 47 étapes ci-dessous. Les
+résultats déjà mesurés sont dans :
+
+- [niveau-1/README.md](niveau-1/README.md) — cadre, porte de sortie et tableau
+  des étapes ;
+- [01 — Load balancer et service sans état](niveau-1/01-load-balancer-et-service-sans-etat.md)
+  — résultat mesuré du health check trop strict (E1) ;
+- [Mesures du niveau 1](niveau-1/mesures.md) — résumé des campagnes.
+
 ## Tous les fichiers, dans l'ordre
 
 Ce tableau donne **chaque fichier à ouvrir**, dans l'ordre officiel. C'est la
