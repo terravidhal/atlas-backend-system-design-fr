@@ -13,6 +13,7 @@ seul tag publié reste `v0`.
 
 - `niveau-1/01-load-balancer-et-service-sans-etat.md` : premier résultat mesuré de l'étape 1 (health check trop strict, E1) — une instance qui répond `200` en 416 ms et que Docker voit saine est retirée du pool par un check de 100 ms ; 52 886 requêtes, 100 % sur l'autre instance, p95 386,57 ms, 30 `429` au login (0,057 %).
 - `niveau-1/mesures.md` : résumé public de la campagne E1 (machine, charge, date, versions, résultats, décision), sans journaux bruts.
+- `niveau-1/01-load-balancer-et-service-sans-etat.md` et `niveau-1/mesures.md` : tentative mesurée de health check trop laxiste (E2), non prouvée et à refaire — l'instance tuée par `SIGKILL` est retirée en ~12 s par le résolveur DNS de Docker (`MAINT (resolution)`, 0 échec de health check), après 428 échecs (0,946 %) et 805 `503` + 1 `502` ; le goulot est le DNS et la correction (délais DNS à 300 s dans le profil laxiste seulement) prépare une nouvelle mesure.
 - `PARCOURS.md` renvoie vers le niveau 1 en préparation et son premier résultat mesuré.
 - `docs/STRUCTURE.md` précise les règles d'intégration d'un niveau ou d'une
   étape : dossier, numérotation et ordre d'affichage, `README` de niveau, place
