@@ -45,47 +45,62 @@ normal reste la référence. La campagne est valide et ce résultat est publié
 dans [01 — Load balancer et service sans état](01-load-balancer-et-service-sans-etat.md).
 Les autres pannes de l'étape 1 restent en cours.
 
-## Étape 1 — health check trop laxiste (E2, tentative non prouvée)
+## Étape 1 — health check trop laxiste (E2, prouvé)
 
 | Élément | Valeur |
 |---|---|
-| Date | 22 décembre 2026 |
+| Date | 23 décembre 2026 |
 | Machine | 8 processeurs, environ 23 Gio, partagée |
 | Versions | Node 24.22.1, PostgreSQL 18.7, HAProxy 3.0 |
 | Charge | k6, 500 VU, temps de réflexion 450–650 ms, plateau 60 s (100 s au total) |
 | Instances | 2 API identiques, 20 connexions de pool chacune, HAProxy round-robin |
-| Sécurité | Argon2id `19 456 / 2 / 1` inchangé ; pas de cache, pas de retry |
+| Sécurité | Argon2id `19 456 / 2 / 1` inchangé ; pas de cache, pas de 3ᵉ instance, pas de retry |
 
-**Injection** : `api-2` utilise un profil laxiste (check toutes les 30 s,
-retrait après 10 échecs, soit 300 s) et reçoit un `SIGKILL` en plein plateau ;
-`api-1` garde le check normal (500 ms, `fall 2`). La fenêtre CPU a été vérifiée
-calme avant et pendant (cœurs inactifs : 7,06 sur 8 avant, minimum 0,72 sur 8
-pendant ; `iowait` max 4,42 % ; `steal` 0 % ; aucun abandon). La charge 1 minute
-de l'hôte est montée vers 10,9 en fin de run : elle compte le run et d'autres
-travaux sur la machine partagée. Une porte `load1 < 4` avant le départ est
-ajoutée pour la prochaine mesure.
+**Injection** : `api-1` garde le check normal (500 ms, `fall 2`) et sert de
+témoin. `api-2` utilise un profil laxiste (`inter 30s`, `fall 10`, `rise 1`,
+`timeout check 2s` : retrait après 10 échecs espacés de 30 s, soit 300 s), avec
+les délais d'erreur DNS du profil laxiste portés à 300 s pour que Docker ne
+retire pas le nom de l'instance tuée pendant le run. `api-2` reçoit un
+`SIGKILL` en plein plateau, à **01:33:07 UTC**, 80 s après le départ de k6
+(**1 requête en vol**). La fenêtre CPU a été vérifiée calme **avant et
+pendant** : avant, `load1 = 1,93 < 4` et **7,57 / 8** cœurs inactifs ; pendant,
+minimum **1,00 / 8** après la grâce de démarrage, `iowait` max **0,45 %**,
+`steal` 0 %, **0 abandon** (101 relevés uniques). Le run sort en code **99**
+(seuils k6), pas en 97, et la sonde `== restants:` est vide : le run est
+**valide**.
 
 **Résultats** :
 
-- le `SIGKILL` a lieu à **01:34:09 UTC** avec **33 requêtes en vol** ;
-- `api-2` n'est **pas restée `UP`** : HAProxy la passe en **`MAINT (resolution)`**
-  environ **12 s** plus tard, avec le message `unspecified DNS error`, et
-  **0 échec de health check** compté. C'est le **résolveur DNS de Docker**
-  (`resolvers docker`, `hold other 10s`) qui l'a retirée, pas la sonde ;
-- pendant ces ~12 s : **45 243 requêtes**, **428 échecs k6 (0,946 %)**,
-  **702 checks** en échec, **805 `503` + 1 `502`** visibles, tous sur `api-2` ;
-  compteur HAProxy **835 `5xx`** ; p95 **409,68 ms**, p99 **10 013,23 ms** ;
-- sessions : `api-1` **31 896**, `api-2` **14 640** ; CPU max : `api-1`
-  **1,588 / 2**, `api-2` **1,458 / 2**, base **1,343 / 2**, HAProxy
-  **0,438 / 1** ; attente max du pool **217** / **70**.
+- l'injection a eu lieu et `api-2` est restée **`UP 9/10`** dans le pool
+  jusqu'à la fin du run, soit **≈ 45 s** après le `SIGKILL` (relevé final à
+  01:33:52.438) ; `chkfail = 1`, `check_status = L4TOUT`,
+  `check_duration = 5000` : la sonde laxiste n'a compté qu'un échec sur les 10
+  nécessaires ;
+- `api-2` a servi **22 507 sessions** ; `api-1` (témoin) est resté `UP`, avec
+  **20 608 sessions** et **0 `5xx`** ;
+- **840 échecs k6 sur 40 082 requêtes (2,096 %)**, **1 414 checks** en échec ;
+  **1 867 `503` + 1 `502`** visibles, soit **1 868 lignes `5xx`**, toutes sur
+  `api-2`, de **01:33:07.395** à **01:33:44.281** (≈ 37 s) ; compteur HAProxy
+  **1 870 `5xx`** (`econ = 1 869`, `wretr = 1 900`, `eresp = 21`,
+  `srv_abrt = 19` côté `api-2`) ;
+- latences k6 : p95 **79,48 ms**, p99 **20 005,35 ms** (max 20 035,59 ms) ;
+  `read_duration` p99 **20 006,61 ms**, `write_duration` p99 **10 003,93 ms**,
+  `login_duration` p99 **10 004,04 ms** ;
+- CPU max : `api-1` **1,161 / 2**, `api-2` **1,203 / 2**, base **1,203 / 2**,
+  HAProxy **0,303 / 1** ; attente max du pool **11** / **0** clients.
 
-**Décision** : **E2 n'est pas prouvé**, car l'instance morte n'est pas restée
-`UP` dans le pool. Le goulot nommé est le **retrait par DNS**. Plus petite
-correction : dans le profil laxiste uniquement, passer les délais d'erreur DNS
-à **300 s** (`hold other`, `hold nx`, `hold refused`, `hold timeout`,
-`hold obsolete` à 300 s ; `hold valid 10s` inchangé) et re-mesurer. Le profil
-normal, le pool 20, Argon2id et les deux instances ne changent pas. Le détail
-est dans [01 — Load balancer et service sans état](01-load-balancer-et-service-sans-etat.md).
+**Décision** : **E2 est prouvé**. Tuée en plein plateau, `api-2` est restée
+**`UP 9/10`** dans le pool, a reçu du trafic et produit **840 échecs
+(2,096 %)** et **1 868 `5xx` visibles**, au-dessus du plancher de référence
+(`c2` : 100 échecs, 0,284 %). Le `exit 99` est le résultat attendu de k6
+(seuils de latence et de taux d'échec franchis), pas un run invalide. Un
+premier essai le **22 décembre** avait été retiré en ~12 s par le résolveur DNS
+de Docker (`MAINT (resolution)`), pas par la sonde : la correction a consisté à
+porter les délais d'erreur DNS à 300 s dans le profil laxiste seulement. Le
+profil normal, `api-1`, le pool 20, Argon2id et les deux instances n'ont pas
+changé. Les autres pannes de l'étape 1 (proxy saturé, pool saturé), la session
+locale oubliée, le runbook et le retour arrière restent en cours. Le détail est
+dans [01 — Load balancer et service sans état](01-load-balancer-et-service-sans-etat.md).
 
 ## Étape 0
 

@@ -1,10 +1,10 @@
 # Niveau 1 — Le fil rouge `atlas-core`
 
 > **Statut** : en préparation. Ce niveau n'est pas encore publié. L'étape 0 est
-> mesurée ; l'étape 1 a un premier résultat publié (health check trop strict, E1)
-> et une tentative mesurée mais non prouvée de health check trop laxiste (E2),
-> à refaire. Le reste de ses pannes est en cours. Les étapes suivantes seront
-> ajoutées une par une, quand elles seront mesurées.
+> mesurée ; l'étape 1 a deux résultats publiés (health check trop strict, E1, et
+> health check trop laxiste, E2, prouvé le 23 décembre 2026). Le reste de ses
+> pannes est en cours. Les étapes suivantes seront ajoutées une par une, quand
+> elles seront mesurées.
 
 Le niveau 1 reprend la même application qu'au niveau 0, mais la fait grandir.
 On ne change pas de projet : `atlas-core/` reste le fil rouge. On ajoute
@@ -28,9 +28,9 @@ nouveau.
 
 L'étape 0 est mesurée. Le niveau 0 n'en garde pas les résultats ; le détail est
 dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md).
-L'étape 1 est **en cours** : son premier résultat publié est le **health check
-trop strict** (E1), et elle contient aussi la **tentative de health check trop
-laxiste** (E2), mesurée mais non prouvée et à refaire, détaillés dans
+L'étape 1 est **en cours** : deux résultats sont publiés, le **health check trop
+strict** (E1) et le **health check trop laxiste** (E2, prouvé le 23 décembre
+2026), détaillés dans
 [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md)
 et résumés dans [mesures.md](mesures.md).
 On peut déjà affirmer, avec les chiffres publiés :
@@ -46,11 +46,13 @@ On peut déjà affirmer, avec les chiffres publiés :
   est retirée du pool par un check trop strict (100 ms) : **0 session** servie
   par cette instance, **52 886** requêtes sur l'autre (100 %), p95 **386,57 ms**
   et **30 `429`** au login (0,057 %).
-- en E2, un essai de sonde trop laxiste avec `SIGKILL` a montré qu'une instance
-  tuée peut recevoir du trafic pendant **~12 s** (**428 échecs, 0,946 %**,
-  **805 `503` + 1 `502`**) avant d'être retirée par le résolveur DNS de Docker
-  et non par la sonde. Ce n'est **pas** une preuve de la sonde trop laxiste :
-  E2 reste à mesurer.
+- en E2, un health check trop laxiste garde une instance morte dans le pool :
+  `api-2` tuée par `SIGKILL` reste **`UP 9/10`** jusqu'à la fin du run
+  (≈ 45 s), avec **22 507 sessions**, **840 échecs sur 40 082 requêtes
+  (2,096 %)** et **1 868 `5xx` visibles** (1 867 `503` + 1 `502`). Un premier
+  essai le 22 décembre avait montré que le résolveur DNS de Docker pouvait
+  retirer l'instance en ~12 s ; la correction porte les délais DNS à 300 s dans
+  le profil laxiste seulement.
 
 Ces chiffres sont des mesures datées, pas des cibles. Ils ne prouvent pas encore
 le reste de l'étape 1 ni les étapes 2 à 10.
@@ -63,7 +65,7 @@ Le programme complet décrit chaque étape dans sa section 3 :
 | Étape | Sujet | État |
 |---:|---|---|
 | 0 | Une seule machine | documenté dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md) |
-| 1 | Load balancer et service sans état | en cours — health check trop strict (E1) et tentative E2 (sonde trop laxiste) non prouvée, à refaire, dans [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md) ; autres pannes à venir |
+| 1 | Load balancer et service sans état | en cours — health check trop strict (E1) et health check trop laxiste (E2) prouvés, dans [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md) ; autres pannes à venir |
 | 2 | Cache | à venir |
 | 3 | Réplicas de lecture | à venir |
 | 4 | Stockage objet et CDN | à venir |

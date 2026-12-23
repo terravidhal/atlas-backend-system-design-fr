@@ -73,8 +73,8 @@ résultats déjà mesurés sont dans :
 - [niveau-1/README.md](niveau-1/README.md) — cadre, porte de sortie et tableau
   des étapes ;
 - [01 — Load balancer et service sans état](niveau-1/01-load-balancer-et-service-sans-etat.md)
-  — résultats mesurés du health check trop strict (E1) et tentative de health
-  check trop laxiste (E2, non prouvée et à refaire) ;
+  — résultats mesurés des health checks trop strict (E1) et trop laxiste
+  (E2, prouvé le 23 décembre 2026) ;
 - [Mesures du niveau 1](niveau-1/mesures.md) — résumé des campagnes.
 
 ## Tous les fichiers, dans l'ordre
