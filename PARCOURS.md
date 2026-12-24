@@ -74,7 +74,8 @@ résultats déjà mesurés sont dans :
   des étapes ;
 - [01 — Load balancer et service sans état](niveau-1/01-load-balancer-et-service-sans-etat.md)
   — résultats mesurés des health checks trop strict (E1) et trop laxiste
-  (E2, prouvé le 23 décembre 2026) ;
+  (E2, prouvé le 23 décembre 2026), et essai de proxy saturé (E3, mesuré le
+  24 décembre 2026, non prouvé) ;
 - [Mesures du niveau 1](niveau-1/mesures.md) — résumé des campagnes.
 
 ## Tous les fichiers, dans l'ordre

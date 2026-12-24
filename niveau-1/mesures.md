@@ -102,6 +102,56 @@ changé. Les autres pannes de l'étape 1 (proxy saturé, pool saturé), la sessi
 locale oubliée, le runbook et le retour arrière restent en cours. Le détail est
 dans [01 — Load balancer et service sans état](01-load-balancer-et-service-sans-etat.md).
 
+## Étape 1 — proxy saturé (E3, mesuré mais non prouvé)
+
+| Élément | Valeur |
+|---|---|
+| Date | 24 décembre 2026 |
+| Machine | 8 processeurs, environ 23 Gio, partagée |
+| Versions | Node 24.22.1, PostgreSQL 18.7, HAProxy 3.0 |
+| Charge | k6, 500 VU, temps de réflexion 450–650 ms, plateau 60 s (100 s au total) |
+| Instances | 2 API identiques, 20 connexions de pool chacune, HAProxy round-robin |
+| Sécurité | Argon2id `19 456 / 2 / 1` inchangé ; pas de cache, pas de 3ᵉ instance, pas de retry |
+
+**Ce qui est injecté** : seul le quota CPU de HAProxy change, de 1 cœur par
+défaut à **0,20 cœur** pour ce run (`HAPROXY_CPUS=0.20`). Le profil de santé
+reste normal, les deux instances, le pool de 20, le temps de réflexion et
+Argon2id ne changent pas. La fenêtre CPU a été vérifiée calme **avant et
+pendant** : avant, `load1 = 2,94 < 4` et **7,01 / 8** cœurs inactifs ; pendant,
+minimum **1,25 / 8** après la grâce de démarrage, `iowait` max **9,69 %**
+pendant la grâce puis **5,61 %** après, `steal` 0 %, **0 abandon** (130 relevés
+uniques). Le run sort en code **99** (seuil k6 p95), pas en 97, et la sonde
+`== restants:` est vide : le run est **valide**.
+
+**Résultats** :
+
+- **55 084 requêtes**, **0 échec** k6, **0 `4xx` / 0 `5xx`** dans HAProxy ;
+  répartition **50 / 50** (27 542 sessions par instance) ;
+- latences k6 : p95 **436,92 ms**, p99 **825,33 ms**, moyenne **143,72 ms**,
+  médiane **97,18 ms** ; `read_duration` p99 **838,77 ms**,
+  `write_duration` p99 **802,10 ms**, `login_duration` p99 **832,44 ms** ;
+- CPU HAProxy : **17 des 28** échantillons ≥ **0,18 / 0,20** (90 % du quota),
+  max **0,277**, moyenne **0,155** ; la limite est bien appliquée ;
+- CPU API et base sous leur cgroup de 2 cœurs : `api-1` max **1,380**,
+  `api-2` max **1,292**, base max **1,449** ;
+- débit du plateau : le journal d'accès HAProxy est **incomplet** (47 810
+  lignes de requête pour 55 084 requêtes, soit **13,2 %** de lignes
+  manquantes) et sa lecture naïve donnerait **598,6 req/s** ; les journaux API,
+  complets sur la fin du plateau, donnent **24 769 requêtes métier en
+  34,159 s = 725,1 req/s** (**724,0 req/s** sur 33 secondes pleines) ;
+- le pool a aussi attendu : `waitingClients` p95 **21 / 19** clients, max
+  **77 / 86**, ouverts à 20 connexions sur 82 / 132 relevés et entièrement
+  occupés sur **17 / 132** par instance.
+
+**Décision** : **E3 n'est pas prouvé**. HAProxy sature et ajoute de la latence
+(p95 ×5,8 par rapport aux **75,58 ms** de `b-calm`), mais le débit du plateau
+reste **≈ 725 req/s**, soit **−14,4 %** contre les **847 req/s** de référence,
+au-dessus du seuil pré-écrit **< 678 req/s** (−20 %). Le pool a pu compter un
+peu dans la latence : le run ne permet pas d'affirmer que le proxy est le seul
+goulot. Un second essai est préparé avec **0,10 cœur** (règles écrites avant le
+run) et des journaux élargis à 50 Mo pour mesurer le plateau sans troncature.
+Le détail est dans [01 — Load balancer et service sans état](01-load-balancer-et-service-sans-etat.md).
+
 ## Étape 0
 
 Le détail de l'étape 0 (une seule machine, pool PostgreSQL) est dans

@@ -14,7 +14,8 @@ seul tag publié reste `v0`.
 - `niveau-1/01-load-balancer-et-service-sans-etat.md` : premier résultat mesuré de l'étape 1 (health check trop strict, E1) — une instance qui répond `200` en 416 ms et que Docker voit saine est retirée du pool par un check de 100 ms ; 52 886 requêtes, 100 % sur l'autre instance, p95 386,57 ms, 30 `429` au login (0,057 %).
 - `niveau-1/mesures.md` : résumé public de la campagne E1 (machine, charge, date, versions, résultats, décision), sans journaux bruts.
 - `niveau-1/01-load-balancer-et-service-sans-etat.md` et `niveau-1/mesures.md` : résultat mesuré du health check trop laxiste (E2), prouvé le 23 décembre 2026 — `api-2` tuée par `SIGKILL` reste `UP 9/10` dans le pool jusqu'à la fin du run (≈ 45 s, 22 507 sessions), avec 840 échecs k6 sur 40 082 requêtes (2,096 %) et 1 868 `5xx` visibles (1 867 `503` + 1 `502`) ; le premier essai du 22 décembre avait montré que le résolveur DNS de Docker retirait l'instance en ~12 s, corrigé par des délais DNS à 300 s dans le profil laxiste seulement.
-- `PARCOURS.md` renvoie vers le niveau 1 en préparation et son premier résultat mesuré.
+- `niveau-1/01-load-balancer-et-service-sans-etat.md` et `niveau-1/mesures.md` : essai mesuré du proxy saturé (E3, 24 décembre 2026) — HAProxy limité à 0,20 cœur, 55 084 requêtes, 0 échec, p95 436,92 ms, CPU HAProxy saturé (17/28 échantillons ≥ 0,18, max 0,277), API/base sous 1,8/2, mais débit du plateau ≈ 725 req/s (−14,4 % contre 847 req/s), au-dessus du seuil pré-écrit < 678 req/s ; le pool a attendu (p95 21/19) ; E3 non prouvé, second essai à 0,10 cœur préparé.
+- `PARCOURS.md` renvoie vers le niveau 1 en préparation et ses résultats mesurés.
 - `docs/STRUCTURE.md` précise les règles d'intégration d'un niveau ou d'une
   étape : dossier, numérotation et ordre d'affichage, `README` de niveau, place
   dans `PARCOURS.md`, liens vers le programme et `atlas-core`, et ce qui ne part

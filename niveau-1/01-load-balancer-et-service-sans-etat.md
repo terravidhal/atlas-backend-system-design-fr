@@ -1,9 +1,10 @@
 # Étape 1 — Load balancer et service sans état
 
-> **Statut** : en cours. Ce document publie deux **résultats mesurés** de
-> l'étape 1 : le **health check trop strict** (E1) et le **health check trop
-> laxiste** (E2, prouvé le 23 décembre 2026). Les autres pannes, le runbook et
-> le retour arrière seront ajoutés quand ils seront mesurés.
+> **Statut** : en cours. Ce document publie trois **campagnes mesurées** de
+> l'étape 1 : le **health check trop strict** (E1), le **health check trop
+> laxiste** (E2, prouvé le 23 décembre 2026) et le **proxy saturé** (E3, mesuré
+> le 24 décembre 2026, non prouvé). Les autres pannes, le runbook et le retour
+> arrière seront ajoutés quand ils seront mesurés.
 >
 > **Tu es ici : étape 1 du niveau 1** (niveau en préparation). L'ordre officiel
 > de lecture reste [PARCOURS.md](../PARCOURS.md).
@@ -235,7 +236,111 @@ observées.
 - Elle **ne prouve pas** les autres pannes de l'étape 1 (proxy saturé, pool
   saturé), la session locale oubliée, le runbook ni le retour arrière testé.
 
-## Où lire la suite
+## Troisième campagne — proxy saturé (E3, mesuré le 24 décembre 2026, non prouvé)
+
+> **Statut de cette campagne** : **mesurée mais non prouvée** par le run du
+> **24 décembre 2026**. Le run est valide et le quota de 0,20 cœur sature bien
+> HAProxy : **17 échantillons sur 28** à 0,18 cœur ou plus, max **0,277**, p95
+> **436,92 ms** et **0 échec** sur **55 084 requêtes**. Mais le débit du plateau
+> reste **≈ 725 req/s**, soit **−14,4 %** contre **847 req/s**, au-dessus du
+> seuil pré-écrit **< 678 req/s** (−20 %). Le pool a aussi attendu (p95
+> **21 / 19** clients, max **77 / 86**).
+
+### L'hypothèse et l'injection
+
+Si HAProxy est le goulot, limiter son CPU doit faire monter la latence, faire
+baisser le débit d'au moins 20 % et laisser les deux API et la base sous 90 %
+de leur cgroup.
+
+Pour la campagne E3 :
+
+- les deux instances, le profil de santé **normal**, le pool de 20, Argon2id
+  `19 456 / 2 / 1`, 500 VU, le temps de réflexion 450–650 ms et le plateau de
+  60 s ne changent pas ;
+- seul le quota CPU de HAProxy passe de 1 cœur à **0,20 cœur**
+  (`HAPROXY_CPUS=0.20`) ; aucun cache, aucune 3e instance, aucun retry ;
+- le seuil de débit est écrit avant le run : **< 678 req/s** au plateau, soit
+  au moins 20 % sous les **847 req/s** de référence `b-calm` (2 instances sans
+  quota).
+
+### Protocole
+
+| Élément | Valeur |
+|---|---|
+| Date | 24 décembre 2026 |
+| Machine | 8 processeurs, environ 23 Gio, partagée |
+| Node / base / proxy | Node 24.22.1, PostgreSQL 18.7, HAProxy 3.0 |
+| Instances | 2 API identiques, 20 connexions de pool chacune |
+| Charge | k6, 500 VU, temps de réflexion 450–650 ms, plateau 60 s (100 s au total) |
+| Quota HAProxy | 0,20 cœur (1 cœur par défaut) |
+| Sécurité | Argon2id `19 456 / 2 / 1` inchangé ; pas de cache, pas de 3e instance, pas de retry |
+
+La fenêtre CPU a été vérifiée **avant et pendant** le run. Avant le départ :
+`load1 = 2,94 < 4` et **7,01 / 8** cœurs inactifs, `iowait` 0,01 %, `steal`
+0 %. Pendant le run : minimum **1,25 / 8** cœurs inactifs après la grâce de
+démarrage, `iowait` max **9,69 %** pendant la grâce puis **5,61 %** après,
+`steal` 0 %, **0 abandon** (130 relevés uniques). Le run sort en **code 99**
+(seuil k6 p95), pas en 97, et la sonde `== restants:` est vide : le run est
+**valide**.
+
+### Résultats
+
+| Indicateur | Valeur observée |
+|---|---|
+| Requêtes k6 | **55 084** |
+| Échecs k6 | **0** |
+| `4xx` / `5xx` HAProxy | **0 / 0** |
+| Répartition HAProxy | **50 / 50** (27 542 sessions par instance) |
+| `http_req_duration` p95 / p99 | **436,92 ms** / **825,33 ms** |
+| `http_req_duration` médiane / moyenne | **97,18 ms** / **143,72 ms** |
+| `read` / `write` / `login` p99 | **838,77 ms** / **802,10 ms** / **832,44 ms** |
+| CPU HAProxy ≥ 0,18 / 0,20 | **17 / 28** échantillons (max **0,277**, moyenne **0,155**) |
+| CPU max `api-1` / `api-2` / base (sur 2 cœurs) | **1,380** / **1,292** / **1,449** |
+| Attente du pool p95 (`api-1` / `api-2`) | **21 / 19** clients (max **77 / 86**) |
+| Débit du plateau (journaux API) | **≈ 725 req/s** (724,0 sur 33 s pleines) |
+| Débit du plateau (journal HAProxy incomplet) | 598,6 req/s sur les lignes présentes (**13,2 %** manquantes) |
+
+**Le détail qui compte pour le débit.** Le journal d'accès HAProxy ne contient
+que **47 810** lignes de requête pour **55 084** requêtes : **13,2 %** des
+lignes manquent. Le lire seul donnerait **598,6 req/s**, sous le seuil, mais ce
+n'est qu'un minimum biaisé. Les journaux API, complets sur la fin du plateau,
+donnent **24 769 requêtes métier** en **34,159 s**, soit **725,1 req/s** (et
+**724,0 req/s** sur 33 secondes pleines). C'est ce chiffre qui est comparé au
+seuil pré-écrit.
+
+**Le pool n'est pas innocent.** Contrairement à `b-calm` (attente p95 0, max
+19 / 18), le pool a attendu pendant E3 : p95 **21 / 19** clients, max **77 /
+86**, ouvert à 20 connexions sur 82 / 132 relevés et entièrement occupé sur
+**17 / 132** par instance. Les CPU des API et de la base restent pourtant sous
+leur cgroup (max 1,380 / 1,292 / 1,449 sur 2), et côté serveur la durée médiane
+est **32,47 ms** (p95 **138,51 ms**) alors que le client k6 voit p95
+**436,92 ms** : l'essentiel de la latence ajoutée est avant l'API, dans la
+traversée du proxy limité. Le run ne sépare pas la part exacte du proxy et
+celle du pool ; on retient que le proxy est le facteur dominant mais que le
+pool a pu compter.
+
+### Ce que la mesure prouve, et ce qu'elle ne prouve pas
+
+- Elle **prouve** que le quota de 0,20 cœur est bien appliqué et que HAProxy
+  sature : le CPU du proxy reste collé au plafond (17 / 28 échantillons ≥ 0,18,
+  max 0,277), la latence client monte (p95 **436,92 ms** contre **75,58 ms**),
+  sans aucune erreur et sans saturer les API ni la base.
+- Elle **ne prouve pas** que le proxy est le seul goulot : le pool a attendu, et
+  le run ne mesure pas la causalité exacte.
+- Elle **ne prouve pas E3** : le débit du plateau (**≈ 725 req/s**) n'a pas
+  baissé d'au moins 20 % sous **847 req/s** ; le seuil pré-écrit **< 678 req/s**
+  n'est pas atteint.
+
+### Décision
+
+**E3 n'est pas prouvé.** Le manque est nommé : le quota de **0,20 cœur** est
+encore trop haut pour faire chuter le débit sous **678 req/s**. La plus petite
+brique suivante est le même run avec **`HAPROXY_CPUS=0.10`** (moitié du quota)
+et des journaux élargis à **50 Mo** pour mesurer le plateau sans troncature.
+Les règles de ce second essai sont écrites **avant** le run ; le profil normal,
+les deux instances, le pool 20, Argon2id et l'absence de cache et de retry ne
+changent pas. Le détail chiffré est résumé dans [mesures.md](mesures.md).
+
 ## Où lire la suite
 
 - Le résumé de cette campagne : [mesures.md](mesures.md).

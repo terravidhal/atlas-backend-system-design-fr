@@ -1,8 +1,9 @@
 # Niveau 1 — Le fil rouge `atlas-core`
 
 > **Statut** : en préparation. Ce niveau n'est pas encore publié. L'étape 0 est
-> mesurée ; l'étape 1 a deux résultats publiés (health check trop strict, E1, et
-> health check trop laxiste, E2, prouvé le 23 décembre 2026). Le reste de ses
+> mesurée ; l'étape 1 a trois résultats publiés : health check trop strict (E1),
+> health check trop laxiste (E2, prouvé le 23 décembre 2026), et un essai de
+> proxy saturé (E3, mesuré le 24 décembre 2026, non prouvé). Le reste de ses
 > pannes est en cours. Les étapes suivantes seront ajoutées une par une, quand
 > elles seront mesurées.
 
@@ -28,9 +29,11 @@ nouveau.
 
 L'étape 0 est mesurée. Le niveau 0 n'en garde pas les résultats ; le détail est
 dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md).
-L'étape 1 est **en cours** : deux résultats sont publiés, le **health check trop
-strict** (E1) et le **health check trop laxiste** (E2, prouvé le 23 décembre
-2026), détaillés dans
+L'étape 1 est **en cours** : trois campagnes sont publiées, le **health check
+trop
+strict** (E1), le **health check trop laxiste** (E2, prouvé le 23 décembre
+2026) et le **proxy saturé** (E3, mesuré le 24 décembre 2026 mais **non
+prouvé**), détaillées dans
 [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md)
 et résumés dans [mesures.md](mesures.md).
 On peut déjà affirmer, avec les chiffres publiés :
@@ -53,6 +56,13 @@ On peut déjà affirmer, avec les chiffres publiés :
   essai le 22 décembre avait montré que le résolveur DNS de Docker pouvait
   retirer l'instance en ~12 s ; la correction porte les délais DNS à 300 s dans
   le profil laxiste seulement.
+- en E3 (essai du 24 décembre, **non prouvé**), on limite HAProxy à **0,20
+  cœur** : le proxy sature (17 échantillons sur 28 à 0,18 cœur ou plus, max
+  0,277) et le p95 monte à **436,92 ms**, sans aucun échec ; mais le débit du
+  plateau reste **≈ 725 req/s**, soit **−14,4 %** contre **847 req/s** sans
+  limite, au-dessus du seuil pré-écrit **< 678 req/s** (−20 %). Le pool a aussi
+  attendu (p95 **21 / 19** clients, max **77 / 86**). Le proxy n'est donc pas
+  encore prouvé comme goulot unique et le débit exigé n'est pas atteint.
 
 Ces chiffres sont des mesures datées, pas des cibles. Ils ne prouvent pas encore
 le reste de l'étape 1 ni les étapes 2 à 10.
@@ -65,7 +75,7 @@ Le programme complet décrit chaque étape dans sa section 3 :
 | Étape | Sujet | État |
 |---:|---|---|
 | 0 | Une seule machine | documenté dans [00-etape-0-une-seule-machine.md](00-etape-0-une-seule-machine.md) |
-| 1 | Load balancer et service sans état | en cours — health check trop strict (E1) et health check trop laxiste (E2) prouvés, dans [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md) ; autres pannes à venir |
+| 1 | Load balancer et service sans état | en cours — health check trop strict (E1) et health check trop laxiste (E2) prouvés, essai proxy saturé (E3) mesuré mais non prouvé, dans [01-load-balancer-et-service-sans-etat.md](01-load-balancer-et-service-sans-etat.md) ; autres pannes à venir |
 | 2 | Cache | à venir |
 | 3 | Réplicas de lecture | à venir |
 | 4 | Stockage objet et CDN | à venir |
