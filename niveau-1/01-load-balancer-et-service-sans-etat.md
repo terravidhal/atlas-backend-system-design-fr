@@ -1,10 +1,11 @@
 # Étape 1 — Load balancer et service sans état
 
-> **Statut** : en cours. Ce document publie trois **campagnes mesurées** de
+> **Statut** : en cours. Ce document publie quatre **campagnes mesurées** de
 > l'étape 1 : le **health check trop strict** (E1), le **health check trop
-> laxiste** (E2, prouvé le 23 décembre 2026) et le **proxy saturé** (E3, mesuré
-> le 24 décembre 2026, non prouvé). Les autres pannes, le runbook et le retour
-> arrière seront ajoutés quand ils seront mesurés.
+> laxiste** (E2, prouvé le 23 décembre 2026) et le **proxy saturé** (E3, non
+> prouvé au premier essai du 24 décembre, **prouvé le 25 décembre 2026**). Les
+> autres pannes, le runbook et le retour arrière seront ajoutés quand ils seront
+> mesurés.
 >
 > **Tu es ici : étape 1 du niveau 1** (niveau en préparation). L'ordre officiel
 > de lecture reste [PARCOURS.md](../PARCOURS.md).
@@ -236,7 +237,7 @@ observées.
 - Elle **ne prouve pas** les autres pannes de l'étape 1 (proxy saturé, pool
   saturé), la session locale oubliée, le runbook ni le retour arrière testé.
 
-## Troisième campagne — proxy saturé (E3, mesuré le 24 décembre 2026, non prouvé)
+## Troisième campagne — proxy saturé, premier essai (E3, 24 décembre 2026, non prouvé)
 
 > **Statut de cette campagne** : **mesurée mais non prouvée** par le run du
 > **24 décembre 2026**. Le run est valide et le quota de 0,20 cœur sature bien
@@ -333,7 +334,7 @@ pool a pu compter.
 
 ### Décision
 
-**E3 n'est pas prouvé.** Le manque est nommé : le quota de **0,20 cœur** est
+**E3 n'est pas prouvé par ce premier essai.** Le manque est nommé : le quota de **0,20 cœur** est
 encore trop haut pour faire chuter le débit sous **678 req/s**. La plus petite
 brique suivante est le même run avec **`HAPROXY_CPUS=0.10`** (moitié du quota)
 et des journaux élargis à **50 Mo** pour mesurer le plateau sans troncature.
@@ -341,9 +342,85 @@ Les règles de ce second essai sont écrites **avant** le run ; le profil normal
 les deux instances, le pool 20, Argon2id et l'absence de cache et de retry ne
 changent pas. Le détail chiffré est résumé dans [mesures.md](mesures.md).
 
+## Quatrième campagne — proxy saturé, second essai (E3, prouvé le 25 décembre 2026)
+
+> **En bref, pour débuter.** Le proxy est la porte d'entrée : toutes les requêtes
+> passent par lui. Si la porte est trop étroite, les guichets derrière attendent
+> du travail pendant que la file s'allonge dehors. Ici, on rétrécit exprès la
+> porte et on vérifie que c'est bien elle qui bloque.
+
+### Ce qui change par rapport au premier essai
+
+Un seul réglage de panne : le quota CPU de HAProxy passe de 0,20 à **0,10 cœur**
+(`HAPROXY_CPUS=0.10`). La taille maximale des journaux est aussi augmentée, pour
+mieux lire le plateau. Machine, versions, charge, instances, pool et sécurité
+sont ceux du premier essai. Les seuils ont été écrits la veille du run et n'ont
+pas bougé.
+
+Le run est **valide** : machine calme avant le départ (`load1` 3,48 et 7,27 / 8
+cœurs inactifs), au moins 1,29 / 8 cœurs inactifs après la grâce de démarrage,
+aucun abandon, aucun conteneur restant. Pendant la grâce, avant la charge, la
+machine est descendue à 0,20 / 8 cœurs inactifs : c'est noté, et permis par la
+règle. Le run sort en code 99, car le seuil k6 du p95 est franchi.
+
+### Résultats face aux seuils
+
+| Condition écrite avant le run | Mesure | Verdict |
+|---|---|---|
+| CPU du proxy ≥ 0,09 sur au moins 10 échantillons | **20 sur 31**, max **0,109** | remplie |
+| p95 > 200 ms | **1 077,77 ms** (p99 1 648,49 ms) | remplie |
+| Débit du plateau < 678 req/s | **494,8 req/s** (−41,6 %) | remplie |
+| CPU des API et de la base < 1,8 / 2 | **1,017** / **1,161** / **1,165** | remplie |
+
+Sur **40 765 requêtes** : **0 échec**, 0 `4xx`, 0 `5xx`, répartition 50 / 50.
+
+| Quota du proxy | Débit du plateau | p95 | Échecs |
+|---|---:|---:|---:|
+| 1 cœur (`b-calm`) | 847 req/s | 75,58 ms | 0 |
+| 0,20 cœur | ≈ 725 req/s | 436,92 ms | 0 |
+| 0,10 cœur | **≈ 495 req/s** | **1 077,77 ms** | 0 |
+
+**Comment le débit est compté.** Le journal du proxy est encore incomplet
+(83,2 % des lignes) : on ne l'utilise pas. Les journaux des API contiennent
+100 % des requêtes et couvrent les 60 secondes du plateau : ils servent de
+source, comme prévu par la règle. Les lignes perdues sont dispersées pendant la
+charge : le proxy privé de CPU semble perdre une partie de ses propres traces.
+La cause exacte n'est pas prouvée.
+
+**Et le pool ?** Il a encore attendu par à-coups (p95 **8 / 5** clients, max
+**37 / 25**), mais moins qu'au premier essai (p95 21 / 19), alors que la latence
+a plus que doublé. Il n'explique donc pas la hausse. Sa part exacte n'est pas
+mesurée.
+
+### La leçon
+
+1. **Un proxy a un plafond, comme une API ou une base.** Ajouter des instances
+   derrière un proxy saturé ne sert à rien.
+2. **Zéro erreur ne veut pas dire que tout va bien.** Tout répond avec succès,
+   mais une requête sur vingt prend plus d'une seconde. Surveille la latence et
+   le CPU du proxy, pas seulement les erreurs.
+3. **Mesure des deux côtés.** Sur le plateau, l'API répond en 34 ms en moyenne
+   (p95 68 ms). Le client, lui, voit un p95 de 1 078 ms sur le run. L'attente est
+   donc hors de l'API.
+4. **La panne peut abîmer sa propre preuve.** Vérifie qu'un journal est complet
+   avant d'y compter quoi que ce soit.
+
+### Ce que la mesure ne prouve pas
+
+Un seul run par quota, sur une machine partagée et à des jours différents : ce
+n'est ni une loi entre CPU et débit, ni la capacité d'une production. Le run ne
+dit pas non plus que le proxy est le seul facteur de latence.
+
+### Décision
+
+**E3 est prouvé.** En service normal, le proxy garde 1 cœur : à cette charge, il
+n'en a utilisé que 0,447 au maximum. La panne suivante est le **pool saturé**
+(E4) : 2 connexions par instance au lieu de 20. Ses règles sont déjà écrites ;
+elle n'est pas encore mesurée.
+
 ## Où lire la suite
 
-- Le résumé de cette campagne : [mesures.md](mesures.md).
+- Le résumé des campagnes : [mesures.md](mesures.md).
 - Le programme et la méthode : [programme/PROGRAMME.md](../programme/PROGRAMME.md).
 - Le code et les preuves dans le dépôt : [atlas-core/README.md](../atlas-core/README.md).
 
